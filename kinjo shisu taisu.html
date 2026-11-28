@@ -56,7 +56,7 @@ sup{font-size:.68em;line-height:0}sub{font-size:.68em}
 </head>
 <body>
 <header>
- <div class="htop"><h1>指数関数・対数関数 マスター<small>数学Ⅱ 第5章　数字が毎回かわる型別練習</small></h1><span class="badge">v1.2</span></div>
+ <div class="htop"><h1>指数関数・対数関数 マスター<small>数学Ⅱ 第5章　数字が毎回かわる型別練習</small></h1><span class="badge">v1.3</span></div>
  <div class="tabs" id="tabs"><button data-t="home" class="on">🏠 ホーム</button><button data-t="test">🎓 テスト</button><button data-t="sum">📘 まとめ</button><button data-t="rank">⭐ 苦手</button><button data-t="search">🔍</button><button data-t="help">❓</button></div>
 </header>
 <main>
@@ -3201,7 +3201,7 @@ function makePrint(){const ids=TYPES.filter(t=>pSel.has(t.id));if(!ids.length)re
 // ===== 報告 =====
 function repText(fam){const D=store.get(K.day,{}),td=D[today()]||{n:0,ok:0},S2=store.get(K.st,{}),TH=store.get(K.th,[]);
  let s=(fam?'【古賀先生に転送してください】\n':'')+`【指数・対数 学習報告】${today()} ${store.get(K.name,'')}\n■今日：${td.n}問（⭕${td.ok}／❌${td.n-td.ok}）\n`;
- SECS.forEach(sec=>{const L=TYPES.filter(t=>t.sec==sec.id);if(L.length)s+=`■${sec.name}：合格 ${L.filter(t=>(S2[t.id]||{}).pass).length}/${L.length}\n`});
+ SECS.forEach(sec=>{const L=TYPES.filter(t=>t.sec==sec.id);if(L.length){const un=L.filter(t=>!(S2[t.id]||{}).n);s+=`■${sec.name}：合格 ${L.filter(t=>(S2[t.id]||{}).pass).length}/${L.length}\n`+(un.length?`　まだやっていない型：${un.length}（${un.map(t=>circ(t.no)).join('')}）\n`:'')}});
  if(TH.length){const b=TH.reduce((m,x)=>x.sc>m.sc?x:m,TH[0]);s+=`■確認テスト：${TH.length}回，最高 ${b.sc}点（${b.scope}，${fmtT(b.t)}）${b.sc>=80?' 🏅合格証あり':''}\n`}
  const notp=TYPES.filter(t=>(S2[t.id]||{}).n&&!(S2[t.id]||{}).pass).sort((a,b)=>rate(a.id)-rate(b.id)).slice(0,5);
  s+='■まだ合格していない型（正答率の低い順）\n'+(notp.length?notp.map(t=>`　${circ(t.no)}${t.name}：${rate(t.id)}%（連続${st(t.id).s}/3）`).join('\n'):'　なし');
