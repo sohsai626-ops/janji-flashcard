@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>現代文アプリ</title>
+<style>
+:root{--pu:#1f4e79;--pu2:#3a6ea5;--lp:#e8f0f8;--sh:#c8452c;--bg:#faf6ee;--ink:#2b2233;--ok:#2b8a3e;--ng:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Zen Kaku Gothic New","Noto Sans JP","Yu Gothic",sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.serif,h1,h2,.honbun,.w{font-family:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif}
+header{background:var(--pu);color:#fff;padding:10px 12px 0;position:sticky;top:0;z-index:20}
+.hrow{display:flex;align-items:center;gap:8px}
+.hrow h1{font-size:18px;margin:0;flex:1}
+.ver{background:#fff;color:var(--pu);font-weight:bold;font-size:12px;border-radius:9px;padding:1px 8px}
+.qbtn{background:var(--sh);color:#fff;border:0;border-radius:14px;padding:4px 10px;font-size:14px;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin-top:8px}
+nav button{background:none;border:0;color:#d9c9ea;font-size:11px;padding:6px 0 8px;border-bottom:3px solid transparent;line-height:1.2}
+nav button span{display:block;font-size:19px}
+nav button.on{color:#fff;border-bottom-color:var(--sh);font-weight:bold}
+main{max-width:640px;margin:0 auto;padding:12px 12px 80px}
+.scr{display:none}.scr.show{display:block}
+.card{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(60,30,90,.12)}
+h2{font-size:17px;color:var(--pu);margin:4px 0 8px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:bold;background:var(--pu);color:#fff;margin:3px 2px}
+.btn.sub{background:#e7def0;color:var(--pu)}.btn.ok{background:var(--ok)}.btn.ng{background:var(--ng)}.btn.sh{background:var(--sh)}
+.btn.w100{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.unit{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;background:#fff;margin:7px 0;box-shadow:0 1px 3px rgba(60,30,90,.12);cursor:pointer}
+.unit .no{width:34px;height:34px;border-radius:50%;background:var(--pu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.unit .nm{flex:1;line-height:1.3}.unit .nm small{display:block;color:#7a6a88;font-size:12px}
+.unit .sc{font-weight:bold;color:var(--ok);white-space:nowrap;font-size:14px}
+.unit.all .no{background:var(--sh)}
+.resume{background:#fff4e6;border:2px solid #ffa94d;border-radius:12px;padding:10px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d6c8e4;border-radius:11px;padding:10px 12px;margin:7px 0;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt.cor{border-color:var(--ok);background:#ebfbee}.opt.wr{border-color:var(--ng);background:#fff5f5}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:#7a6a88}
+.qtext{white-space:pre-line;font-size:17px;font-weight:bold;margin:6px 0 10px;line-height:1.6}
+.src{background:var(--lp);border-left:4px solid var(--pu2);padding:6px 10px;border-radius:6px;font-size:14px;margin:6px 0}
+.exp{background:#fffbe6;border-radius:10px;padding:10px;margin-top:8px;font-size:14.5px}
+.res-ok{color:var(--ok);font-weight:bold;font-size:18px}.res-ng{color:var(--ng);font-weight:bold;font-size:18px}
+.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1;border:2px solid var(--pu);background:#fff;color:var(--pu);border-radius:10px;padding:8px 4px;font-weight:bold;font-size:14px}
+.seg button.on{background:var(--pu);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:15px}
+.chk input{width:22px;height:22px}
+.honbun{font-size:17px;line-height:2}
+.para{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px rgba(60,30,90,.12)}
+.para h3{font-size:14px;color:var(--sh);margin:0 0 6px;font-family:inherit}
+.para .yaku{display:none;background:var(--lp);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:15px;line-height:1.8}
+.para.open .yaku{display:block}
+.bou{text-decoration:underline;text-decoration-color:var(--sh);text-decoration-thickness:2px;text-underline-offset:4px}
+.nami{text-decoration:underline wavy var(--pu2);text-underline-offset:5px}
+.chubtn{cursor:pointer;background:#fde2e4;border:1px solid #f4a3ab;border-radius:6px;padding:1px 4px;margin:0 1px;font-weight:bold;-webkit-tap-highlight-color:transparent}#chuPop{position:fixed;left:10px;right:10px;bottom:-200px;z-index:60;background:#fff;border:2px solid var(--sh);border-radius:12px;padding:12px 40px 12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15.5px;line-height:1.7;transition:bottom .2s}#chuPop.show{bottom:14px}#chuPop .cx{position:absolute;right:6px;top:6px;border:0;background:#eee;border-radius:50%;width:28px;height:28px;font-size:14px}@media print{.chubtn{background:none;border:0;padding:0}#chuPop{display:none}}
+.chuno{color:var(--sh);font-size:12px}
+.okr{font-size:.55em;color:#555;vertical-align:.6em;margin-left:1px}.kt{font-size:.55em;color:var(--sh);vertical-align:-.3em;font-weight:bold;margin:0 2px 0 1px;background:#ffe6df;border:1px solid #f3b7a8;border-radius:3px;padding:0 2px;line-height:1.3}.box{border:1.5px solid var(--ink);padding:0 5px;margin:0 2px;font-weight:bold}.kanbun{font-size:21px;line-height:2.4;letter-spacing:.04em}.kanbun rt{font-size:.45em}
+.pbox{background:#fffaf0;border:2px solid #f0d9a8;border-radius:10px;padding:6px 10px;margin:8px 0}.pbox summary{font-weight:bold;color:var(--sh);font-size:14px;cursor:pointer}.pbox .honbun{font-size:16px;line-height:1.9;margin:6px 0}.pbox .kanbun{font-size:19px;line-height:2.3}.pbox mark{background:#ffe066;padding:0 1px}.pyaku{display:none;background:var(--lp);border-radius:8px;padding:8px;font-size:14.5px;margin-top:6px}.pyaku.show{display:block}
+.dbl{border-bottom:4px double var(--pu2);padding-bottom:1px}
+.wsw{display:flex;gap:6px;margin:0 0 10px}.wsw{flex-wrap:wrap}.wsw button{flex:1 1 45%;border:2px solid var(--pu);background:#fff;color:var(--pu);border-radius:10px;padding:6px 4px;font-weight:bold;font-size:13px;line-height:1.25}.wsw button.on{background:var(--pu);color:#fff}.wsw small{font-weight:normal;font-size:11px}
+.unit.work .nm{font-size:17px;font-weight:bold}.unit.work .nm small{font-weight:normal}
+.mini{font-size:13px;color:#7a6a88}
+.tag{display:inline-block;font-size:12px;border-radius:8px;padding:0 7px;background:var(--lp);color:var(--pu);margin-right:4px}
+input[type=text],input[type=search],textarea{font-size:16px;padding:8px;border:2px solid #cbbcd9;border-radius:9px;width:100%}
+.hit{padding:9px 4px;border-bottom:1px solid #eee;cursor:pointer}
+.bar{height:9px;background:#eee;border-radius:5px}.bar>div{height:9px;border-radius:5px}
+.overlay{position:fixed;inset:0;background:rgba(30,15,45,.55);z-index:50;display:none;overflow:auto;padding:16px}
+.overlay.show{display:block}
+.overlay .card{max-width:600px;margin:10px auto}
+.rec{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* 図解 */
+.zk{background:#fff;border-radius:14px;padding:0 0 10px;overflow:hidden;box-shadow:0 1px 4px rgba(60,30,90,.15)}
+.zk-top{background:var(--pu);color:#fff;padding:6px 14px;font-size:13px}
+.zk-title{text-align:center;padding:12px 10px 4px}
+.zk-title h1{color:var(--pu);font-size:26px;margin:0}
+.zk-sub{color:var(--sh);font-weight:bold}
+.zk-lead{margin:6px 14px 10px;padding:10px;background:var(--lp);border-radius:8px;font-size:14.5px}
+.zk h2{display:flex;align-items:center;gap:8px;background:var(--pu);color:#fff;margin:16px 0 8px;padding:6px 12px;font-size:16px}
+.zk h2 b{background:var(--sh);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.zk-box,.zk-scene,.zk-waka,.zk-sen,.zk-g,.zk-qa{margin:7px 12px;border:1.5px solid #d8cbe6;border-radius:9px;padding:8px 10px;font-size:14.5px}
+.zk-box.main{border-color:var(--sh);background:#fff7f4}
+.zk h3{margin:0 0 3px;font-size:15px;color:var(--pu)}
+.zk p{margin:2px 0}
+.zk-flow{margin:6px 12px;text-align:center;font-size:14.5px}
+.zk-flow div{border:1.5px solid #d8cbe6;border-radius:9px;padding:7px}
+.zk-flow div.hl{background:#fff7f4;border-color:var(--sh)}
+.zk-flow i{display:block;color:var(--sh);font-style:normal;font-weight:bold;font-size:13px;margin:2px 0}
+.zk-waka .w{word-break:keep-all;font-size:17px;color:var(--pu);margin-bottom:4px}
+.zk-waka .pt,.zk-note{background:var(--lp);border-radius:6px;padding:5px 8px;font-size:13.5px;margin-top:4px}
+.zk-note{margin:6px 12px}
+.zk-t{border-collapse:collapse;margin:6px 12px;width:calc(100% - 24px);font-size:13.5px}
+.zk-t th,.zk-t td{border:1px solid #d8cbe6;padding:5px}.zk-t th{background:var(--lp)}
+.zk-sen b,.zk-qa b{color:var(--pu)}
+.zk u{text-decoration-color:var(--sh);text-decoration-thickness:2px}
+.zk-words{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 12px}
+.zk-words div{border:1.5px solid #d8cbe6;border-radius:8px;padding:5px 7px;font-size:13.5px}
+.zk-words b{display:block;color:var(--pu)}
+.zk-foot{text-align:center;color:var(--pu);font-weight:bold;margin-top:14px;letter-spacing:.3em}
+/* 成績カード */
+.rc{background:linear-gradient(135deg,#4a2a6b,#7b4fa3);color:#fff;border-radius:14px;padding:14px}
+.rc h2{color:#fff;margin:0 0 4px}.rc .sub{font-size:12px;opacity:.85}
+.rc .kpi{display:flex;gap:8px;margin:10px 0}.rc .kpi div{flex:1;background:rgba(255,255,255,.15);border-radius:10px;padding:8px;text-align:center;font-size:12px}.rc .kpi b{display:block;font-size:22px}
+.mk{display:flex;align-items:flex-end;gap:6px;height:110px;margin:18px 0 8px;padding:0 4px;border-bottom:1px solid #ccc}.mk div{flex:1;background:var(--sh);border-radius:4px 4px 0 0;position:relative;min-width:14px}.mk span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:bold}
+.days{display:flex;gap:4px}.days div{flex:1;text-align:center;font-size:10px}.days i{display:block;height:24px;border-radius:4px;margin-bottom:2px;font-style:normal;font-size:12px;line-height:24px;font-weight:bold}
+#printArea{display:none}
+@media print{
+ body{background:#fff}
+ header,main,.overlay{display:none!important}
+ #printArea{display:block}
+ .pg{page-break-after:always}
+ .zk{box-shadow:none}
+ .pq{margin:0 0 10px;font-size:12.5pt;page-break-inside:avoid}
+ .pq ol{margin:3px 0 0;padding-left:1.6em}
+}
+#printArea{font-size:12pt}
+.ph{display:flex;justify-content:space-between;border-bottom:2px solid #4a2a6b;margin-bottom:8px}
+.chubtn.go{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}
+.honbun ruby rt{font-size:.5em}
+.pbox.nr rt{visibility:hidden}
+</style></head>
+<body>
+<header>
+ <div class="hrow"><h1 class="serif">現代文<small id="wname" style="font-size:12px;font-weight:normal;margin-left:8px;opacity:.85"></small></h1><span class="ver" id="ver"></span><button class="qbtn" onclick="showHelp()">❓使い方</button></div>
+ <nav id="nav">
+  <button data-t="home" class="on"><span>🏠</span>ホーム</button>
+  <button data-t="zukai"><span>📖</span>図解</button>
+  <button data-t="hon"><span>📜</span>本文</button>
+  <button data-t="weak"><span>⭐</span>苦手</button>
+  <button data-t="search"><span>🔍</span>検索</button>
+  <button data-t="card"><span>📋</span>成績</button>
+ </nav>
+</header>
+<main>
+ <section class="scr show" id="s-home"></section>
+ <section class="scr" id="s-zukai"></section>
+ <section class="scr" id="s-hon"></section>
+ <section class="scr" id="s-weak"></section>
+ <section class="scr" id="s-search"></section>
+ <section class="scr" id="s-card"></section>
+ <section class="scr" id="s-quiz"></section>
+ <section class="scr" id="s-expl"></section>
+</main>
+<div class="overlay" id="ov"><div class="card" id="ovc"></div></div>
+<div id="printArea"></div>
+<script>
+// qrcode-generator (c) Kazuhiko Arase, MIT License
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+const WORKS=[];
+WORKS.push({"id": "g", "kind": "現代文", "num": "論理的文章4", "title": "山の霊力", "sub": "町田宗鳳　ビオスとゾーエー・具象の民", "LEAD": "出典　町田宗鳳『山の霊力』（講談社、2003年）。共通テスト分野別対策「ベーシックマスター国語」論理的文章4。設問の都合上、本文には一部省略したところがある。", "HONBUN": [{"s": "第1段落（1〜4行目）", "t": "天を突くような【ケワ】（ア）しい山を仰ぎ見て、そこに何かしら崇高なものを覚えるのは、もちろん日本人にかぎったことではなく、人類に共通した感覚であるといってよい。たとえばエベレスト（八八四八メートル）は、サンスクリット語〔注1〕でサガルマータというが、「大空の女神」を意味する。筆者自身もベースキャンプまで登ったことのある美しい山アンナプルナ（八〇九一メートル）は、「｜豊穣⦅ほうじょう⦆の女神」である。ネパール人にとっても、山のヌシは女神だったのだ。", "y": "けわしい山を見上げて「崇高（とうとくて気高い）」と感じるのは、日本人だけでなく人類共通の感覚。エベレストやアンナプルナの名前も「女神」を意味している。"}, {"s": "第2段落（5〜7行目）", "t": "そのすぐ｜隣⦅となり⦆に｜聳⦅そび⦆え立っているマチャプチャレ（六九九三メートル）は、さしずめヒマラヤの｜高千穂峰⦅たかちほのみね⦆〔注2〕といった霊山であるため、ネパール政府が登山許可を与えていない。人間の足が踏み入れていない山は、気のせいか、よけいに崇高に見えるが、古代日本でも大半の山々が未踏峰だったわけだから、人間の眼には今よりもはるかに威厳に満ちた存在に映っていただろう。", "y": "マチャプチャレは霊山なので登山が禁止されている。人が足を踏み入れていない山は、よけいに崇高に見える。昔の日本の山もほとんど未踏峰だったので、今よりずっと威厳のある存在に見えていたはずだ。"}, {"s": "第3段落（8〜10行目）", "t": "登山家は｜処女峰⦅しょじょほう⦆〔注3〕があれば、「そこに山があるから」と言ってヒラリー｜卿⦅きょう⦆〔注4〕のように初登頂することに情熱を燃やすが、山岳周辺の宗教文化を愛おしむ者にとっては、【未踏峰の山が一つや二つ地球上に残っていてほしいような気がする】（Ａ）。地球上のすべての空間を人間の足が踏み締めなければならないという理由は、どこにもないはずだ。", "y": "登山家は初登頂に情熱を燃やすが、山の宗教文化を大切に思う筆者は、未踏峰が少しは残っていてほしいと思う。すべての山に人が登る必要などない。"}, {"s": "第4段落（11〜13行目）", "t": "また、モーセ〔注5〕がユダヤ教の神エホバの啓示〔語1〕を受けたのも、シナイ山（二二八五メートル）という砂漠の中の赤茶けた岩山である。シナイとはアッカディア語〔注6〕で「月」を意味するらしいが、天上の神と地上の人間が精一杯接近しあうことのできる霊的磁場としての山の役割には、民族や文明をこえた普遍性〔語14〕があるようだ。", "y": "モーセが神のお告げを受けたのもシナイ山という山。「神と人間が近づける特別な場所」という山の役割は、民族や文明をこえて共通している。"}, {"s": "第5段落（14〜15行目）", "t": "山に神のいますことを信じて疑わない民族は世界中に存在するものの、日本の｜修験道⦅しゅげんどう⦆〔語19〕のように、体系だった山岳修行をひとつの独立した宗教として長い時間をかけて発展させたケースがきわめてまれなことである。", "y": "山に神がいると信じる民族は世界中にいる。しかし日本の修験道のように、山での修行を一つの宗教にまで発展させた例はとてもめずらしい。"}, {"s": "第6段落（16〜18行目）", "t": "｜僧侶⦅そうりょ⦆が｜俗塵⦅ぞくじん⦆〔語2〕にまみれることを嫌って｜深山幽谷⦅しんざんゆうこく⦆〔語3〕に寺を｜建立⦅こんりゅう⦆し、そこで仙人のように｜瞑想⦅めいそう⦆にふけるという伝統なら、中国が大先輩である。とくに日本人観光客にも人気のある｜安徽省⦅あんきしょう⦆の｜黄山⦅こうざん⦆（一八四一メートル）は、詩人｜李白⦅りはく⦆が｜芙蓉⦅ふよう⦆〔注7〕に｜喩⦅たと⦆えたほど美しい山であり、神仙思想〔注8〕にまつわる伝説が多くある。", "y": "山奥に寺を建てて瞑想する伝統なら、中国のほうが先輩。黄山には神仙思想の伝説が多い。（世界の例その2）"}, {"s": "第7段落（19〜21行目）", "t": "韓国にも｜慶州⦅けいしゅう⦆の｜南山⦅ナムサン⦆（四六八メートル）のように、｜新羅⦅しらぎ⦆〔注9〕時代から信仰の対象となってきた霊山がある。私は日本が木の文化なら、韓国は石の文化だと以前から考えているのだが、南山にもあまたの石仏や石塔がひしめいている。韓国のシャーマン〔注10〕である｜巫堂⦅ムダン⦆も、南山を聖地として崇めている人が多い。", "y": "韓国にも南山のような霊山がある（日本は木の文化、韓国は石の文化）。（世界の例その3）"}, {"s": "第8段落（22〜23行目）", "t": "しかしそのような韓国の山にも、修験道らしきものは伝わっていない。山の神を迎えるために、さまざまな宗教儀礼を営んだり、山を霊場として修験や巡礼を教団組織化したりしてきたのは、やはり日本的現象といってよいだろう。", "y": "しかし韓国に修験道はない。山の神のための儀式をしたり、修験・巡礼を組織にしたりしてきたのは、日本だけの現象といえる。"}, {"s": "第9段落（24〜27行目）", "t": "ここで山の存在が、日本人の思考構造に与えた影響にもふれておきたい。無限の生命をもつ山は、人間よりはるかに偉大な存在であるが、決して人間を超越〔語11〕した存在ではない。白い雪をかぶった頂を雲の上に聳やかせるその姿は、｜神々⦅こうごう⦆しく雄大であるが、山は地上から遊離〔語10〕した存在ではない。どれだけ雄大な山も、｜蟻⦅あり⦆のように小さな人間と同じ地平に存在していることを、日本人はココロというよりも、カラダで理解していたのである。", "y": "【ここから話題が変わる】山は人間よりずっと偉大だが、人間の世界をこえた（天の上の）存在ではない。小さな人間と同じ地面の上にある。日本人はそれを、頭ではなく体で理解していた。"}, {"s": "第10段落（28〜30行目）", "t": "ここに、日本人の神観念の本質がある。日本人は山とか川とか具象〔語4〕世界に神の存在を信じることがあっても、まったく現実世界から遊離した超越的な神を信じることは、本質的に苦手なのである。｜形而上学⦅けいじじょうがく⦆〔語5〕を高尚な学問と考え、そこに没入できたのは、ごく一部のインテリに過ぎない。", "y": "だから日本人は、山や川など目に見える世界の神は信じても、現実から離れた「超越的な神」を信じるのは苦手。"}, {"s": "第11段落（31〜32行目）", "t": "そのことは日本文化の特質となっていて、今まで日本人が世界思想史に影響をおよぼすような哲学思想を生みだしていないのは、超越的な真理を追究するという思考基盤がないからである。", "y": "そのため日本人は、世界に影響するような哲学を生みださなかった。超越的な真理を追いかける考え方の土台がないから。"}, {"s": "第12段落（33〜34行目）", "t": "その代わり、産業技術においては目覚ましいコウ【ケン】（イ）を残している。つまり日本人は、抽象的な理論よりも、具体的なモノ作りにおいて、｜俄然⦅がぜん⦆強みを発揮するのである。一言でいえば、日本人は徹頭徹尾〔語6〕、具象の民なのだ。", "y": "その代わり、産業技術では大きな貢献をした。日本人は理論よりも具体的なモノ作りに強い＝「具象の民」。"}, {"s": "第13段落（35〜37行目）", "t": "山に暮らす｜木地師⦅きじし⦆〔注11〕が見事に美しく、しかもきわめて実用的な木工品を作りだしたように、近代産業社会においても、日本人はモノ作りにおいて、その才能を最も美しく開花させることができた。戦後経済の奇跡的復興も、日本人がその特技を｜活⦅い⦆かしたからこそ可能になったといえる。", "y": "木地師の木工品のように、近代産業でもモノ作りで才能を発揮した。戦後の奇跡的な復興もそのおかげ。"}, {"s": "第14段落（38〜40行目）", "t": "日本人は｜思惟⦅しい⦆〔語17〕を深めようとするときも、まずモノを作りはじめ、その思惟した結果を表現しようとするときも、またモノを作りはじめる。それはロダン〔注12〕の考える人のように頭をかかえこんで思惟する〈アタマの哲学〉ではなく、手先を動かしながら思惟する〈手の哲学〉なのである。", "y": "日本人は、考えるときも、考えた結果を表すときも、まずモノを作る。頭をかかえて考える〈アタマの哲学〉ではなく、手を動かしながら考える〈手の哲学〉。"}, {"s": "第15段落（41〜44行目）", "t": "【このように日本人を具象の民に育てあげたのが、山という具体的な神の姿にほかならない】（Ｂ）。この国における山の存在を正確に把握することが、日本人やその文化を正しく理解する契機〔語18〕となることを、ここで改めて強調しておきたい。それにしても、同じ地球上に生きる人間同士であっても、どのような神を信じるかによって、その集団が生みだすことになる文化や社会の形式が、かくまで決定的に影響を受けることに驚かざるを得ない。", "y": "【意味段落①のまとめ】日本人を「具象の民」に育てたのは、山という目に見える神の姿。どんな神を信じるかで、文化や社会の形がここまで決まることにおどろく。"}, {"s": "第16段落（45〜48行目）", "t": "【古代ギリシア人は、独特の生命哲学をもっていた】（Ｃ）。それはビオスとゾーエーという言葉で表現される生命の二面性についてである。ビオスというのは、個性のはっきりとした一回性〔語16〕の生命のことであり、有限である。まさしく人間の生命はビオスの典型であり、それには一定の寿命があるが、場合によっては寿命をまっとうすることなく、病気や事故で容易に息絶えてしまうはかない命である。", "y": "【ここから意味段落②】古代ギリシア人は、命を二つに分けて考えた。ビオス＝個性があり、一回きりで、限りのある命。人間の命がその代表。"}, {"s": "第17段落（49〜50行目）", "t": "反対にゾーエーのほうは、【リン】（ウ）カクのはっきりとしない没個性的〔語15〕な生命であるが、永遠に破壊されることがない。｜念珠⦅ねんじゅ⦆の一つ一つの｜珠⦅たま⦆がビオスとしたら、それをつなぎ止めている糸がゾーエーであり、それは無限なる神の命といってもよい。", "y": "ゾーエー＝形がはっきりしないが、永遠にこわれない命（神の命）。念珠でいえば、珠がビオス、珠をつなぐ糸がゾーエー。"}, {"s": "第18段落（51〜54行目）", "t": "このゾーエー的生命をこの地上で最も具体的に、人間の肉眼に見える形で体現してくれているのが、ほかならぬ山なのである。〈原初の生命体〉である山には、死というものがない。それは永続する生命なのである。山は動物や植物の死を無条件に受け入れるが、必ず彼らを再生させる。それは毎日、山に｜呑⦅の⦆み込まれ、山から吐きだされる太陽の動きを見ているだけで、納得できることだ。", "y": "ゾーエーを目に見える形で表しているのが山。山には死がなく、動物や植物の死を受け入れて、必ずよみがえらせる。"}, {"s": "第19段落（55〜58行目）", "t": "だから人間が、山の姿が神々しいと感じるとき、その感覚の深層には、ビオスがゾーエーに対して抱く根源的な｜憧憬⦅しょうけい⦆〔語12〕が潜んでいるといってよい。しかも人間が山から受けた啓示は、少しも抽象的ではなく、きわめて即物的〔語7〕であった。山は、水、動物、木材、木の実などのモノという具象を惜しみなく与え続けることによって、ゾーエーといった生命の永続性を人間に教えてくれたのである。", "y": "人が山を神々しいと感じるのは、ビオス（人間）がゾーエー（山）にあこがれているから。山は水・動物・木材・木の実などのモノを与え続けて、命が続いていくことを人間に教えた。"}, {"s": "第20段落（59〜62行目）", "t": "人間はみずからのビオスたる生命を支えてくれる山のゾーエーに対して、おのずから頭が下がる思いを抱いただろうし、そのような素朴な思いが、やがて山に対する深い宗教感情に発展していったと考えられる。ところがロゴス〔注13〕の国に育ったギリシア人とちがって、この日本列島に住みついた民族は、自分たちの生命哲学を論理的に語ることはせず、なんとなく情緒的に理解して、すでに｜事足⦅ことた⦆れり〔語8〕としてきたのである。", "y": "命を支えてくれる山に頭が下がる思い → 山への深い宗教感情になった。ただ日本人は、ギリシア人とちがって、それを理屈で語らず、なんとなく気持ちで理解してきた。"}, {"s": "第21段落（63〜65行目）", "t": "修験や巡礼におもむく人々は、ケワしい道を一歩一歩登りつつ、その苦しい息遣いの中にこそ、自分の有限生命が無限生命の中に呑み込まれていくことを体感していたのではないだろうか。生と死をもつ小さな生命を｜数珠⦅じゅず⦆つなぎに｜繋⦅つな⦆ぎ止める大きな生命、それが山だ。山こそ、すべての生命のふるさと……日本人は太古の昔から、そのように感じ取ってきたのである。", "y": "修験や巡礼の人は、苦しい山道の中で「自分の限りある命が、限りない命に包まれていく」ことを体で感じていた。山こそ、すべての命のふるさと。"}, {"s": "第22段落（66〜68行目）", "t": "ところで日本人は、一般的に神道と仏教の二つの宗教を信じているとされており、しかも神道は｜八百万⦅やおよろず⦆の神々を拝するわけだから、どこまでも多神教的な宗教文化をもっているといえる。「｜鰯⦅いわし⦆の頭も信心から」〔語9〕という｜諺⦅ことわざ⦆があるほどに、ひょっとしたら鰯の頭ですら拝みかねない信仰上の、いい加減さがある。", "y": "【ここから意味段落③】日本人は神道と仏教を信じ、八百万の神を拝む多神教的な文化。鰯の頭でも拝みそうな、いい加減さもある。"}, {"s": "第23段落（69〜70行目）", "t": "しかし、それはあくまで表面的な捉え方であって、もう少し注意深く観察してみれば、日本人の宗教感情にもまた、一神教徒的な側面があることに気づく。では、いったい日本人は何を信じているのか。", "y": "しかしそれは表面だけの見方。よく見ると、日本人の宗教感情には「一神教」のような面もある。では何を信じているのか？（問題提起）"}, {"s": "第24段落（71〜72行目）", "t": "それは姿を見せぬ超越的一神ではなく、この世に存在するすべてのモノに宿る〈いのち〉にほかならない。それは先に言及したギリシア語のゾーエー的生命のことである。", "y": "答え：姿の見えない超越的な一つの神ではなく、すべてのモノに宿る〈いのち〉。それはゾーエーのこと。"}, {"s": "第25段落（73〜76行目）", "t": "お寺に行けば、本堂には｜釈迦如来⦅しゃかにょらい⦆にはじまって、薬師如来、｜観音菩薩⦅かんのんぼさつ⦆、｜普賢⦅ふげん⦆菩薩、｜文殊⦅もんじゅ⦆菩薩等々、数限りない仏や菩薩たちが微笑みを浮かべている。そこで一心に手を合わせている参拝客も、自分がいったいどの仏像を拝しているのか、はっきりと自覚している人はまれであろう。そしてそれが少しも問題とならないのは、ホトケという漠然とした〈いのち〉の姿を拝んでいるからである。", "y": "例①お寺：たくさんの仏像があり、どれを拝んでいるか分かっていない人が多い。それでも問題ないのは、「ホトケ」というぼんやりとした〈いのち〉を拝んでいるから。"}, {"s": "第26段落（77〜79行目）", "t": "神社でも同じことがいえる。だいたい神社の境内には、大小の｜祠⦅ほこら⦆が多すぎて、いったいどの神様に｜賽銭⦅さいせん⦆をあげれば、ご利益があるのかさえ、はっきりとしないぐらいだ。神々の細胞分裂が無際限であることをこの眼で確かめたければ、日本の神社かインドのヒンズー寺院か、どちらかに行くにかぎる。", "y": "例②神社：祠が多すぎて、どの神様にお賽銭をあげればいいのかもはっきりしない。"}, {"s": "第27段落（80〜82行目）", "t": "それでも日本人は、一向に気にするふうでもない。なぜなら、彼らは常に一つのものを拝んでいるからである。それが途切れない生命力としての〈いのち〉である。その〈いのち〉の確かな存在を、山という地上に泰然〔語13〕と【チン】（エ）ザするカミの姿から実感し、その感覚を体内の記憶装置に刷り込んできたのが日本人なのである。", "y": "それでも日本人が気にしないのは、いつも「一つのもの」＝途切れない〈いのち〉を拝んでいるから。日本人はそれを、どっしりと構える山の姿から感じ取り、体にしみこませてきた。"}, {"s": "第28段落（83〜86行目）", "t": "ただ複数の神仏を拝む習慣は、日本だけでなく東南アジア各地にも見受けられるので、日本人の【セン】（オ）バイ特許〔語20〕にするわけにはいかない。しかしここで指摘しておきたいのは、これまで一神教といえば、おおよそユダヤ教、キリスト教、イスラム教のことを意味したが、日本の宗教も一皮むけば、立派に一神教的な性格をおびている事実である。しかも、その礼拝の対象となっているのが人格神の意志力ではなく、個を隔絶した〈いのち〉そのものであるところに特徴がある。", "y": "【筆者の結論】日本の宗教も、表面をはがせば一神教的。ただし拝んでいるのは人格をもった神ではなく、個をこえた〈いのち〉そのもの。そこが特徴。"}], "CHU": ["サンスクリット語――古代・中世にインドや東南アジアで公用語として用いられていた言語。", "高千穂峰――宮崎県と鹿児島県の県境に位置する火山。日本神話では、太陽神である天照大神の孫であるニニギノミコトが、日本の国土を統治するために降臨した山だとされている。", "処女峰――まだ誰も登頂したことのない山のこと。", "ヒラリー卿――ニュージーランドの登山家（一九一九〜二〇〇八）。一九五三年にエベレストに初登頂した。", "モーセ――紀元前一三世紀頃に活躍したとされる古代イスラエル民族の伝説的指導者。", "アッカディア語――アッカド語。古代メソポタミアで用いられた言語。", "芙蓉――植物の名称。大きい花を咲かせ、美女の喩えとして用いられる。", "神仙思想――古代中国の神秘思想の一つ。数々の修行をして不老不死の仙人になることを目指した。", "新羅――古代朝鮮の王朝。", "シャーマン――精霊や死霊などと交わることのできる能力をもち、それによって治療や予言などを行う人のこと。", "木地師――木材からお盆やお椀などの日用品を作る職人のこと。", "ロダン――フランスの彫刻家（一八四〇〜一九一七）。", "ロゴス――理性。論理。"], "GOKU": ["啓示（けいじ）――神が、人間の力では知りえない真理を人間に示すこと。", "俗塵（ぞくじん）――世間のわずらわしい物事。", "深山幽谷（しんざんゆうこく）――人のいない、奥深く静かな山や谷。", "具象（ぐしょう）――はっきりとした姿・形をもっていること。対義語は「抽象」。", "形而上学（けいじじょうがく）――現実の物事から離れて、その背後にある本質などを探究する学問。", "徹頭徹尾（てっとうてつび）――始めから終わりまで。どこまでも。", "即物的（そくぶつてき）――物質的なもの（目に見えるモノ）を中心にして考えるさま。", "事足れり（ことたれり）――「事足る」＝十分である。間に合う。「事足れり」は「それで十分だ」。", "鰯の頭も信心から――鰯の頭のようなつまらないものも、信仰すれば価値があるように思えるということ。", "遊離（ゆうり）――他から離れて、別に存在すること。", "超越（ちょうえつ）――ある範囲や限界をはるかにこえていること。ここでは、人間の世界をこえた天の上のような存在であること。", "憧憬（しょうけい）――あこがれ。", "泰然（たいぜん）――落ち着いていて、物事に動じないさま。", "普遍性（ふへんせい）――すべてのものに共通してあてはまる性質。", "没個性的（ぼつこせいてき）――個性がなく、一つ一つの区別がつかないさま。", "一回性（いっかいせい）――一度きりで、二度とくり返されないこと。", "思惟（しい）――深く考えること。", "契機（けいき）――きっかけ。", "修験道（しゅげんどう）――山にこもって厳しい修行をし、不思議な力を得ようとする日本独自の宗教。", "専売特許（せんばいとっきょ）――ここでは「その人だけが得意とすること・その人だけのもの」。"], "UNITS": [{"id": "h", "no": "①", "name": "本番の問題（問1〜6）", "sub": "解答番号1〜11・模範解答と照合済み"}, {"id": "k", "no": "②", "name": "漢字（読み・書き）", "sub": "問1の熟語＋本文の難しい漢字"}, {"id": "g", "no": "③", "name": "語句の意味", "sub": "語句チェック＋本文の重要語"}, {"id": "t", "no": "④", "name": "対比とキーワード", "sub": "ビオス⇔ゾーエー・具象の民など"}, {"id": "n", "no": "⑤", "name": "内容の理解", "sub": "段落ごとの「なぜ・何」"}], "Q": [{"id": "h1", "u": "h", "q": "傍線部(ア)「ケワしい」のカタカナ部分と同じ漢字を含むものは？", "a": "会議がケンアクな雰囲気になる", "o": ["品質をケンサする", "シンケンなまなざし", "身に覚えのないケンギをかけられた"], "x": "(ア)「ケワしい」＝「険しい」。会議がケンアクな＝険悪。ほかは、ケンサ＝検査、シンケン＝真剣、ケンギ＝嫌疑。「険・検・剣・験」は形が似ているので注意。", "lab": "問1(ア)"}, {"id": "h2", "u": "h", "q": "傍線部(イ)「コウケン」のカタカナ部分と同じ漢字を含むものは？", "a": "ケンシン的に世話をする", "o": ["会議でケンセツ的な発言をする", "両親ともにケンザイである", "ケンアンを解決する"], "x": "(イ)「コウケン」＝「貢献」。ケンシン的＝献身的。ほかは、ケンセツ的＝建設的、ケンザイ＝健在、ケンアン＝懸案（まだ解決していない問題）。", "lab": "問1(イ)"}, {"id": "h3", "u": "h", "q": "傍線部(ウ)「リンカク」のカタカナ部分と同じ漢字を含むものは？", "a": "彼はダイシャリンの活躍を見せた", "o": ["フウリンの音色を楽しむ", "リンリ的に許されない行為", "高層ビルがリンリツする"], "x": "(ウ)「リンカク」＝「輪郭」。ダイシャリン＝大車輪。ほかは、フウリン＝風鈴、リンリ＝倫理、リンリツ＝林立。", "lab": "問1(ウ)"}, {"id": "h4", "u": "h", "q": "傍線部(エ)「チンザ」のカタカナ部分と同じ漢字を含むものは？", "a": "暴動は政府によってチンアツされた", "o": ["山海のチンミを満喫する", "彼はいつでもチンチャク冷静だ", "国会議員にチンジョウする"], "x": "(エ)「チンザ」＝「鎮座」（神霊が一定の場所にしずまっていること）。チンアツ＝鎮圧。ほかは、チンミ＝珍味、チンチャク＝沈着、チンジョウ＝陳情。", "lab": "問1(エ)"}, {"id": "h5", "u": "h", "q": "傍線部(オ)「センバイ」のカタカナ部分と同じ漢字を含むものは？", "a": "研究にセンネンする", "o": ["野球でセンセイ点をあげる", "新商品のセンデンを担当する", "人間の性格はセンサバンベツだ"], "x": "(オ)「センバイ特許」＝「専売特許」（ここでは、その人だけが得意とすること）。センネン＝専念。ほかは、センセイ点＝先制点、センデン＝宣伝、センサバンベツ＝千差万別。", "lab": "問1(オ)"}, {"id": "h6", "u": "h", "q": "傍線部A「未踏峰の山が一つや二つ地球上に残っていてほしいような気がする」とあるが、それはなぜか。その説明として最も適当なものは？", "a": "人の足に踏み入れられていないことで、山に対して人間が感じる威厳や崇高さがより高まるように思われるから。", "o": ["自然破壊の進む中、環境のために未踏峰に残された数少ない原初の自然だけは守らなければならないと考えるから。", "地球上のすべての山が登り尽くされると、処女峰に情熱を燃やしている登山家が目的を失ってかわいそうだから。", "人の足に踏み入れられることで、山が本来有する神聖さや無限の生命が完全に失われてしまうと考えるから。"], "x": "【根拠】①直後で筆者は「すべての空間を人間の足が踏み締めなければならない理由はない」と言い、初登頂をめざす登山家とはちがって、山の宗教文化を大切にする立場にいる。②第2段落に「人間の足が踏み入れていない山は…よけいに崇高に見える」「威厳に満ちた存在」とある。→〈崇高さ〉と〈威厳〉にふれた選択肢が正解。\n【ほかの選択肢】「自然破壊・環境」の話は本文にない。筆者は登山家に同情していない。「神聖さや無限の生命が完全に失われる」とまでは書かれていない。", "lab": "問2", "pr": [1, 2]}, {"id": "h7", "u": "h", "q": "傍線部B「このように日本人を具象の民に育てあげたのが、山という具体的な神の姿にほかならない」とは、どういうことか。その説明として最も適当なものは？", "a": "人間を超越した神ではなく、山などの具象世界にいる神を信じるという神観念が、日本人を、抽象的な理論よりも具体的なモノ作りに才能を発揮し、モノを通して思考するという「具象の民」に育て上げたということ。", "o": ["神の存在を人間と同じ地平にあるものとみなす神観念が、日本人を、超越的な神を信じず、作られたモノにしか神の存在を信じることができない「具象の民」に育て上げたということ。", "人間を超越した神だけでなく、具象世界のすべてに神の存在を信じる多神教的な神観念が、日本人を、モノを通してしか思考できず、モノ作りにしか才能を発揮できない「具象の民」に育て上げたということ。", "人間を超越した神が、山や川などという具体的な姿をとって現れるとする神観念が、日本人を、具体的なモノを通して超越的な真理を形にしようとする「具象の民」に育て上げたということ。"], "x": "【根拠】「このように」があるので、前の内容をまとめればよい。\n・日本人の神観念：山は偉大だが人間と同じ地平にある→「具象世界に神の存在を信じる」が「超越的な神を信じることは苦手」（28〜29行目）\n・具象の民：「抽象的な理論よりも、具体的なモノ作り」に強い（33〜34行目）、手を動かしながら考える〈手の哲学〉（38〜40行目）\n→この二つをおさえた選択肢が正解。\n【ほかの選択肢】「作られたモノにしか神を信じられない」…山や川は作られたモノではない。「超越した神だけでなく」…日本人は超越的な神が苦手。「しか…できない」も言いすぎ。「超越した神が姿をとって現れる」「超越的な真理を形に」…本文と逆。", "lab": "問3", "pr": [8, 9, 10, 11, 12, 13, 14]}, {"id": "h8", "u": "h", "q": "傍線部C「古代ギリシア人は、独特の生命哲学をもっていた」とあるが、筆者は、古代ギリシアの「ビオス」と「ゾーエー」という生命観を用いて、人間と山との関係をどのように述べているか。その説明として最も適当なものは？", "a": "「ビオス」という有限の生命をもつ人間は、「ゾーエー」という永遠の生命を具体的に体現している山に心の底であこがれを抱くと同時に、自己の生命が山によって支えられていることを実感し、山に畏敬の念を抱いた。", "o": ["「ビオス」という一回限りの生命をもつ人間は、「ゾーエー」という死と再生を何度も繰り返す生命としての山にあこがれを抱き、同時に、自分たちの生命を支える食料を惜しみなく与え続ける山に畏敬の念を抱いた。", "自分たちの生命哲学を論理的に語ることをしなかった人間は、人などにモノを惜しみなく与えて「ビオス」や「ゾーエー」といった生命のありようを教えてくれる山の「ゾーエー」的生命に畏敬の念を抱いた。", "山がもつ「ゾーエー」という永遠の生命を「ビオス」という形で具体的に体現している人間は、山に登るという行為を通して、山を自分たちの生命のふるさとだと感じ、山のもつ永続性に畏敬の念を抱いた。"], "x": "【根拠】ビオス＝個性のある一回きりの有限な命＝人間（46〜48行目）、ゾーエー＝永遠にこわれない命で、それを目に見える形で表すのが山（49〜51行目）。人が山を神々しいと感じるのは「ビオスがゾーエーに対して抱く根源的な憧憬」（55〜56行目）。山はモノを与え続けて命の永続性を教え（56〜58行目）、命を支える山に「頭が下がる思い」をもった（59行目）。\n【ほかの選択肢】「死と再生を何度も繰り返す山」…山には「死というものがない」（52行目）。「論理的に語らなかった」のは日本人で、ビオスとゾーエーはギリシアの考え。また山が「ビオス」を教えたとは書いていない。「ゾーエーをビオスという形で体現している人間」…ゾーエーを体現しているのは山。", "lab": "問4", "pr": [15, 16, 17, 18, 19]}, {"id": "h9", "u": "h", "q": "この文章で述べられている日本人の山に対する考え方の説明として最も適当なものは？", "a": "具象世界に神の存在を信じる日本人は、自己の有限の生命をつなぎ止める山という具体的な神の姿に、途切れることなく永続する生命力としての〈いのち〉を感じ、それを論理的に語るのではなく、修験や巡礼という身体的行為を通して具体的に体感しようとした。", "o": ["人間と神とを同じ地平で考える日本人は、すべての死を受け入れ、再生させる山に宿る、現実世界を超越した神の姿にあこがれを抱き、それに近づくために修験や巡礼という苦行を通して、自己の有限なる生命を超える途切れない生命力としての〈いのち〉を手に入れようとした。", "人間と神とを同じ地平で考える日本人は、ギリシア人のように有限の生命と永遠の生命とを分けて考えるのではなく、自己の生命も山という具体的な神の生命も同じものとみなし、修験や巡礼によって、山と自己とがお互いの〈いのち〉を通して途切れることなく一体化することを目指した。", "具象世界に神の存在を信じる日本人は、ホトケや神という漠然とした〈いのち〉ではなく、自己の有限の生命を支える永遠の生命として、具体的な存在である山の〈いのち〉を信仰し、日本固有の信仰としてさまざまな宗教儀礼を営んだり、修験や巡礼を教団組織化したりすることで、その信仰を発展させた。"], "x": "【根拠】①日本人は生命哲学を論理的に語らず、情緒的に理解してきた（61行目）。②修験や巡礼という体を使う行為で「有限生命が無限生命の中に呑み込まれていくこと」を体感（63〜64行目）。③山は「小さな生命を数珠つなぎに繋ぎ止める大きな生命」（64行目）。④日本人は「途切れない生命力としての〈いのち〉」を山の姿から実感（80〜81行目）。\n【ほかの選択肢】「現実世界を超越した神の姿にあこがれ」…日本人は超越的な神が苦手。「自己の生命も山の生命も同じものとみなし」…有限と無限は別のもの。「ホトケや神という漠然とした〈いのち〉ではなく」…お寺でも神社でも、漠然とした〈いのち〉を拝んでいる（75行目）。", "lab": "問5", "pr": [19, 20, 26, 27]}, {"id": "h10", "u": "h", "q": "この文章を授業で読んだNさんは、次の【ノート】を作成した。\n【ノート】\n●【Ⅰ】（1〜44行目）\n　・山を聖地とする世界各地の例\n　・山と日本人の思考構造との関係\n●山と人間との関係（45〜65行目）\n　・古代ギリシアの生命哲学\n　　ビオス＝有限の生命＝人間の生命\n　　ゾーエー＝永続する生命＝山\n●日本人の宗教感情（66〜86行目）\n　・日本人…多神教的な宗教文化 ⇔【Ⅱ】\n　　→X 寺や神社の複数の仏や菩薩、祠\n空欄Ⅰ・Ⅱに入る語句の組合せとして最も適当なものは？", "a": "Ⅰ 山の存在が日本人の文化・社会に与えた影響／Ⅱ〈いのち〉を信仰する一神教徒的側面", "o": ["Ⅰ 日本人の山への信仰心の強さ／Ⅱ 他の文化に比べて際立って特殊", "Ⅰ 山岳信仰に表れる〈具象の民〉という日本人の民族性／Ⅱ 是正すべき統一性のなさ", "Ⅰ 聖地としての山が日本人の文化・社会に与えた影響／Ⅱ 信仰対象が山に集約する"], "x": "【Ⅰ】1〜44行目は、世界の山の例 → 日本の修験道は独特 → 山が日本人の思考（具象の民）に与えた影響 → 「どのような神を信じるかで文化や社会の形式が決まる」（43〜44行目）という流れ。→「山の存在が日本人の文化・社会に与えた影響」。\n【Ⅱ】「多神教的」と⇔（反対）になるもの。「日本人の宗教感情にもまた、一神教徒的な側面がある」（69〜70行目）、信じているのは〈いのち〉（71行目）。\n【ほかの選択肢】「信仰心の強さ」「他の文化に比べて特殊」…説明がない（複数の神仏を拝む習慣は東南アジアにもあると書いている）。「是正すべき」…筆者は批判していない。「信仰対象が山に集約する」…対象はあらゆるモノに宿る〈いのち〉。", "lab": "問6(i)"}, {"id": "h11", "u": "h", "q": "【ノート】にある傍線部X（寺や神社の複数の仏や菩薩、祠）の例について、本文中でこうした例を示した筆者の意図として考えられる最も適当なものは？", "a": "多くの神仏を拝む日本人の宗教感情に、一つの〈いのち〉を拝む一神教徒的側面があることを示すため。", "o": ["多くの神仏を拝む日本人の宗教感情が、一神教徒の多い西洋に比べていい加減であることを示すため。", "多くの神仏を拝む日本人の宗教観の根底に、永遠の〈いのち〉である山を信仰する宗教感情があることを示すため。", "多くの神仏を拝む日本人の宗教観の根底に、超越的な一神を信じる宗教感情があることを示すため。"], "x": "【具体例の意図】具体例は、筆者の主張をわかりやすくするために使われる。筆者は「多神教的…いい加減さ」（66〜68行目）の後で「しかし…一神教徒的な側面がある」（69〜70行目）と言い、お寺・神社の例のあとで「常に一つのものを拝んでいる…途切れない生命力としての〈いのち〉」（80〜81行目）と主張している。\n【ほかの選択肢】「西洋に比べていい加減」…そう批判する内容は本文にない。「山を信仰する」…日本人が拝むのは〈いのち〉で、山はそれを実感させる姿。「超越的な一神を信じる」…「姿を見せぬ超越的一神ではなく」（71行目）と否定されている。", "lab": "問6(ii)", "pr": [21, 22, 23, 24, 25, 26, 27]}, {"id": "k01", "u": "k", "q": "「崇高」の読みは？", "a": "すうこう", "o": ["そうこう", "しゅうこう", "すいこう"], "src": "崇高なもの"}, {"id": "k02", "u": "k", "q": "「豊穣」の読みは？", "a": "ほうじょう", "o": ["ほうのう", "ぶじょう", "ほうじょく"], "src": "豊穣"}, {"id": "k03", "u": "k", "q": "「聳え立つ」の読みは？", "a": "そびえたつ", "o": ["おびえたつ", "そばえたつ", "けわえたつ"], "src": "聳え立って"}, {"id": "k04", "u": "k", "q": "「瞑想」の読みは？", "a": "めいそう", "o": ["みょうそう", "べいそう", "めんそう"], "src": "瞑想"}, {"id": "k05", "u": "k", "q": "「建立」の読みは？", "a": "こんりゅう", "o": ["けんりつ", "こんりつ", "けんりゅう"], "src": "寺を建立"}, {"id": "k06", "u": "k", "q": "「俗塵」の読みは？", "a": "ぞくじん", "o": ["ぞくでん", "ぞくしん", "ぞくちり"], "src": "俗塵"}, {"id": "k07", "u": "k", "q": "「崇める」の読みは？", "a": "あがめる", "o": ["いさめる", "とがめる", "あやめる"], "src": "崇めている"}, {"id": "k08", "u": "k", "q": "「俄然」の読みは？", "a": "がぜん", "o": ["がいぜん", "かぜん", "ぎぜん"], "src": "俄然"}, {"id": "k09", "u": "k", "q": "「思惟」の読みは？", "a": "しい", "o": ["しわい", "しずい", "しうい"], "src": "思惟を深め"}, {"id": "k10", "u": "k", "q": "「念珠」の読みは？", "a": "ねんじゅ", "o": ["ねんしゅ", "ねんず", "ねんたま"], "src": "念珠"}, {"id": "k11", "u": "k", "q": "「数珠」の読みは？", "a": "じゅず", "o": ["すうじゅ", "かずたま", "すじゅ"], "src": "数珠"}, {"id": "k12", "u": "k", "q": "「八百万」の読みは？", "a": "やおよろず", "o": ["はっぴゃくまん", "やおまん", "はちおよろず"], "src": "八百万"}, {"id": "k13", "u": "k", "q": "「諺」の読みは？", "a": "ことわざ", "o": ["いいつたえ", "たとえ", "ことだま"], "src": "諺があるほど"}, {"id": "k14", "u": "k", "q": "「祠」の読みは？", "a": "ほこら", "o": ["やしろ", "まつり", "ひこら"], "src": "祠が多すぎ"}, {"id": "k15", "u": "k", "q": "「賽銭」の読みは？", "a": "さいせん", "o": ["しんせん", "せいせん", "ざいせん"], "src": "賽銭"}, {"id": "k16", "u": "k", "q": "「泰然」の読みは？", "a": "たいぜん", "o": ["だいぜん", "たいねん", "あんぜん"], "src": "泰然"}, {"id": "k17", "u": "k", "q": "「隔絶」の読みは？", "a": "かくぜつ", "o": ["かくせつ", "へだぜつ", "かくたつ"], "src": "隔絶"}, {"id": "kw01", "u": "k", "q": "「ケワしい」のカタカナ部分を漢字にすると？", "a": "険しい", "o": ["検しい", "験しい", "剣しい"], "src": "天を突くような"}, {"id": "kw02", "u": "k", "q": "「コウケン（を残す）」のカタカナ部分を漢字にすると？", "a": "貢献", "o": ["貢健", "功献", "公献"], "src": "産業技術"}, {"id": "kw03", "u": "k", "q": "「リンカク」のカタカナ部分を漢字にすると？", "a": "輪郭", "o": ["倫郭", "輪覚", "林郭"], "src": "没個性的"}, {"id": "kw04", "u": "k", "q": "「チンザする」のカタカナ部分を漢字にすると？", "a": "鎮座", "o": ["沈座", "陳座", "珍座"], "src": "カミの姿"}, {"id": "kw05", "u": "k", "q": "「センバイ特許」のカタカナ部分を漢字にすると？", "a": "専売", "o": ["先売", "宣売", "専買"], "src": "バイ特許"}, {"id": "kw06", "u": "k", "q": "「スウコウなもの」のカタカナ部分を漢字にすると？", "a": "崇高", "o": ["宗高", "崇功", "数高"]}, {"id": "kw07", "u": "k", "q": "「イゲンに満ちた」のカタカナ部分を漢字にすると？", "a": "威厳", "o": ["偉厳", "威源", "異厳"]}, {"id": "kw08", "u": "k", "q": "「ユウリした存在」のカタカナ部分を漢字にすると？", "a": "遊離", "o": ["有離", "誘離", "遊利"]}, {"id": "kw09", "u": "k", "q": "「人間をチョウエツした」のカタカナ部分を漢字にすると？", "a": "超越", "o": ["超悦", "跳越", "超閲"]}, {"id": "kw10", "u": "k", "q": "「テットウテツビ」のカタカナ部分を漢字にすると？", "a": "徹頭徹尾", "o": ["撤頭撤尾", "徹頭撤尾", "鉄頭鉄尾"]}, {"id": "kw11", "u": "k", "q": "「ソクブツ的」のカタカナ部分を漢字にすると？", "a": "即物", "o": ["則物", "促物", "測物"]}, {"id": "kw12", "u": "k", "q": "「フヘン性」のカタカナ部分を漢字にすると？", "a": "普遍", "o": ["不変", "普辺", "不偏"], "x": "「不変」はかわらないこと、「普遍」はすべてに共通すること。"}, {"id": "kw13", "u": "k", "q": "「理解するケイキ」のカタカナ部分を漢字にすると？", "a": "契機", "o": ["契期", "計機", "景気"]}, {"id": "g01", "u": "g", "q": "「啓示」の意味は？", "a": "神が、人間の力では知りえない真理を人間に示すこと", "o": ["人に頼んで教えを受けること", "目に見えるように展示すること", "自分の考えを強く主張すること"], "src": "啓示"}, {"id": "g02", "u": "g", "q": "「俗塵」の意味は？", "a": "世間のわずらわしい物事", "o": ["古い寺にたまったちり", "身分の低い人々", "昔からの言い伝え"], "src": "俗塵"}, {"id": "g03", "u": "g", "q": "「深山幽谷」の意味は？", "a": "人のいない、奥深く静かな山や谷", "o": ["雪におおわれた高い山", "人が多く集まる名所", "深く暗い洞くつ"], "src": "深山幽谷"}, {"id": "g04", "u": "g", "q": "「具象」の意味は？", "a": "はっきりとした姿・形をもっていること", "o": ["頭の中だけで考えた、形のないもの", "道具を使って物を作ること", "偶然に起こること"], "src": "具象世界"}, {"id": "g05", "u": "g", "q": "「具象」の対義語は？", "a": "抽象", "o": ["具体", "現象", "印象"]}, {"id": "g06", "u": "g", "q": "「形而上学」の意味は？", "a": "現実の物事から離れて、その背後にある本質などを探究する学問", "o": ["形のある物の大きさを測る学問", "社会のしくみを調べる学問", "人間の体のしくみを研究する学問"], "src": "形而上学"}, {"id": "g07", "u": "g", "q": "「徹頭徹尾」の意味は？", "a": "始めから終わりまで。どこまでも", "o": ["頭のてっぺんから足の先までの身なり", "少しずつ変わっていくこと", "途中であきらめること"], "src": "徹頭徹尾"}, {"id": "g08", "u": "g", "q": "「即物的」の意味は？", "a": "物質的なもの（目に見えるモノ）を中心にして考えるさま", "o": ["理屈をつきつめて考えるさま", "心の中のことを大切にするさま", "すぐに結果を求めるさま"], "src": "即物的"}, {"id": "g09", "u": "g", "q": "「事足れり（事足る）」の意味は？", "a": "十分である。それでよいとする", "o": ["事件が起こる", "物事が足りない", "仕事が多すぎる"], "src": "事足れり"}, {"id": "g10", "u": "g", "q": "「鰯の頭も信心から」の意味は？", "a": "つまらないものも、信仰すれば価値があるように思えるということ", "o": ["小さなことでもこつこつ続ければ大きな成果になる", "身分の低い者も大切にするべきだ", "安いものには安いなりの理由がある"], "src": "鰯の頭も信心から"}, {"id": "g11", "u": "g", "q": "「超越」の意味は？", "a": "ある範囲や限界をはるかにこえていること", "o": ["他人の考えにそのまま従うこと", "境界線のぎりぎりにいること", "少しずつ追いついていくこと"], "src": "超越した存在"}, {"id": "g12", "u": "g", "q": "「遊離」の意味は？", "a": "他から離れて、別に存在すること", "o": ["遊びに夢中になること", "仲間とはぐれて迷うこと", "何度も行き来すること"], "src": "遊離した存在"}, {"id": "g13", "u": "g", "q": "「普遍性」の意味は？", "a": "すべてのものに共通してあてはまる性質", "o": ["いつまでも変わらない性質", "かたよった見方", "めずらしく特別な性質"], "src": "普遍性"}, {"id": "g14", "u": "g", "q": "「一回性」の意味は？", "a": "一度きりで、二度とくり返されないこと", "o": ["何度でもくり返されること", "一回で全部終わらせること", "一回ごとに形が変わること"], "src": "一回性の生命"}, {"id": "g15", "u": "g", "q": "「没個性的」の意味は？", "a": "個性がなく、一つ一つの区別がつかないさま", "o": ["個性が強く、目立つさま", "死んでしまったさま", "一つにまとまらないさま"], "src": "没個性的"}, {"id": "g16", "u": "g", "q": "「憧憬」の意味は？", "a": "あこがれ", "o": ["うらみ", "おそれ", "あきらめ"], "src": "憧憬"}, {"id": "g17", "u": "g", "q": "「泰然」の意味は？", "a": "落ち着いていて、物事に動じないさま", "o": ["いばって偉そうにするさま", "ぼんやりしているさま", "あわてて落ち着かないさま"], "src": "泰然と"}, {"id": "g18", "u": "g", "q": "「専売特許（本文での意味）」の意味は？", "a": "その人だけが得意とすること・その人だけのもの", "o": ["国が決めた値段で売ること", "だれでも自由に使える技術", "新しく発明したもの"], "src": "バイ特許"}, {"id": "g19", "u": "g", "q": "「一皮むけば」の意味は？", "a": "表面の見かけを取りのぞいてみると", "o": ["少し成長すると", "外から見ると", "何度も試すと"], "src": "一皮むけば"}, {"id": "g20", "u": "g", "q": "「契機」の意味は？", "a": "きっかけ", "o": ["結果", "計画", "期限"], "src": "契機"}, {"id": "t01", "u": "t", "q": "「ビオス」とは、どのような生命か？", "a": "個性のはっきりとした一回性の、有限な生命（人間の生命がその典型）", "o": ["輪郭のはっきりしない、永遠に破壊されない生命", "山が人間に与える食料や木材のこと", "死と再生を何度もくり返す生命"], "src": "ビオスというのは"}, {"id": "t02", "u": "t", "q": "「ゾーエー」とは、どのような生命か？", "a": "輪郭のはっきりしない没個性的な、永遠に破壊されない生命（無限なる神の命）", "o": ["個性のはっきりした一回きりの有限の生命", "病気や事故で息絶えてしまうはかない命", "論理的に語られる生命哲学"], "src": "反対にゾーエーのほうは"}, {"id": "t03", "u": "t", "q": "念珠のたとえで、珠をつなぎ止める「糸」にあたるのは？", "a": "ゾーエー", "o": ["ビオス", "人間", "仏像"], "x": "糸＝ずっと続いて、珠（一つ一つの命）をつなぐもの＝ゾーエー。", "src": "それをつなぎ止めている糸が"}, {"id": "t04", "u": "t", "q": "念珠のたとえで、「一つ一つの珠」にあたるのは？", "a": "ビオス", "o": ["ゾーエー", "山", "神"], "x": "珠＝一つ一つ区別できる、限りある命＝ビオス。", "src": "念珠の一つ一つの"}, {"id": "t05", "u": "t", "q": "ゾーエー的生命を「人間の肉眼に見える形で体現している」のは？", "a": "山", "o": ["太陽", "仏像", "人間"], "src": "体現してくれているのが"}, {"id": "t06", "u": "t", "q": "〈アタマの哲学〉と対比して、筆者は日本人の考え方を何と呼んでいるか？", "a": "〈手の哲学〉", "o": ["〈モノの哲学〉", "〈山の哲学〉", "〈ココロの哲学〉"], "src": "手先を動かしながら"}, {"id": "t07", "u": "t", "q": "筆者のいう「具象の民」とは、どのような人々か？", "a": "抽象的な理論よりも、具体的なモノ作りに強みを発揮する人々", "o": ["超越的な真理を追究するのが得意な人々", "山に登ることを最も大切にする人々", "石の文化をもつ人々"], "src": "具象の民なのだ"}, {"id": "t08", "u": "t", "q": "筆者によれば、日本人が「本質的に苦手」なことは？", "a": "現実世界から遊離した超越的な神を信じること", "o": ["山や川に神の存在を信じること", "モノを作ること", "多くの神仏を拝むこと"], "src": "本質的に苦手"}, {"id": "t09", "u": "t", "q": "筆者は「日本が木の文化なら、〇〇は石の文化」と考えている。〇〇に入るのは？", "a": "韓国", "o": ["中国", "ネパール", "ギリシア"], "src": "石の文化"}, {"id": "t10", "u": "t", "q": "「ロゴスの国に育ったギリシア人」と対比される日本人の特徴は？", "a": "生命哲学を論理的に語らず、なんとなく情緒的に理解してきた", "o": ["生命哲学を論理的に語ってきた", "命について何も感じてこなかった", "文字で詳しく書き残してきた"], "src": "ロゴスの国"}, {"id": "t11", "u": "t", "q": "「ココロというよりも、カラダで理解していた」の意味に近いのは？", "a": "頭で考えるのではなく、体験や感覚としてわかっていた", "o": ["体をきたえることで理解した", "本を読んで覚えた", "人から教えられて知った"], "src": "カラダで理解"}, {"id": "t12", "u": "t", "q": "筆者の結論：日本人の宗教の特徴は？", "a": "一皮むけば一神教的で、拝む対象は人格神ではなく〈いのち〉そのものである", "o": ["多神教的で、ただいい加減なだけである", "ユダヤ教やキリスト教と同じ人格神を信じている", "山だけを神として拝んでいる"], "src": "一皮むけば"}, {"id": "t13", "u": "t", "q": "「多神教的な宗教文化」⇔（反対）の関係にあるのは？", "a": "一神教徒的な側面", "o": ["いい加減さ", "八百万の神々", "東南アジアの習慣"], "src": "一神教徒的な側面"}, {"id": "n01", "u": "n", "q": "エベレストのサンスクリット語の名前「サガルマータ」の意味は？", "a": "大空の女神", "o": ["豊穣の女神", "月", "雪のすみか"], "src": "サガルマータ"}, {"id": "n02", "u": "n", "q": "マチャプチャレに登山許可が出ていない理由は？", "a": "ヒマラヤの高千穂峰といえる霊山だから", "o": ["危険すぎて登れないから", "高さがまだ測られていないから", "国境の上にあるから"], "src": "登山許可"}, {"id": "n03", "u": "n", "q": "筆者が「やはり日本的現象」と述べているのは？", "a": "山の神を迎える宗教儀礼を営み、修験や巡礼を教団組織化してきたこと", "o": ["山奥に寺を建てて瞑想すること", "山に石仏や石塔を置くこと", "山のヌシを女神とすること"], "src": "日本的現象"}, {"id": "n04", "u": "n", "q": "山奥に寺を建て、仙人のように瞑想する伝統の「大先輩」はどこか？", "a": "中国", "o": ["韓国", "ネパール", "インド"], "src": "大先輩"}, {"id": "n05", "u": "n", "q": "日本人が世界思想史に影響するような哲学を生まなかった理由（筆者の考え）は？", "a": "超越的な真理を追究するという思考基盤がないから", "o": ["モノ作りに忙しかったから", "外国の思想を嫌ったから", "山にこもる人が多かったから"], "src": "思考基盤がない"}, {"id": "n06", "u": "n", "q": "「戦後経済の奇跡的復興」が可能になった理由として筆者が述べるのは？", "a": "日本人がモノ作りという特技を活かしたから", "o": ["外国から多くの技術を学んだから", "形而上学を高尚な学問と考えたから", "山の資源をたくさん使ったから"], "src": "奇跡的復興"}, {"id": "n07", "u": "n", "q": "山には「死というものがない」とされるのはなぜか？", "a": "動物や植物の死を受け入れるが、必ず再生させる永続する生命だから", "o": ["山はくずれることがないから", "人が登らないから", "神だけが住んでいるから"], "src": "死というものがない"}, {"id": "n08", "u": "n", "q": "山の「再生」が「納得できる」ものとして挙げられているのは？", "a": "毎日、山に呑み込まれ、山から吐きだされる太陽の動き", "o": ["季節ごとに変わる雪の量", "山から流れ出る川の水", "山にすむ動物の鳴き声"], "src": "太陽の動き"}, {"id": "n09", "u": "n", "q": "山が「生命の永続性」を人間に教えた方法は？", "a": "水・動物・木材・木の実などのモノを惜しみなく与え続けること", "o": ["言葉によって教えさとすこと", "夢の中でお告げをすること", "祭りや儀式を開くこと"], "src": "惜しみなく与え続ける"}, {"id": "n10", "u": "n", "q": "修験や巡礼の人々が体感していた（と筆者が考える）ことは？", "a": "自分の有限生命が無限生命の中に呑み込まれていくこと", "o": ["山の頂上に立つ喜び", "苦しみにたえる心の強さ", "仲間と助け合う大切さ"], "src": "有限生命が無限生命"}, {"id": "n11", "u": "n", "q": "お寺の参拝客が、どの仏像を拝んでいるかわからなくても問題にならないのはなぜか？", "a": "ホトケという漠然とした〈いのち〉の姿を拝んでいるから", "o": ["どの仏像も同じ顔をしているから", "お寺の人が教えてくれるから", "もともと仏教を信じていないから"], "src": "漠然とした"}, {"id": "n12", "u": "n", "q": "筆者が「日本人の専売特許にするわけにはいかない」と言っているのは何か？", "a": "複数の神仏を拝む習慣（東南アジア各地にも見られる）", "o": ["山で修行する修験道", "一神教的な性格", "鰯の頭を拝むこと"], "src": "バイ特許にする"}, {"id": "n13", "u": "n", "q": "日本人が〈いのち〉の確かな存在を実感してきたのは、何の姿からか？", "a": "山という地上に泰然と鎮座するカミの姿", "o": ["お寺の本堂の仏像", "神社の大小の祠", "インドのヒンズー寺院"], "src": "泰然と"}, {"id": "n14", "u": "n", "q": "筆者が「鰯の頭も信心から」という諺を挙げたねらいは？", "a": "日本人の信仰が、表面上はいい加減に見えることを示すため", "o": ["日本人が魚を大切にしてきたことを示すため", "日本人の信仰が一神教的であることを示すため", "諺の正しい使い方を教えるため"], "src": "鰯の頭"}], "EXPL": [{"id": "e1", "q": "筆者はなぜ「未踏峰の山が一つや二つ残っていてほしい」と思うのか。自分の言葉で説明しよう。", "kw": ["山の宗教文化を大切にする立場", "人が入っていない山はより崇高に見える", "威厳を感じる"], "m": "①筆者は、初登頂をめざす登山家ではなく、山の宗教文化を大切に思う立場にいる。②人が足を踏み入れていない山は、よけいに崇高に見える。③昔の人が感じたような山の威厳や崇高さを残しておきたいから。"}, {"id": "e2", "q": "「具象の民」とは何か。また、なぜ日本人は具象の民になったのか。説明しよう。", "kw": ["理論よりモノ作りに強い", "山という目に見える神", "超越的な神は苦手"], "m": "①具象の民＝抽象的な理論よりも、具体的なモノ作りに強い人々（手を動かしながら考える〈手の哲学〉）。②日本人は、山という目に見える具体的な神を信じてきた。③そのため、現実をこえた超越的な神や真理を考えるのは苦手になり、モノを通して考える民族になった。"}, {"id": "e3", "q": "「ビオス」と「ゾーエー」のちがいを、念珠のたとえを使って説明しよう。", "kw": ["ビオス＝一回きりの有限な命（珠）", "ゾーエー＝永遠にこわれない命（糸）", "ゾーエーを形にしたのが山"], "m": "①ビオスは、個性があって一回きりの、限りある命。人間の命がその代表で、念珠の一つ一つの珠にあたる。②ゾーエーは、形ははっきりしないが永遠にこわれない命で、珠をつなぐ糸にあたる。③そのゾーエーを目に見える形で表しているのが山である。"}, {"id": "e4", "q": "人間が山を「神々しい」と感じるのはなぜか。筆者の考えを説明しよう。", "kw": ["ビオスがゾーエーにあこがれる", "山が命を支えるモノを与える", "頭が下がる→宗教感情"], "m": "①限りある命（ビオス）をもつ人間は、永遠の命（ゾーエー）をもつ山に、心の底であこがれている。②山は水・動物・木材・木の実などを与え続け、人間の命を支えてくれる。③だから人は山に頭が下がる思いを抱き、それが宗教感情になった。"}, {"id": "e5", "q": "筆者は、日本人の宗教は「一神教的」だと言う。多くの神仏を拝んでいるのに、なぜそう言えるのか。説明しよう。", "kw": ["多くの神仏は表面だけ", "いつも一つの〈いのち〉を拝む", "人格神ではなく〈いのち〉そのもの"], "m": "①お寺や神社で多くの神仏を拝んでいるように見えるのは、表面だけ。②どの仏や神かを気にしないのは、いつも「一つのもの」＝途切れない〈いのち〉を拝んでいるから。③ただし、その対象はユダヤ教などの人格をもった神ではなく、〈いのち〉そのもの。そこが特徴。"}]});
+WORKS.push({"id": "s", "kind": "現代文", "num": "小説", "title": "山月記", "sub": "中島敦　李徴と袁傪・臆病な自尊心", "LEAD": "中島敦「山月記」（一九四二年）。中国・唐の時代の伝奇小説『人虎伝』をもとにした作品。予習プリント①〜⑥の範囲。", "HONBUN": [{"s": "①（予習プリント①）李徴の経歴", "t": "｜隴西⦅ろうせい⦆〔語1〕の李徴は｜博学才穎⦅はくがくさいえい⦆〔語2〕、【天宝】（①）〔語3〕の末年、若くして名を｜虎榜⦅こぼう⦆〔語4〕に連ね、ついで江南尉〔語5〕に補せられたが、性、《｜狷介⦅けんかい⦆》〔語6〕、自ら｜恃⦅たの⦆むところすこぶる厚く、｜賤吏⦅せんり⦆〔語7〕に甘んずるを潔しとしなかった。いくばくもなく官を退いた後は、故山〔語8〕、｜虢略⦅かくりゃく⦆に帰臥〔語9〕し、人と交わりを絶って、ひたすら詩作にふけった。下吏となって長くひざを俗悪な大官の前に屈するよりは、詩家としての名を死後百年に遺そうとしたのである。しかし、文名は容易に揚がらず、生活は日を追うて苦しくなる。李徴はようやく焦燥にかられてきた。このころからその容貌も｜峭刻⦅しょうこく⦆〔語10〕となり、肉落ち骨秀で、眼光のみいたずらに｜炯々⦅けいけい⦆〔語11〕として、かつて進士〔語12〕に登第したころの豊頰の美少年のおもかげは、いずこに求めようもない。数年の後、貧窮に堪えず、妻子の衣食のためについに《節を屈して》〔語13〕、再び東へ赴き、一地方官吏の職を奉ずることになった。一方、これは、己の詩業に半ば絶望したためでもある。かつての同輩はすでにはるか高位に進み、彼が昔、《鈍物》として【歯牙にもかけなかった】（②）その連中の下命を拝さねばならぬことが、《往年》の｜儁才⦅しゅんさい⦆李徴の自尊心をいかに傷つけたかは、想像に難くない。彼は｜怏々⦅おうおう⦆〔語14〕として楽しまず、｜狂悖⦅きょうはい⦆〔語15〕の性はいよいよ抑え難くなった。一年の後、公用で旅に出、｜汝水⦅じょすい⦆のほとりに宿ったとき、ついに発狂した。ある夜半、急に顔色を変えて寝床から起き上がると、何かわけのわからぬことを叫びつつそのまま下に飛び下りて、闇の中へ駆け出した。彼は二度と戻ってこなかった。付近の山野を捜索しても、何の手がかりもない。その後李徴がどうなったかを知る者は、だれもなかった。", "y": "若くして進士に合格した秀才の李徴は、プライドが高く、下っぱの役人でいることに満足できずに退職し、詩人として名を残そうとした。しかし名は上がらず生活は苦しくなり、妻子のため再び地方の役人になった。かつてばかにしていた同輩に命令される屈辱で心がすさみ、旅先で発狂して闇の中へ走り去り、行方不明になった。"}, {"s": "②（予習プリント②）袁傪、虎に出会う", "t": "翌年、監察御史〔語16〕、陳郡の｜袁傪⦅えんさん⦆という者、｜勅命⦅ちょくめい⦆を奉じて｜嶺南⦅れいなん⦆に使いし、道に｜商於⦅しょうお⦆の地に宿った。次の朝いまだ暗いうちに出発しようとしたところ、｜駅吏⦅えきり⦆が言うことに、これから先の道に人食い虎が出るゆえ、旅人は白昼でなければ、通れない。今はまだ朝が早いから、いま少し待たれたがよろしいでしょうと。袁傪は、しかし、供回りの多勢なのを恃み、駅吏の言葉を退けて、出発した。残月の光を頼りに林中の草地を通っていったとき、はたして一匹の猛虎が｜叢⦅くさむら⦆の中から躍り出た。虎は、あわや袁傪に躍りかかるかと見えたが、たちまち身を翻して、もとの叢に隠れた。叢の中から人間の声で「危ないところだった。」と繰り返しつぶやくのが聞こえた。その声に袁傪は聞き覚えがあった。｜驚懼⦅きょうく⦆〔語17〕のうちにも、彼はとっさに思い当たって、叫んだ。「その声は、我が友、李徴子ではないか？」袁傪は李徴と同年に進士の第に登り、友人の少なかった李徴にとっては、最も親しい友であった。温和な袁傪の性格が、｜峻峭⦅しゅんしょう⦆〔語18〕な李徴の性情と衝突しなかったためであろう。", "y": "翌年、李徴と同期の友人・袁傪が、人食い虎が出ると止められたのに早朝出発し、虎に襲われかける。虎は叢に隠れ、人間の声でつぶやく。その声で袁傪は、親友の李徴だと気づいた。"}, {"s": "②（予習プリント②）李徴、姿を見せずに語る", "t": "叢の中からは、しばらく返事がなかった。【しのび泣きかと思われるかすかな声が時々漏れるばかりである】（①）。ややあって、低い声が答えた。「いかにも自分は隴西の李徴である。」と。\n袁傪は恐怖を忘れ、馬から下りて叢に近づき、懐かしげに《｜久闊⦅きゅうかつ⦆を叙した》〔語19〕。そして、なぜ叢から出てこないのかと問うた。李徴の声が答えて言う。自分はいまや異類〔語20〕の身となっている。どうして、【おめおめと故人の前にあさましい姿をさらせようか】（②）。かつまた、自分が姿を現せば、必ず君に畏怖嫌厭〔語21〕の情を起こさせるに決まっているからだ。しかし、今、図らずも故人〔語22〕に会うことを得て、【｜愧赧⦅きたん⦆の念】（③）〔語23〕をも忘れるほどに懐かしい。どうか、ほんのしばらくでいいから、【我が醜悪な今の外形】（④）をいとわず、かつて君の友李徴であったこの自分と話を交わしてくれないだろうか。\n後で考えれば不思議だったが、そのとき、袁傪は、この超自然の怪異を、実に素直に受け入れて、少しも怪しもうとしなかった。彼は部下に命じて行列の進行をとどめ、自分は叢の傍らに立って、見えざる声と対談した。都のうわさ、旧友の消息、【袁傪が現在の地位】（⑤）、それに対する李徴の祝辞。青年時代に親しかった者どうしの、あの隔てのない語調で、それらが語られた後、袁傪は、李徴がどうして今の身となるに至ったかを尋ねた。叢中の声は次のように語った。", "y": "李徴はしばらく泣いていたが、自分が李徴だと認める。虎の姿は恥ずかしくて見せられないが、なつかしいので話をしたいと頼む。袁傪は不思議なことを素直に受け入れ、二人は昔のように語り合う。袁傪は、なぜ虎になったのかを尋ねた。"}, {"s": "③（予習プリント③）虎になった夜", "t": "今から一年ほど前、自分が旅に出て汝水のほとりに泊まった夜のこと、一睡してから、ふと目を覚ますと、戸外でだれかが我が名を呼んでいる。声に応じて外へ出てみると、声は闇の中からしきりに自分を招く。覚えず、自分は声を追うて走り出した。無我夢中で駆けていくうちに、いつしか道は山林に入り、しかも、知らぬ間に自分は左右の手で地をつかんで走っていた。何か身体じゅうに力が満ち満ちたような感じで、軽々と岩石を跳び越えていった。気がつくと、手先やひじのあたりに毛を生じているらしい。少し明るくなってから、谷川に臨んで姿を映してみると、既に虎となっていた。自分は初め目を信じなかった。次に、これは夢にちがいないと考えた。夢の中で、これは夢だぞと知っているような夢を、自分はそれまでに見たことがあったから。どうしても夢でないと悟らねばならなかったとき、自分は茫然とした。そうして｜懼⦅おそ⦆れた。全く、どんなことでも起こり得るのだと思うて、深く懼れた。しかし、なぜこんなことになったのだろう。わからぬ。全く何事も我々にはわからぬ。理由もわからずに押しつけられたものをおとなしく受け取って、理由もわからずに生きてゆくのが、我々生き物のさだめだ。自分はすぐに死を思うた。しかし、そのとき、目の前を一匹のうさぎが駆け過ぎるのを見たとたんに、【自分の中の人間はたちまち姿を消した】（①）。再び自分の中の人間が目を覚ましたとき、自分の口はうさぎの血にまみれ、あたりにはうさぎの毛が散らばっていた。これが虎としての最初の経験であった。", "y": "一年前の夜、名前を呼ぶ声を追って走るうちに、虎になっていた。夢ではないとわかり、ぼうぜんとし、おそれた。理由もわからず受け入れて生きるのが生き物のさだめだ。死のうと思ったが、うさぎを見たとたん人間の心が消え、気づくと口が血だらけだった。"}, {"s": "③（予習プリント③）消えてゆく人間の心", "t": "それ以来今までにどんな所行をし続けてきたか、それはとうてい語るに忍びない。ただ、一日のうちに必ず数時間は、人間の心が還ってくる。そういうときには、かつての日と同じく、人語も操れれば、複雑な思考にも堪え得るし、経書の章句を｜誦⦅ず⦆んずる〔語24〕こともできる。その人間の心で、虎としての己の残虐な行いの跡を見、己の運命を振り返るときが、最も情けなく、恐ろしく、｜憤⦅いきどお⦆ろしい。しかし、その、人間に還る数時間も、日を経るに従ってしだいに短くなってゆく。今までは、どうして虎などになったかと怪しんでいたのに、この間ひょいと気がついてみたら、おれはどうして以前、人間だったのかと考えていた。【これは恐ろしいことだ】（②）。いま少したてば、おれの中の人間の心は、獣としての習慣の中にすっかり埋もれて消えてしまうだろう。ちょうど、古い宮殿の｜礎⦅いしずえ⦆がしだいに【土砂】（③）に埋没するように。そうすれば、しまいにおれは自分の過去を忘れ果て、一匹の虎として狂い回り、今日のように道で君と出会っても故人と認めることなく、君を裂き食ろうて何の悔いも感じないだろう。一体、獣でも人間でも、もとは何かほかのものだったんだろう。初めはそれを覚えているが、しだいに忘れてしまい、初めから今の形のものだったと思い込んでいるのではないか？　いや、そんなことはどうでもいい。【おれの中の人間の心がすっかり消えてしまえば、おそらく、そのほうが、おれはしあわせになれるだろう】（④）。だのに、おれの中の人間は、そのことを、このうえなく恐ろしく感じているのだ。ああ、全く、どんなに、恐ろしく、哀しく、切なく思っているだろう！　おれが人間だった記憶のなくなることを。この気持ちはだれにもわからない。だれにもわからない。おれと同じ身の上になった者でなければ。ところで、そうだ。おれがすっかり人間でなくなってしまう前に、一つ頼んでおきたいことがある。", "y": "一日に数時間は人間の心が戻るが、その時間はだんだん短くなる。人間だったことをふしぎに思うようになったのが恐ろしい。人間の心が全部消えれば、苦しまずにすんでしあわせかもしれない。でも人間の心は、それが何より恐ろしく悲しい。この気持ちはだれにもわからない。"}, {"s": "④（予習プリント④）詩を伝えてほしい", "t": "袁傪はじめ一行は、《息をのんで》、叢中の声の語る不思議に聞き入っていた。声は続けて言う。\nほかでもない。自分は元来詩人として名を成すつもりでいた。しかも、【業】（ア）〔語25〕いまだ成らざるに、この運命に立ち至った。かつて作るところの詩数百編、もとより、まだ世に行われておらぬ。遺稿の所在ももはやわからなくなっていよう。ところで、そのうち、今もなお記誦〔語26〕せるものが数十ある。これを我がために伝録していただきたいのだ。なにも、これによって一人前の詩人面をしたいのではない。作の【巧拙】（イ）は知らず、とにかく、《産を破り》〔語27〕心を狂わせてまで自分が生涯それに執着したところのものを、一部なりとも後代に伝えないでは、死んでも死にきれないのだ。", "y": "李徴の頼み①：自分は詩人として名を成すつもりだったが、その前に虎になった。覚えている詩が数十あるので、書き取って後の世に伝えてほしい。財産も心も犠牲にして打ちこんだものを残さなければ、死んでも死にきれない。"}, {"s": "④（予習プリント④）袁傪の感じた「欠けるところ」", "t": "袁傪は部下に命じ、筆を執って叢中の声に従って書き取らせた。李徴の声は叢の中から《朗々と》響いた。長短およそ三十編、【格調高雅、意趣卓逸】（①）〔語28〕、一読して作者の才の【非凡】（②）を思わせるものばかりである。しかし、袁傪は感嘆しながらも漠然と次のように感じていた。なるほど、作者の素質が第一流に属するものであることは疑いない。しかし、このままでは、第一流の作品となるのには、どこか（非常に微妙な点において）欠けるところがあるのではないか、と。\n旧詩を吐き終わった李徴の声は、突然調子を変え、【自らを｜嘲⦅あざけ⦆るがごとくに言った】（③）。\n恥ずかしいことだが、今でも、こんなあさましい身となり果てた今でも、おれは、おれの詩集が長安風流人士〔語29〕の机の上に置かれているさまを、夢に見ることがあるのだ。岩窟の中に横たわって見る夢にだよ。｜嗤⦅わら⦆ってくれ。詩人になりそこなって虎になった哀れな男を。（袁傪は昔の青年李徴の【自嘲癖】（ウ）を思い出しながら、哀しく聞いていた。）そうだ。お笑いぐさついでに、今の思いを即席の詩に述べてみようか。この虎の中に、まだ、かつての李徴が生きているしるしに。\n袁傪はまた《下吏》に命じてこれを書き取らせた。その詩にいう。", "y": "詩は格調が高く内容もすぐれ、才能は明らかだった。しかし袁傪は「第一流になるには何か（ごく微妙な点で）欠けている」と感じた。李徴は、虎になった今も自分の詩集が都の文化人に読まれる夢を見ると、自分をあざけって言い、今の思いを詩にする。"}, {"s": "④（予習プリント④）李徴の漢詩", "t": "（１）【偶因狂疾成殊類】（④）\n（２）災患相仍【不可逃】（⑤）\n（３）今日爪牙誰敢敵\n（４）当時声跡共相高\n（５）我為異物蓬茅下\n（６）君已乗軺気勢豪\n（７）此夕渓山対明月\n（８）【不成長嘯但成嘷】（⑥）", "y": "【書き下し文】\n（１）偶（たまたま）狂疾に因（よ）りて殊類と成る\n（２）災患相仍（よ）りて逃（のが）るべからず\n（３）今日の爪牙誰か敢へて敵せん\n（４）当時の声跡共に相高し\n（５）我は異物と為（な）る蓬茅（ほうぼう）の下（もと）\n（６）君は已（すで）に軺（よう）に乗りて気勢豪なり\n（７）此の夕べ渓山明月に対し\n（８）長嘯（ちょうしょう）を成さずして但（た）だ嘷（こう）を成す\n【意味】たまたま心の病で獣になり、災いが重なって逃れられない。今のわが爪と牙にはだれも敵わず、昔は君もわたしも評判が高かった。わたしは草むらの獣となり、君は車に乗って勢いが盛んだ。今夜、谷と山の明月に向かい、詩を吟じることもできず、ただほえるだけだ。"}, {"s": "⑤（予習プリント⑤）臆病な自尊心と尊大な羞恥心", "t": "時に、残月、光冷ややかに、白露は地にしげく、樹間を渡る冷風はすでに暁の近きを告げていた。人々はもはや、事の奇異を忘れ、【粛然】（ア）として、この詩人の薄幸を嘆じた。李徴の声は再び続ける。\nなぜこんな運命になったかわからぬと、先刻は言ったが、しかし、考えようによれば、思い当たることが全然ないでもない。人間であったとき、おれは努めて人との交わりを避けた。人々はおれを【｜倨傲⦅きょごう⦆】（イ）だ、尊大だと言った。実は、それがほとんど羞恥心に近いものであることを、人々は知らなかった。もちろん、かつての郷党〔語30〕の鬼才と言われた自分に、自尊心がなかったとは言わない。しかし、それは臆病な自尊心とでも言うべきものであった。おれは詩によって名を成そうと思いながら、進んで師に就いたり、求めて詩友と交わって｜切磋琢磨⦅せっさたくま⦆に努めたりすることをしなかった。かといって、また、おれは俗物の間に【｜伍⦅ご⦆する】（ウ）ことも潔しとしなかった。ともに、我が臆病な自尊心と、尊大な羞恥心とのせいである。己の珠にあらざることを｜惧⦅おそ⦆れるがゆえに、あえて刻苦して磨こうともせず、また、【己の珠なるべきを半ば信ずるがゆえに、｜碌々⦅ろくろく⦆として瓦に伍することもできなかった】（①）。おれはしだいに世と離れ、人と遠ざかり、｜憤悶⦅ふんもん⦆と｜慙恚⦅ざんい⦆〔語31〕とによってますます己の内なる臆病な自尊心を飼いふとらせる結果になった。人間はだれでも猛獣使いであり、その猛獣に当たるのが、各人の性情だという。おれの場合、この尊大な羞恥心が猛獣だった。虎だったのだ。これがおれを損ない、妻子を苦しめ、友人を傷つけ、果ては、おれの外形をかくのごとく、内心にふさわしいものに変えてしまったのだ。", "y": "李徴の告白：人づきあいを避けたのは、尊大に見えて、じつは恥をかくのがこわかったから（臆病な自尊心）。自分の才能が「珠（宝石）」でないとわかるのがこわくて努力せず、珠だと半分信じているので「瓦（平凡な人）」と仲間にもなれなかった。この「尊大な羞恥心」こそが自分の中の猛獣＝虎で、外見まで内面にふさわしい虎にしてしまった。"}, {"s": "⑤（予習プリント⑤）胸をやく悲しみ", "t": "今思えば、全く、おれは、おれの持っていたわずかばかりの才能を【空費】（エ）してしまったわけだ。人生は何事をもなさぬにはあまりに長いが、何事かをなすにはあまりに短いなどと口先ばかりの【警句を弄しながら】（オ）、事実は、才能の不足を暴露するかもしれないとの卑怯な｜危惧⦅きぐ⦆と、刻苦をいとう怠惰とがおれのすべてだったのだ。おれよりもはるかに乏しい才能でありながら、それを専一に磨いたがために、堂々たる詩家となった者がいくらでもいるのだ。虎となり果てた今、おれはようやくそれに気がついた。それを思うと、おれは今も胸をやかれるような悔いを感じる。おれにはもはや人間としての生活はできない。たとえ、今、おれが頭の中で、どんな優れた詩を作ったにしたところで、どういう手段で発表できよう。まして、おれの頭は日ごとに虎に近づいてゆく。どうすればいいのだ。おれの空費された過去は？　おれはたまらなくなる。そういうとき、おれは、向こうの山の頂の｜巌⦅いわお⦆に上り、空谷に向かってほえる。この【胸をやく悲しみ】（②）をだれかに訴えたいのだ。おれは昨夕も、あそこで月に向かってほえた。だれかにこの苦しみがわかってもらえないかと。しかし、獣どもはおれの声を聞いて、ただ、懼れ、ひれ伏すばかり。山も木も月も露も、一匹の虎が怒り狂って、｜哮⦅たけ⦆っているとしか考えない。天に躍り地に伏して嘆いても、だれ一人おれの気持ちをわかってくれる者はない。ちょうど、人間だったころ、おれの傷つきやすい内心をだれも理解してくれなかったように。【おれの毛皮のぬれたのは、夜露のためばかりではない】（③）。", "y": "わずかな才能をむだにした。才能不足がばれるのがこわくて、努力もしなかった。自分より才能がなくても、努力して立派な詩人になった人はたくさんいる。虎になって初めて気づいた。もう詩を発表することもできない。この悲しみを月に向かってほえて訴えても、だれにもわかってもらえない。毛皮がぬれているのは、夜露だけでなく涙のせいでもある。"}, {"s": "⑥（予習プリント⑥）妻子のことを頼む", "t": "ようやくあたりの暗さが薄らいできた。木の間を伝って、どこからか、｜暁角⦅ぎょうかく⦆〔語32〕が哀しげに響き始めた。\nもはや、別れを告げねばならぬ。酔わねばならぬときが、（虎に還らねばならぬときが）近づいたから、と、李徴の声が言った。だが、お別れする前にもう一つ頼みがある。それは我が妻子のことだ。彼らはいまだ虢略にいる。もとより、【おれの運命】（①）については知るはずがない。君が南から帰ったら、おれはすでに死んだと彼らに告げてもらえないだろうか。【決して今日のことだけは明かさないでほしい】（②）。厚かましいお願いだが、彼らの【孤弱】（ア）を哀れんで、今後とも道塗〔語33〕に飢凍することのないように計らっていただけるならば、自分にとって、恩幸、これに過ぎたるはない。\n言い終わって、叢中から【｜慟哭⦅どうこく⦆】（イ）の声が聞こえた。袁もまた涙を浮かべ、喜んで李徴の意に添いたい旨を答えた。李徴の声はしかしたちまちまた先刻の【自嘲的】（ウ）な調子に戻って、言った。\n本当は、まず、【このこと】（③）のほうを先にお願いすべきだったのだ、おれが人間だったなら。飢え凍えようとする妻子のことよりも、【己の乏しい詩業のほうを気にかけているような男だから、こんな獣に身を｜堕⦅お⦆とすのだ】（④）。", "y": "李徴の頼み②：妻子には「李徴は死んだ」と伝え、今日のことは言わないでほしい。妻子が飢えたりこごえたりしないよう助けてほしい。袁傪は引き受ける。李徴は「本当は妻子のことを先に頼むべきだった。妻子より詩を気にかける男だから、虎になったのだ」と自分をあざける。"}, {"s": "⑥（予習プリント⑥）別れ", "t": "そうして、つけ加えて言うことに、袁傪が｜嶺南⦅れいなん⦆からの帰途には決してこの道を通らないでほしい、そのときには自分が酔っていて【故人】（エ）を認めずに襲いかかるかもしれないから。また、今別れてから、前方百歩の所にある、あの丘に上ったら、こちらを振り返って見てもらいたい。自分は今の姿をもう一度お目にかけよう。勇に誇ろうとしてではない。我が醜悪な姿を示して、もって、再びここを過ぎて自分に会おうとの気持ちを君に起こさせないためであると。\n袁傪は叢に向かって、【懇ろに】（オ）別れの言葉を述べ、馬に上った。叢の中からは、また、堪え得ざるがごとき｜悲泣⦅ひきゅう⦆の声が漏れた。袁傪も幾度か叢を振り返りながら、涙のうちに出発した。\n一行が丘の上に着いたとき、彼らは、言われたとおりに振り返って、先ほどの林間の草地を眺めた。たちまち、一匹の虎が草の茂みから道の上に躍り出たのを彼らは見た。虎は、すでに【白く光を失った月】（⑥）を仰いで、二声三声｜咆哮⦅ほうこう⦆したかと思うと、また、もとの叢に躍り入って、再びその姿を見なかった。", "y": "帰りはこの道を通るな（虎の自分が友を襲うかもしれない）。丘の上から振り返って、虎の姿を見てくれ。二度と会いに来ようと思わないように。二人は泣きながら別れる。丘から振り返ると、虎が現れ、白く光を失った月に向かって二、三度ほえて、叢に消えた。"}], "CHU": [], "GOKU": ["隴西（ろうせい）――中国の地名。今の甘粛省のあたり。", "博学才穎（はくがくさいえい）――広く学問に通じ、才能がすぐれていること。", "天宝（てんぽう）――唐の玄宗皇帝の時代の年号（七四二〜七五六年）。", "名を虎榜に連ね――「虎榜」は進士（官吏登用試験）の合格者名を書き出した札。進士の試験に合格したということ。", "江南尉に補せられた――江南地方の警察・治安を担当する役人に任命された。", "狷介（けんかい）――自分の考えをかたく守り、人と協調しないこと。", "賤吏（せんり）――身分の低い役人。", "故山（こざん）――ふるさと。", "帰臥（きが）――官職をやめて故郷に帰り、静かに暮らすこと。", "峭刻（しょうこく）――（顔つきが）けわしく、きびしいこと。", "炯々（けいけい）――目が鋭く光るさま。", "進士（しんし）――官吏登用試験（科挙）の合格者。「登第」は試験に合格すること。", "節を屈して――自分の信念や主義を曲げて。", "怏々（おうおう）――不満で心が晴れないさま。", "狂悖（きょうはい）――常識外れで、道理にそむいていること。", "監察御史（かんさつぎょし）――地方の役人の仕事ぶりを調べる役職。", "驚懼（きょうく）――おどろき、おそれること。", "峻峭（しゅんしょう）――（性格が）きびしく、とげとげしいこと。", "久闊を叙した――久しぶりのあいさつをした。", "異類（いるい）――人間とは別の種類のもの。ここでは虎。", "畏怖嫌厭（いふけんえん）――おそれ、きらうこと。", "故人（こじん）――古くからの友人。旧友。（亡くなった人という意味ではない）", "愧赧（きたん）――恥ずかしくて顔が赤くなること。", "誦んずる（ずんずる）――（暗記して）声に出して読む。そらんじる。", "業（ぎょう）――仕事・成しとげようとしていること。ここでは詩人としての仕事。", "記誦（きしょう）――暗記していて、そらで言えること。", "産を破り――財産を使い果たし。", "格調高雅、意趣卓逸――詩の調子が上品で気高く、内容（ねらい）が特にすぐれていること。", "長安風流人士――都・長安の、詩や芸術を愛する教養ある人々。", "郷党（きょうとう）――郷里の人々。「鬼才」は人間とは思えないほどすぐれた才能。", "憤悶と慙恚――「憤悶」はいきどおりもだえること、「慙恚」は恥じて怒ること。", "暁角（ぎょうかく）――夜明けを知らせる角笛。", "道塗に飢凍する――路上で飢えたりこごえたりする。生活に困って路頭に迷う。"], "UNITS": [{"id": "s1", "no": "①", "name": "予習プリント①　李徴の経歴", "sub": "天宝・歯牙にもかけない・人物像・空欄補充"}, {"id": "s2", "no": "②", "name": "予習プリント②　袁傪との再会", "sub": "しのび泣き・愧赧・醜悪な外形"}, {"id": "s3", "no": "③", "name": "予習プリント③　虎になった夜", "sub": "人間の心・土砂・自分とおれ"}, {"id": "s4", "no": "④", "name": "予習プリント④　詩と漢詩", "sub": "格調高雅・非凡・書き下し・七言律詩"}, {"id": "s5", "no": "⑤", "name": "予習プリント⑤　臆病な自尊心", "sub": "珠と瓦・胸をやく悲しみ・猛獣"}, {"id": "s6", "no": "⑥", "name": "予習プリント⑥　別れ", "sub": "妻子の頼み・白く光を失った月"}, {"id": "z", "no": "⑦", "name": "言葉の意味（全体）", "sub": "難しい語句のまとめ"}], "Q": [{"id": "a1", "u": "s1", "q": "「天宝」とは、中国では何時代になるか？", "a": "唐", "o": ["秦", "漢", "隋"], "x": "天宝は唐の玄宗皇帝の時代の年号（742〜756年）。李白・杜甫が活躍した時代。", "lab": "①B", "src": "天宝"}, {"id": "a2", "u": "s1", "q": "「狷介」の意味は？", "a": "自分の考えをかたく守り、人と協調しないこと", "o": ["だれにでも親切で、人づきあいがよいこと", "ずるがしこく、人をだますこと", "気が弱く、人の意見にすぐ従うこと"], "lab": "①C a", "src": "狷介"}, {"id": "a3", "u": "s1", "q": "「節を屈して」の意味は？", "a": "自分の信念や主義を曲げて", "o": ["ひざを曲げてていねいにおじぎをして", "季節が変わるのを待って", "体の関節を痛めて"], "x": "李徴は、妻子を食べさせるため、いやだった役人の仕事にもう一度つくという「信念を曲げる」ことをした。", "lab": "①C b"}, {"id": "a4", "u": "s1", "q": "「鈍物」の意味は？", "a": "頭の働きがにぶい人", "o": ["力が強く体の大きい人", "動きのおそい動物", "切れ味の悪い刃物"], "lab": "①C c", "src": "鈍物"}, {"id": "a5", "u": "s1", "q": "「往年」の意味は？", "a": "過ぎ去った年。昔", "o": ["これから先の年", "今年", "年をとること"], "x": "「往年の儁才」＝昔のすぐれた才能の持ち主。", "lab": "①C d", "src": "往年"}, {"id": "a6", "u": "s1", "q": "傍線部②「歯牙にもかけなかった」とは、ここではどうしたというのか？", "a": "無視して相手にしなかった", "o": ["命令に従わなかった", "協力して仕事をしなかった", "口論ばかりして仲が悪かった"], "x": "「歯牙にもかけない」＝問題にせず、まったく相手にしない。李徴はかつて同輩を「鈍物」とばかにしていた。", "lab": "①D"}, {"id": "a7", "u": "s1", "q": "李徴の人物像（博学才穎・狷介・自ら恃むところすこぶる厚く・賤吏に甘んずるを潔しとしなかった）のまとめとして最も適当なものは？", "a": "学問や才能にすぐれているが、自分の考えを曲げず人と打ちとけない性格で、自信とプライドがとても高く、身分の低い役人でいることに満足できない人物。", "o": ["学問はできないが人づきあいがよく、だれとでも協力し、低い身分にも満足できる謙虚な人物。", "才能にすぐれ、自信もあるが、身分の低い役人の仕事に喜んで打ちこむ、まじめな人物。", "学問にすぐれているが自信がなく、人の意見にすぐ従い、出世をあきらめている人物。"], "x": "「博学才穎」＝学問が広く才能がすぐれる。「狷介」＝人と協調しない。「自ら恃むところすこぶる厚く」＝自信・プライドがとても高い。「賤吏に甘んずるを潔しとしなかった」＝下っぱ役人に満足できなかった。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "①A", "src": "博学才穎"}, {"id": "a8", "u": "s1", "q": "「名を虎榜に連ね」とは、どういうことか？", "a": "官吏登用試験（進士）に合格した", "o": ["虎を退治して有名になった", "役人をやめて故郷に帰った", "詩人として名が知られた"], "x": "「虎榜」は進士の合格者の名を書き出した札。"}, {"id": "a9", "u": "s1", "q": "李徴が再び東へ赴き、地方官吏になった理由として本文にあるものは？（二つ）", "a": "妻子の衣食のためと、自分の詩業に半ば絶望したため", "o": ["同輩に出世したことを自慢したかったため", "虎の出る山から逃げるため", "都で詩を発表するため"], "x": "「妻子の衣食のためについに節を屈して」「一方、これは、己の詩業に半ば絶望したためでもある」。", "src": "衣食のため"}, {"id": "a10", "u": "s1", "q": "【李徴の経歴】若くして（ア）に登第したが、任命された（イ）の仕事に満足できずに退官した。　（ア）に入る語句は？", "a": "進士", "o": ["監察御史", "詩家", "同輩"], "src": "進士に登第"}, {"id": "a11", "u": "s1", "q": "【李徴の経歴】任命された（イ）の仕事に満足できずに退官してしまった。　（イ）に入る語句は？", "a": "江南尉", "o": ["監察御史", "一地方官吏", "虎榜"], "src": "江南尉に補せられた"}, {"id": "a12", "u": "s1", "q": "【李徴の経歴】故郷に帰った彼は、人とのつき合いも避けてひたすら（ウ）にふけり、（エ）としての名を死後百年に残そうとした。　（ウ）（エ）に入る語句は？", "a": "（ウ）詩作／（エ）詩家", "o": ["（ウ）学問／（エ）学者", "（ウ）詩作／（エ）進士", "（ウ）修行／（エ）仙人"], "src": "ひたすら詩作にふけった"}, {"id": "a13", "u": "s1", "q": "【李徴の経歴】しかし、（オ）は容易にあがらないまま、生活は苦しくなる一方であった。　（オ）に入る語句は？", "a": "文名", "o": ["自尊心", "俸給", "虎榜"], "src": "文名は容易に揚がらず"}, {"id": "a14", "u": "s1", "q": "【李徴の経歴】数年後、妻子の（カ）のため…節を屈して再び地方（キ）の職に就くことにした。　（カ）（キ）に入る語句は？", "a": "（カ）衣食／（キ）官吏", "o": ["（カ）教育／（キ）官吏", "（カ）衣食／（キ）詩家", "（カ）住まい／（キ）商人"], "src": "妻子の衣食のため"}, {"id": "a15", "u": "s1", "q": "【李徴の経歴】かつての（ク）が出世しており、彼らの（ケ）を拝さなければならないことから（コ）が傷つけられた。　（ク）（ケ）（コ）に入る語句は？", "a": "（ク）同輩／（ケ）下命／（コ）自尊心", "o": ["（ク）妻子／（ケ）下命／（コ）自尊心", "（ク）同輩／（ケ）勅命／（コ）羞恥心", "（ク）大官／（ケ）俸給／（コ）自尊心"], "src": "かつての同輩"}, {"id": "b1", "u": "s2", "q": "傍線部①「しのび泣きかと思われるかすかな声が時々漏れるばかりである」とあるが、この時の李徴の気持ちとして最も適当なものは？", "a": "虎になった自分を恥じる心と旧友と話したいという願望が入り交じった気持ち。", "o": ["かつては強かった自分なのに、思わず涙を流してしまったことを恥じる気持ち。", "自分の過去を思い出させる人と出会ったために、かえって強まった後悔の気持ち。", "旧友と再会することができたことを運命と考え、素直に喜び、感謝する気持ち。"], "x": "このあと李徴は「あさましい姿をさらせようか」（恥ずかしい）と言いながら、「愧赧の念をも忘れるほどに懐かしい」「話を交わしてくれないだろうか」とも言っている。恥ずかしさと、話したい気持ちの両方がある。\n※生徒さんのプリントでは「自分の過去を思い出させる人と出会ったために…後悔の気持ち」に丸がついていましたが、このあとの李徴の言葉（恥ずかしい＋懐かしい・話したい）とより合うのは「恥じる心と旧友と話したい願望」の方です。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "②A"}, {"id": "b2", "u": "s2", "q": "「久闊を叙した」の意味は？", "a": "久しぶりのあいさつをした", "o": ["長い時間をかけて文章を書いた", "広々とした景色をほめた", "昔の失敗をわびた"], "x": "「久闊」＝長い間会わないこと。「叙す」＝述べる。", "lab": "②B"}, {"id": "b3", "u": "s2", "q": "傍線部②「おめおめと故人の前にあさましい姿をさらせようか」から読み取れる李徴の性格は？", "a": "誇り高い性格", "o": ["豪快な性格", "計算高い性格", "几帳面な性格"], "x": "恥ずかしい姿を友人に見せたくない＝プライド（誇り）が高い。", "lab": "②C"}, {"id": "b4", "u": "s2", "q": "傍線部③「愧赧の念」を李徴が抱いたのはなぜか？", "a": "李徴が虎という恥ずかしい姿に変わっていたから。", "o": ["李徴が無責任にも家族を捨てていたから。", "李徴が人間であったとき友達づきあいが下手であったから。", "李徴が精神的にも虎になっていて、旧友に気づかなかったから。"], "x": "「愧赧」＝恥ずかしくて顔が赤くなること。「異類の身」「あさましい姿」を恥じている。", "lab": "②D"}, {"id": "b5", "u": "s2", "q": "傍線部④「醜悪な今の外形」とほぼ同じ意味の語句を、本文中から六字で抜き出すと？", "a": "あさましい姿", "o": ["異類の身", "超自然の怪異", "見えざる声"], "x": "「おめおめと故人の前にあさましい姿をさらせようか」の「あさましい姿」（6字）。「超自然の怪異」は、袁傪から見たこの出来事のことで、李徴の外見の言いかえではない。", "lab": "②E"}, {"id": "b6", "u": "s2", "q": "傍線部⑤「袁傪が現在の地位」とは何か。本文中の語句で答えると？", "a": "監察御史", "o": ["江南尉", "駅吏", "進士"], "x": "冒頭「翌年、監察御史、陳郡の袁傪という者」。", "lab": "②F"}, {"id": "b7", "u": "s2", "q": "袁傪が李徴の最も親しい友であった理由として本文で述べられているのは？", "a": "温和な袁傪の性格が、峻峭な李徴の性情と衝突しなかったから", "o": ["二人が同じ村の出身だったから", "袁傪も詩人をめざしていたから", "李徴が袁傪を尊敬していたから"], "src": "温和な袁傪"}, {"id": "b8", "u": "s2", "q": "「故人」の、この小説での意味は？", "a": "古くからの友人（旧友）", "o": ["亡くなった人", "知らない人", "年をとった人"], "x": "現代語の「故人」（亡くなった人）とちがうので注意。", "src": "故人に会う"}, {"id": "c1", "u": "s3", "q": "傍線部①「自分の中の人間はたちまち姿を消した。」の「人間」はどういう意味か。本文中から五字以内で抜き出すと？", "a": "人間の心", "o": ["人語", "虎", "己の運命"], "x": "あとに「ただ、一日のうちに必ず数時間は、人間の心が還ってくる」とある。", "lab": "③A"}, {"id": "c2", "u": "s3", "q": "傍線部②「これは恐ろしいことだ。」とあるが、恐ろしいのはなぜか？", "a": "人間的な心がしだいに失われ、人間の世界を喪失してしまうから。", "o": ["人間としての心で、自分の残虐な行いの跡を見ることになるから。", "生き物のさだめに従い、己より弱い獣を殺さねばならないから。", "虎としての習慣の中に、以前の人間の心がふと蘇るから。"], "x": "直前で「どうして以前、人間だったのか」と考えるようになった＝人間の心が消えかけている。直後に「人間の心は…すっかり埋もれて消えてしまうだろう」。", "lab": "③B"}, {"id": "c3", "u": "s3", "q": "傍線部③「土砂」は何をたとえたものか。本文中から抜き出すと？", "a": "獣としての習慣", "o": ["人間の心", "古い宮殿の礎", "自分の過去"], "x": "「人間の心は、獣としての習慣の中にすっかり埋もれて消えてしまうだろう。ちょうど、古い宮殿の礎がしだいに土砂に埋没するように。」礎＝人間の心、土砂＝獣としての習慣。", "lab": "③C", "src": "土砂"}, {"id": "c4", "u": "s3", "q": "李徴の告白は「自分」から「おれ」に変わっている。どのように使い分けられているか？", "a": "「自分」は冷静・理性的に話すとき、「おれ」は感情が高ぶったとき", "o": ["「自分」は虎のとき、「おれ」は人間のとき", "「自分」は袁傪に話すとき、「おれ」は妻子に話すとき", "「自分」は詩を語るとき、「おれ」は過去を語るとき"], "x": "虎になったいきさつを順を追って語る部分は「自分」。人間の心が消えていく恐ろしさなど、感情が高ぶると「おれ」になる。", "lab": "③D", "pr": [3, 4]}, {"id": "c5", "u": "s3", "q": "李徴が日に日に虎に近づいていく様子が最もよく表現されている一文の、初めの五字（句読点を含む）は？", "a": "しかし、そ", "o": ["ただ、一日", "今までは、", "いま少した"], "x": "「しかし、その、人間に還る数時間も、日を経るに従ってしだいに短くなってゆく。」＝「日を経るに従って」が「日に日に」にあたる。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "③E", "src": "人間に還る数時間"}, {"id": "c6", "u": "s3", "q": "傍線部④「おれの中の人間の心がすっかり消えてしまえば、おそらく、そのほうが、おれはしあわせになれるだろう」とあるが、「しあわせになれる」のはなぜか？", "a": "人間の心がなくなれば、虎としての残虐な行いや自分の運命を、恥じたり苦しんだりしなくてすむから。", "o": ["人間の心がなくなれば、虎として強くなり、だれにも負けなくなるから。", "人間の心がなくなれば、また人間の姿に戻ることができるから。", "人間の心がなくなれば、袁傪と昔のように詩を語り合えるから。"], "x": "人間の心がある時は「虎としての己の残虐な行いの跡を見、己の運命を振り返るときが、最も情けなく、恐ろしく、憤ろしい」。その心がなくなれば、その苦しみもなくなる。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "③F"}, {"id": "c7", "u": "s3", "q": "李徴が虎になったのはどこに泊まった夜か？", "a": "汝水のほとり", "o": ["商於の地", "虢略", "長安"], "src": "汝水のほとり"}, {"id": "c8", "u": "s3", "q": "李徴が「すぐに死を思うた」のに、死ななかったのはなぜか？", "a": "うさぎを見たとたんに人間の心が消え、うさぎを襲ってしまったから", "o": ["袁傪に会いたかったから", "妻子のことが心配だったから", "詩を書き残したかったから"], "src": "目の前を一匹のうさぎ"}, {"id": "d1", "u": "s4", "q": "「業（いまだ成らざるに）」の意味は？", "a": "（詩人としての）仕事・成しとげようとしていること", "o": ["悪い行いのむくい", "学校の授業", "商売"], "x": "「業いまだ成らざるに」＝詩人としての仕事がまだ完成しないうちに。", "lab": "④A(ア)", "src": "いまだ成らざる"}, {"id": "d2", "u": "s4", "q": "「巧拙」の意味は？", "a": "上手か下手か", "o": ["ずるいかまじめか", "速いか遅いか", "新しいか古いか"], "lab": "④A(イ)", "src": "巧拙"}, {"id": "d3", "u": "s4", "q": "「自嘲（癖）」の意味は？", "a": "自分で自分をあざけり笑うこと（くせ）", "o": ["自分を自慢すること", "他人をばかにすること", "自分をはげますこと"], "lab": "④A(ウ)", "src": "自嘲癖"}, {"id": "d4", "u": "s4", "q": "傍線部①「格調高雅、意趣卓逸」とは、どういうことをさしているのか？", "a": "表現力も詩の主題も、どちらもともに優れたものであったということ。", "o": ["詩人としての素質は十分だが、実績がないのは残念だったということ。", "詩情がよく伝わるように、平易な言葉で詩句を練っていたということ。", "詩が持つ雰囲気は上品であったが、内容はもの足りなかったということ。"], "x": "「格調高雅」＝詩の調子（表現）が上品で気高い。「意趣卓逸」＝ねらい（主題・内容）がとびぬけてすぐれている。", "lab": "④B"}, {"id": "d5", "u": "s4", "q": "傍線部②「非凡」の反対語を漢字二字で答えると？", "a": "平凡", "o": ["凡人", "非常", "平易"], "lab": "④C", "src": "非凡"}, {"id": "d6", "u": "s4", "q": "傍線部③「自らを嘲るがごとくに言った。」とあるが、その理由は？", "a": "虎になってまでも詩に執着していた自分の姿に気がつき、恥ずかしく思ったから。", "o": ["ようやく発表できる見通しがついたのに、詩の出来具合が悪かったから。", "詩を残す代わりに、自分が虎になったことを世間に知られてしまうから。", "虎になった後も自分の詩に誇りを持っていることを知られて、照れくさかったから。"], "x": "直後に「恥ずかしいことだが…こんなあさましい身となり果てた今でも…詩集が…置かれているさまを、夢に見る」「嗤ってくれ」。", "lab": "④D"}, {"id": "d7", "u": "s4", "q": "傍線部④「偶因狂疾成殊類」の書き下し文は？", "a": "偶（たまたま）狂疾に因りて殊類と成る", "o": ["偶ま狂疾を因として殊類を成す", "偶に因りて狂疾殊類と成る", "狂疾に偶因して殊類を成さず"], "x": "「因」に返り点（二）、「狂疾」に（一）→「狂疾に因りて」。「成」にレ点→「殊類と成る」。", "lab": "④E"}, {"id": "d8", "u": "s4", "q": "傍線部⑤「不可逃」の読みをすべてひらがなで答えると？", "a": "のがるべからず", "o": ["のがれずべし", "にぐべからず", "のがるることかなはず"], "x": "「不可〜」＝「〜べからず」（〜できない）。「逃」に送り仮名「ル」→「逃るべからず」。", "lab": "④F"}, {"id": "d9", "u": "s4", "q": "李徴が作った漢詩の形式は？", "a": "七言律詩", "o": ["七言絶句", "五言律詩", "五言絶句"], "x": "一句が七字で八句ある＝七言律詩。（四句なら絶句）", "lab": "④G", "pr": [7]}, {"id": "d10", "u": "s4", "q": "この漢詩で対句になっている句の組み合わせは？", "a": "（３）と（４）、（５）と（６）", "o": ["（１）と（２）、（７）と（８）", "（１）と（２）、（３）と（４）", "（５）と（６）、（７）と（８）"], "x": "律詩は、第三句と第四句（頷聯）、第五句と第六句（頸聯）を対句にする決まり。「今日⇔当時」「爪牙⇔声跡」、「我⇔君」「異物⇔軺に乗る」が対応。", "lab": "④G", "pr": [7]}, {"id": "d11", "u": "s4", "q": "傍線部⑥「不成長嘯但成嘷」とあるが、この詩句から読み取れる李徴の心情は？", "a": "詩を吟じても、獣の声としてしか響かないことへのむなしさ。", "o": ["獣になったものの、自分の詩を口ずさむことのできる喜び。", "旧友に出会い、詩を聞いてもらったことへの感謝。", "念願であった、詩を発表するめどがついたことへの満足。"], "x": "「長嘯（詩を声長く吟じること）を成さずして、但だ嘷（獣のほえ声）を成すのみ」。", "lab": "④H"}, {"id": "d12", "u": "s4", "q": "袁傪が李徴の詩に感じた「欠けるところ」とは何か。最も近いものは？", "a": "（本文ではぼかされているが）人の心にふれる何か。のちに李徴が語る、自尊心ばかりで人と交わらず、才能を磨かなかったことと関係がある", "o": ["言葉づかいのまちがい", "漢字の書きまちがい", "詩の長さが足りないこと"], "x": "本文では「非常に微妙な点において」とだけ書かれている。⑤で李徴が語る「臆病な自尊心と尊大な羞恥心」（人と交わらず、刻苦しなかったこと）とつなげて考えるのが定番の読み方。", "src": "欠けるところ"}, {"id": "e1", "u": "s5", "q": "「粛然」の意味は？", "a": "つつしんで、しんみりと静まりかえるさま", "o": ["あわててさわぐさま", "すっきりと晴れたさま", "腹を立てるさま"], "lab": "⑤A(ア)", "src": "粛然"}, {"id": "e2", "u": "s5", "q": "「倨傲」の意味は？", "a": "おごりたかぶって、人を見下すこと", "o": ["おくびょうで、人をおそれること", "かしこくて、ものしりなこと", "やさしくて、ひかえめなこと"], "lab": "⑤A(イ)", "src": "倨傲"}, {"id": "e3", "u": "s5", "q": "「（俗物の間に）伍する」の意味は？", "a": "肩を並べる・仲間に入る", "o": ["戦って勝つ", "先頭に立つ", "遠くからながめる"], "lab": "⑤A(ウ)", "src": "伍する"}, {"id": "e4", "u": "s5", "q": "「空費」の意味は？", "a": "（時間や才能を）むだに使うこと", "o": ["お金を貯めること", "空を飛ぶこと", "借金をすること"], "lab": "⑤A(エ)", "src": "空費"}, {"id": "e5", "u": "s5", "q": "「警句を弄する」の意味は？", "a": "気のきいた短い言葉（人生の真理を言い当てたような言葉）をもてあそぶ", "o": ["人に注意の言葉をかける", "警察に知らせる", "俳句を作って楽しむ"], "x": "ここでは「人生は何事をもなさぬにはあまりに長いが、何事かをなすにはあまりに短い」が警句。口先だけで実行しなかった、ということ。", "lab": "⑤A(オ)", "src": "警句"}, {"id": "e6", "u": "s5", "q": "傍線部①の「瓦」と「珠」は、それぞれどういう人をたとえたものか？", "a": "瓦＝平凡な（才能のない）人／珠＝才能のある、すぐれた人", "o": ["瓦＝身分の高い人／珠＝身分の低い人", "瓦＝友人／珠＝家族", "瓦＝虎／珠＝人間"], "x": "珠（宝石）は磨けば光るもの＝すぐれた才能。瓦はありふれたもの＝平凡な人。", "lab": "⑤B", "src": "瓦に伍"}, {"id": "e7", "u": "s5", "q": "傍線部②「胸をやく悲しみ」とは、何についての悲しみか（二つ）？", "a": "才能を磨かずに過去を空費してしまったこと／虎となり人間としての生活ができず、詩を作っても発表できないこと", "o": ["袁傪が出世したこと／妻子を捨てたこと", "うさぎを食べたこと／月が見えないこと", "詩が下手なこと／友人が多すぎること"], "x": "「おれにはもはや人間としての生活はできない…どういう手段で発表できよう」「おれの空費された過去は？」→「この胸をやく悲しみをだれかに訴えたい」。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "⑤C"}, {"id": "e8", "u": "s5", "q": "傍線部③「おれの毛皮のぬれたのは、夜露のためばかりではない。」とあるが、ほかにどのような理由が考えられるか？", "a": "自分の苦しみをだれにもわかってもらえない悲しさから、涙を流していたから。", "o": ["雨が降っていたから。", "谷川で水を飲んだから。", "うさぎの血がついていたから。"], "x": "「だれ一人おれの気持ちをわかってくれる者はない」→毛皮がぬれた＝泣いていた（涙）。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "⑤D"}, {"id": "e9", "u": "s5", "q": "李徴の心に宿る「猛獣」とは、何だったのか？", "a": "尊大な羞恥心（臆病な自尊心）", "o": ["人を食う虎の本能", "袁傪への嫉妬", "妻子への愛情"], "x": "「おれの場合、この尊大な羞恥心が猛獣だった。虎だったのだ。」臆病な自尊心と尊大な羞恥心はセットで語られている。", "lab": "⑤E", "src": "猛獣"}, {"id": "e10", "u": "s5", "q": "人々が李徴を「倨傲だ、尊大だ」と言ったのは、実は何に近いものだったと李徴は言うか？", "a": "羞恥心", "o": ["自尊心", "怒り", "嫉妬"], "src": "ほとんど羞恥心に近い"}, {"id": "e11", "u": "s5", "q": "「己の珠にあらざることを惧れるがゆえに、あえて刻苦して磨こうともせず」とは、どういう気持ちか？", "a": "努力しても才能がないとわかるのがこわくて、努力しなかった", "o": ["才能があると信じていたので、努力する必要がなかった", "努力したが、先生がいなかった", "磨く道具がなかった"], "src": "己の珠にあらざる"}, {"id": "f1", "u": "s6", "q": "「孤弱」の意味は？", "a": "（身寄りがなく）たよる者もなく弱いこと", "o": ["ひとりで強く生きること", "病気がちであること", "かしこいこと"], "lab": "⑥A(ア)", "src": "孤弱"}, {"id": "f2", "u": "s6", "q": "「慟哭」の意味は？", "a": "大声をあげて激しく泣くこと", "o": ["静かにほほえむこと", "大声で笑うこと", "ため息をつくこと"], "lab": "⑥A(イ)", "src": "慟哭"}, {"id": "f3", "u": "s6", "q": "「自嘲的」の意味は？", "a": "自分で自分をあざけるような", "o": ["自分をほめるような", "人をばかにするような", "自信にあふれた"], "lab": "⑥A(ウ)"}, {"id": "f4", "u": "s6", "q": "「故人（を認めずに）」の、ここでの意味は？", "a": "古くからの友人（＝袁傪）", "o": ["亡くなった人", "妻子", "見知らぬ旅人"], "lab": "⑥A(エ)", "src": "故人を認めず"}, {"id": "f5", "u": "s6", "q": "「懇ろに」の意味は？", "a": "心をこめて、ていねいに", "o": ["大急ぎで", "いいかげんに", "小さな声で"], "lab": "⑥A(オ)"}, {"id": "f6", "u": "s6", "q": "傍線部①「おれの運命」とあるが、李徴はなぜこのような運命に至ったと、ここではとらえているか？", "a": "飢え凍えようとする妻子のことよりも、自分の乏しい詩業のほうを気にかけるような（利己的な）男だったから。", "o": ["袁傪との約束を守らなかったから。", "人食い虎に襲われたから。", "役人の仕事をまじめにしすぎたから。"], "x": "⑥の「己の乏しい詩業のほうを気にかけているような男だから、こんな獣に身を堕とすのだ」。（⑤では「臆病な自尊心と尊大な羞恥心」のせいと語っていた）※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "⑥B"}, {"id": "f7", "u": "s6", "q": "傍線部②「決して今日のことだけは明かさないでほしい」と李徴が頼んだのはなぜか？", "a": "今まで心配をかけてきたうえに、さらに妻子に苦痛を味わわせたくなかったから。", "o": ["自分が虎になったことが世間に知られて、家族が惨めな思いをするのが耐え難いから。", "自業自得とは言うものの、妻子に嫌悪感を抱かれるのは我慢できないと思ったから。", "自分がどんなみじめな生き方をしていようと、家族から同情されたくはなかったから。"], "x": "「死んだ」と伝えてもらえば、妻子は「夫・父が虎になった」というさらにつらい事実を知らずにすむ。妻子を思いやっている。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "⑥C"}, {"id": "f8", "u": "s6", "q": "傍線部③「このこと」とは、どういうことをさしているのか？", "a": "妻子が今後、飢えたりこごえたりしないように生活を助けてほしい、ということ", "o": ["自分の詩を書き取って後世に伝えてほしい、ということ", "帰りにこの道を通らないでほしい、ということ", "丘の上から振り返ってほしい、ということ"], "x": "直前の「彼らの孤弱を哀れんで、今後とも道塗に飢凍することのないように計らって」をさす。李徴は詩のことを先に頼んでしまった。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "⑥D"}, {"id": "f9", "u": "s6", "q": "傍線部④「己の乏しい詩業のほうを気にかけているような男だから、こんな獣に身を堕とすのだ」のときの李徴の心情は？", "a": "自分の利己的な生き方を反省する気持ち。", "o": ["才能を発揮できなかったことを後悔する気持ち。", "自分の身は捨てても家族の幸せだけを祈りたい気持ち。", "人として身を滅ぼしたことを悲しむ気持ち。"], "x": "妻子より詩を優先した自分の身勝手さを、自分で責めている。", "lab": "⑥E"}, {"id": "f10", "u": "s6", "q": "傍線部⑥「白く光を失った月」には李徴のどういう心境が重ね合わされているのか？", "a": "二度と人間に戻ることができないと覚悟を決めた李徴の悲しみ。", "o": ["妻子の生活を旧友に託すことができたことへの李徴の安堵感。", "やむなく虎として生きていかざるを得ない李徴の苦悩。", "自分の苦悩を友達に聞いてもらえたことから生まれた満足感。"], "x": "夜が明けて光を失っていく月＝李徴の中の人間の心（人間としての時間）が消えていくこと。自分の姿を見せて別れを告げ、二度と会わない覚悟を決めている。※学校の模範解答がないため、本文をもとにClaudeが判断した答えです（先生確認用）。", "lab": "⑥F"}, {"id": "f11", "u": "s6", "q": "李徴が、丘の上から振り返って自分の姿を見てほしいと頼んだ理由は？", "a": "醜悪な姿を見せて、再びここを通って自分に会おうという気持ちを袁傪に起こさせないため", "o": ["自分の強さを自慢するため", "袁傪を驚かせて笑わせるため", "妻子に伝えてもらうため"], "src": "勇に誇ろうとしてではない"}, {"id": "f12", "u": "s6", "q": "李徴が、帰りはこの道を通らないでほしいと言ったのはなぜか？", "a": "そのときは虎になっていて（酔っていて）、友を認めずに襲いかかるかもしれないから", "o": ["道が工事中だから", "袁傪の出世をねたんでいるから", "妻子が待っているから"], "src": "決してこの道を通らないで"}, {"id": "z01", "u": "z", "q": "「博学才穎」の意味は？", "a": "広く学問に通じ、才能がすぐれていること", "o": ["体が大きく、力が強いこと", "たくさんの本を持っていること", "若くして出世すること"], "src": "博学才穎"}, {"id": "z02", "u": "z", "q": "「自ら恃むところすこぶる厚く」の意味は？", "a": "自分の才能を信じる気持ち（自信・プライド）がとても強く", "o": ["人をたよる気持ちがとても強く", "体がとても丈夫で", "人情にとても厚く"], "src": "自ら恃むところすこぶる厚く"}, {"id": "z03", "u": "z", "q": "「賤吏」の意味は？", "a": "身分の低い役人", "o": ["お金持ちの役人", "ずるい役人", "引退した役人"], "src": "賤吏"}, {"id": "z04", "u": "z", "q": "「焦燥」の意味は？", "a": "あせって、いらいらすること", "o": ["ぼんやりすること", "よろこぶこと", "つかれて眠ること"], "src": "焦燥"}, {"id": "z05", "u": "z", "q": "「炯々」の意味は？", "a": "目が鋭く光るさま", "o": ["目がうるんでいるさま", "ぼんやり遠くを見るさま", "まばたきが多いさま"], "src": "炯々"}, {"id": "z06", "u": "z", "q": "「怏々」の意味は？", "a": "不満で心が晴れないさま", "o": ["楽しくて仕方がないさま", "ゆったり落ち着いたさま", "いそがしく働くさま"], "src": "怏々"}, {"id": "z07", "u": "z", "q": "「峻峭（な性情）」の意味は？", "a": "きびしく、とげとげしい", "o": ["おだやかでやさしい", "明るく元気な", "気が弱く心配性な"], "src": "峻峭"}, {"id": "z08", "u": "z", "q": "「驚懼」の意味は？", "a": "おどろき、おそれること", "o": ["おどろき、よろこぶこと", "うやまうこと", "あきれること"], "src": "驚懼"}, {"id": "z09", "u": "z", "q": "「畏怖嫌厭」の意味は？", "a": "おそれ、きらうこと", "o": ["うやまい、したうこと", "あわれむこと", "うらやむこと"], "src": "畏怖嫌厭"}, {"id": "z10", "u": "z", "q": "「愧赧」の意味は？", "a": "恥ずかしくて顔が赤くなること", "o": ["怒って顔が赤くなること", "酒に酔うこと", "寒さで顔が赤くなること"], "src": "愧赧"}, {"id": "z11", "u": "z", "q": "「朗々と」の意味は？", "a": "声が明るく、よく通るさま", "o": ["小さく、ぼそぼそと", "とぎれとぎれに", "なげくように"], "src": "朗々と"}, {"id": "z12", "u": "z", "q": "「産を破り」の意味は？", "a": "財産を使い果たし", "o": ["子どもを産み", "約束を破り", "家をこわし"], "src": "産を破り"}, {"id": "z13", "u": "z", "q": "「息をのんで」の意味は？", "a": "（おどろきや緊張で）息を止めるようにして", "o": ["深呼吸をして", "あきれて", "ため息をついて"], "src": "息をのんで"}, {"id": "z14", "u": "z", "q": "「碌々として」の意味は？", "a": "平凡で、役に立たないさま", "o": ["いそがしく働くさま", "すぐれて目立つさま", "ぜいたくなさま"], "src": "碌々として"}, {"id": "z15", "u": "z", "q": "「切磋琢磨」の意味は？", "a": "仲間どうしで励まし合い、学問や才能をみがくこと", "o": ["石を切ってみがくこと", "争って相手を負かすこと", "ひとりで努力すること"], "src": "切磋琢磨"}, {"id": "z16", "u": "z", "q": "「刻苦」の意味は？", "a": "苦しみにたえて、努力すること", "o": ["苦しみから逃げること", "時間をきざむこと", "人を苦しめること"], "src": "刻苦"}, {"id": "z17", "u": "z", "q": "「専一（に）」の意味は？", "a": "ひとつのことに心を集中して", "o": ["いちばん先に", "ひとりだけで", "少しずつ"], "src": "専一"}, {"id": "z18", "u": "z", "q": "「咆哮」の意味は？", "a": "（獣が）大声でほえること", "o": ["小声で鳴くこと", "走り回ること", "眠ること"], "src": "咆哮"}, {"id": "z19", "u": "z", "q": "「暁角」の意味は？", "a": "夜明けを知らせる角笛", "o": ["夜空の星", "朝の太陽", "山の頂上"], "src": "暁角"}, {"id": "z20", "u": "z", "q": "「慟哭」の意味は？", "a": "大声をあげて激しく泣くこと", "o": ["大声で笑うこと", "静かにほほえむこと", "怒って叫ぶこと"], "src": "慟哭"}], "EXPL": [{"id": "e1", "q": "「臆病な自尊心」と「尊大な羞恥心」とは、どういうことか。李徴の行動を例にして説明しよう。", "kw": ["才能がないとわかるのがこわい", "だから努力せず人と交わらない", "でも平凡な人と並ぶのもいや"], "m": "①李徴は自分の才能に自信（自尊心）があったが、それは「才能がないとばれるのがこわい」という臆病なものだった。②だから師についたり詩友と切磋琢磨したりせず、努力をしなかった。③一方で、自分はすぐれていると思っているので、平凡な人たちと仲間になることもできなかった（尊大な羞恥心）。"}, {"id": "e2", "q": "李徴はなぜ虎になったのか。李徴自身の考え（⑤・⑥）をもとに説明しよう。", "kw": ["尊大な羞恥心＝猛獣", "内面にふさわしい外形", "妻子より詩業を気にかけた"], "m": "①李徴は「人間はだれでも猛獣使いで、猛獣は各人の性情」と言い、自分の場合は「尊大な羞恥心」が猛獣（虎）だったと言う。②その心が自分も妻子も友人も傷つけ、外見まで内面にふさわしい虎に変えた。③さらに⑥では、妻子より自分の詩を気にかける利己的な男だったから獣になったと反省している。"}, {"id": "e3", "q": "李徴が「おれの中の人間の心が消えれば、しあわせになれる」と言いながら、それを恐ろしいと感じているのはなぜか。説明しよう。", "kw": ["人間の心があると苦しい", "消えれば苦しまない", "でも人間だった記憶を失うのが恐ろしい"], "m": "①人間の心がもどると、虎としての残虐な行いや自分の運命を見て、情けなく恐ろしく苦しい。②その心が消えれば苦しまなくてすむので「しあわせ」かもしれない。③しかし人間の心にとっては、自分が人間だった記憶がなくなること自体が、何より恐ろしく悲しい。"}, {"id": "e4", "q": "李徴が妻子のことより先に詩のことを頼んだことに、どんな意味があるか。説明しよう。", "kw": ["本当は妻子を先に頼むべき", "詩業を優先した", "利己的な自分への反省"], "m": "①人間らしい男なら、飢えこごえようとする妻子のことを先に頼むはずだ。②しかし李徴は、自分の詩を後世に残すことを先に頼んだ。③李徴は「そういう男だから獣になった」と、自分の身勝手さに気づいて自分をあざけっている。"}, {"id": "e5", "q": "最後に李徴が丘の上から自分の姿を見せたのはなぜか。「白く光を失った月」の意味とあわせて説明しよう。", "kw": ["二度と会いに来させないため", "醜悪な姿を見せる", "人間に戻れない覚悟と悲しみ"], "m": "①李徴は、勇ましさを自慢するためではなく、醜い虎の姿を見せて、袁傪が再び会いに来ようと思わないようにした（友を襲わないため）。②夜明けで光を失っていく月は、李徴の中の人間の心が消えていくことと重なる。③二度と人間に戻れないと覚悟を決めた悲しみが表されている。"}]});
+</script>
+<script id="zk_g" type="text/template"><div class="zk">
+<div class="zk-top"><span>高校現代文　図解プリント</span></div>
+<div class="zk-title"><h1>『山の霊力』</h1><div class="zk-sub">町田宗鳳　／　論理的文章4</div></div>
+<div class="zk-lead">日本人は、山という<b>目に見える神</b>を信じてきた。だから<b>「具象の民」</b>になった。そして日本人が本当に拝んでいるのは、山が形にしている、途切れない<b>〈いのち〉</b>である。</div>
+
+<h2><b>1</b>文章の構成（3つのまとまり）</h2>
+<div class="zk-flow">
+<div><b>① 山の存在が日本人の文化・社会に与えた影響</b>（1〜44行目／第1〜15段落）<br>世界の霊山の例 → 日本の修験道は独特 → 山は人間と同じ地平にある → 日本人は「具象の民」</div>
+<i>▼</i>
+<div><b>② 山と人間の関係</b>（45〜65行目／第16〜21段落）<br>古代ギリシアの生命哲学（ビオスとゾーエー）→ 山＝ゾーエーを形にしたもの → 山への宗教感情</div>
+<i>▼</i>
+<div class="hl"><b>③ 日本人の宗教感情</b>（66〜86行目／第22〜28段落）<br>多神教的に見える ⇔ 実は一神教的（一つの〈いのち〉を拝む）</div>
+</div>
+
+<h2><b>2</b>対比で整理しよう</h2>
+<table class="zk-t">
+<tr><th>日本人</th><th>⇔</th><th>くらべる相手</th></tr>
+<tr><td>具象世界（山・川）の神を信じる</td><td>⇔</td><td>現実から遊離した<b>超越的な神</b></td></tr>
+<tr><td>具体的な<b>モノ作り</b>に強い</td><td>⇔</td><td>抽象的な理論・哲学思想</td></tr>
+<tr><td><b>〈手の哲学〉</b>（手を動かして考える）</td><td>⇔</td><td>〈アタマの哲学〉（ロダンの考える人）</td></tr>
+<tr><td>生命哲学を<b>情緒的に</b>理解</td><td>⇔</td><td>ロゴスの国ギリシア（<b>論理的</b>に語る）</td></tr>
+<tr><td>日本は<b>木</b>の文化</td><td>⇔</td><td>韓国は<b>石</b>の文化</td></tr>
+<tr><td>多神教的に見える（表面）</td><td>⇔</td><td>実は<b>一神教徒的</b>（〈いのち〉を拝む）</td></tr>
+</table>
+
+<h2><b>3</b>ビオスとゾーエー（念珠のたとえ）</h2>
+<table class="zk-t">
+<tr><th></th><th>ビオス</th><th>ゾーエー</th></tr>
+<tr><th>どんな命</th><td>個性のはっきりした<b>一回きり</b>の命</td><td>輪郭のはっきりしない、<b>永遠</b>にこわれない命</td></tr>
+<tr><th>限り</th><td><b>有限</b>（寿命がある）</td><td><b>無限</b>（神の命）</td></tr>
+<tr><th>代表</th><td><b>人間</b></td><td><b>山</b>（目に見える形で体現）</td></tr>
+<tr><th>念珠では</th><td>一つ一つの<b>珠</b></td><td>珠をつなぐ<b>糸</b></td></tr>
+</table>
+<div class="zk-flow">
+<div>ビオス（人間）は、ゾーエー（山）に<b>あこがれ</b>る（根源的な憧憬）</div><i>＋</i>
+<div>山は水・動物・木材・木の実を<b>与え続け</b>、人間の命を支える</div><i>▼</i>
+<div>山に<b>頭が下がる</b>思い</div><i>▼</i>
+<div class="hl">山への深い<b>宗教感情</b>へ発展</div>
+</div>
+
+<h2><b>4</b>傍線部の意味</h2>
+<div class="zk-box"><h3>A　未踏峰の山が一つや二つ残っていてほしい</h3><p>人が入っていない山は、よけいに<u>崇高</u>に見え、<u>威厳</u>を感じさせるから。（筆者は山の宗教文化を大切にする立場）</p></div>
+<div class="zk-box"><h3>B　日本人を具象の民に育てあげたのが、山という具体的な神の姿</h3><p>目に見える山を神として信じてきた（超越的な神は苦手）→ 理論よりも<u>モノ作り</u>で考え、力を発揮する民族になった。</p></div>
+<div class="zk-box"><h3>C　古代ギリシア人は、独特の生命哲学をもっていた</h3><p>ビオス（有限・人間）とゾーエー（永遠・山）。人間は山にあこがれ、命を支えられ、<u>畏敬の念</u>を抱いた。</p></div>
+<div class="zk-box main"><h3>筆者の結論（第27・28段落）</h3><p>日本人は、たくさんの神仏を拝んでいるように見えて、実は<u>常に一つのもの</u>＝途切れない生命力としての〈いのち〉を拝んでいる。日本の宗教も一皮むけば一神教的。ただし対象は人格神ではなく〈いのち〉そのもの。</p></div>
+
+<h2><b>5</b>重要語</h2>
+<div class="zk-words">
+<div><b>具象（ぐしょう）</b>はっきりした形があること ⇔抽象</div>
+<div><b>超越（ちょうえつ）</b>限界をはるかにこえること</div>
+<div><b>遊離（ゆうり）</b>ほかから離れて存在すること</div>
+<div><b>形而上学</b>現実をこえた本質を探る学問</div>
+<div><b>啓示（けいじ）</b>神が真理を人に示すこと</div>
+<div><b>即物的</b>目に見えるモノを中心に考えるさま</div>
+<div><b>徹頭徹尾</b>始めから終わりまで</div>
+<div><b>憧憬（しょうけい）</b>あこがれ</div>
+<div><b>泰然（たいぜん）</b>落ち着いて動じないさま</div>
+<div><b>事足れり</b>それで十分とする</div>
+<div><b>普遍性</b>すべてに共通する性質</div>
+<div><b>鰯の頭も信心から</b>つまらない物も信じれば尊く見える</div>
+</div>
+
+<h2><b>6</b>読み取りのポイント</h2>
+<div class="zk-qa"><b>Q1 日本人はなぜ超越的な神が苦手？</b><p>→ 山は偉大だが、人間と<u>同じ地平</u>にある存在だと体で理解してきたから。</p></div>
+<div class="zk-qa"><b>Q2 山に「死がない」とは？</b><p>→ 動植物の死を受け入れ、必ず<u>再生</u>させる。太陽が山に沈み、山から昇るのを見ればわかる。</p></div>
+<div class="zk-qa"><b>Q3 修験や巡礼で人々が体感したことは？</b><p>→ 自分の<u>有限の命</u>が、<u>無限の命</u>（山）に呑み込まれていくこと。</p></div>
+<div class="zk-qa"><b>Q4 お寺・神社の例を出したのはなぜ？</b><p>→ 多神教的に見えても、実は<u>一つの〈いのち〉</u>を拝んでいる（一神教徒的な側面）ことを示すため。</p></div>
+
+<h2><b>7</b>問1の漢字</h2>
+<table class="zk-t">
+<tr><th>傍線部</th><th>漢字</th><th>正解</th></tr>
+<tr><td>(ア)ケワしい</td><td>険しい</td><td>険悪</td></tr>
+<tr><td>(イ)コウケン</td><td>貢献</td><td>献身的</td></tr>
+<tr><td>(ウ)リンカク</td><td>輪郭</td><td>大車輪</td></tr>
+<tr><td>(エ)チンザ</td><td>鎮座</td><td>鎮圧</td></tr>
+<tr><td>(オ)センバイ特許</td><td>専売</td><td>専念</td></tr>
+</table>
+<div class="zk-foot">創才学院</div>
+</div>
+</script>
+<script id="zk_s" type="text/template"><div class="zk">
+<div class="zk-top"><span>高校現代文　図解プリント</span></div>
+<div class="zk-title"><h1>『山月記』</h1><div class="zk-sub">中島敦　／　予習プリント①〜⑥</div></div>
+<div class="zk-lead">才能とプライドを持ちながら、人と交わらず努力もしなかった詩人・李徴は、虎になってしまう。旧友・袁傪に再会した李徴は、詩を託し、虎になった本当の理由を告白し、妻子のことを頼んで去っていく。</div>
+
+<h2><b>1</b>登場人物</h2>
+<div class="zk-box main"><h3>李徴（りちょう）</h3><p>隴西の秀才。博学才穎だが<u>狷介</u>（人と協調しない）でプライドが高い。役人をやめて詩人をめざすが失敗し、発狂して<b>虎</b>になる。</p></div>
+<div class="zk-box"><h3>袁傪（えんさん）</h3><p>李徴と同じ年に進士に合格した、<u>最も親しい友</u>。温和な性格。今は<b>監察御史</b>に出世している。</p></div>
+<div class="zk-box"><h3>李徴の妻子</h3><p>故郷の虢略にいる。李徴が虎になったことを知らない。</p></div>
+
+<h2><b>2</b>あらすじ（予習プリント①〜⑥）</h2>
+<div class="zk-flow">
+<div><b>① 李徴の経歴</b><br>進士合格 → 賤吏がいやで退官 → 詩で名が揚がらず → 妻子のため再び役人 → 屈辱 → 発狂して失踪</div><i>▼ 翌年</i>
+<div><b>② 再会</b><br>袁傪が虎に襲われかける → 声で李徴とわかる → 李徴は姿を見せずに話す</div><i>▼</i>
+<div><b>③ 虎になった夜</b><br>声に呼ばれて走るうちに虎に → 人間の心は一日数時間だけ → それもだんだん短くなる</div><i>▼</i>
+<div><b>④ 詩を託す</b><br>覚えている詩を書き取らせる → 袁傪「一流だが、どこか欠ける」 → 即席の漢詩</div><i>▼</i>
+<div class="hl"><b>⑤ 告白</b><br>虎になった理由＝<b>臆病な自尊心と尊大な羞恥心</b></div><i>▼</i>
+<div><b>⑥ 別れ</b><br>妻子のことを頼む（詩より後に頼んだことを恥じる） → 丘の上から虎の姿を見せ、月に向かってほえて消える</div>
+</div>
+
+<h2><b>3</b>虎になった理由（⑤）</h2>
+<table class="zk-t">
+<tr><th>臆病な自尊心</th><th>尊大な羞恥心</th></tr>
+<tr><td>才能があると思いたいが、<u>才能がないとわかるのがこわい</u></td><td>人から倨傲・尊大と見られたが、実は<u>恥をかくのがこわい</u>心</td></tr>
+<tr><td>→ 師につかず、詩友と切磋琢磨もしない<br>（<b>珠</b>でないとわかるのがこわくて磨かない）</td><td>→ 俗物（平凡な人）の仲間にもならない<br>（<b>瓦</b>と並ぶこともできない）</td></tr>
+</table>
+<div class="zk-flow"><div>人と遠ざかり、憤悶と慙恚で自尊心を<b>飼いふとらせる</b></div><i>▼</i><div class="hl">「尊大な羞恥心」＝心の中の<b>猛獣</b>＝<b>虎</b> → 外形も内心にふさわしい虎に</div></div>
+<div class="zk-note">珠＝才能のある人（宝石）　瓦＝平凡な人。　⑥では「妻子より自分の詩業を気にかける男だから獣になった」とも反省している。</div>
+
+<h2><b>4</b>読み取りのポイント</h2>
+<div class="zk-qa"><b>Q1 しのび泣き（②）の気持ちは？</b><p>→ 虎の姿を<u>恥じる心</u>と、旧友と<u>話したい</u>気持ちが入り交じっている。</p></div>
+<div class="zk-qa"><b>Q2 「自分」と「おれ」（③）のちがいは？</b><p>→ 「自分」＝落ち着いて語るとき。「おれ」＝感情が高ぶったとき。</p></div>
+<div class="zk-qa"><b>Q3 「土砂」（③）は何のたとえ？</b><p>→ <u>獣としての習慣</u>。（礎＝人間の心が、土砂＝獣の習慣にうもれていく）</p></div>
+<div class="zk-qa"><b>Q4 袁傪が感じた「欠けるところ」（④）とは？</b><p>→ 本文ではぼかしてあるが、人と交わらず努力しなかった李徴の生き方（⑤の告白）とつながる。</p></div>
+<div class="zk-qa"><b>Q5 毛皮がぬれたのは（⑤）？</b><p>→ 夜露だけでなく、だれにもわかってもらえない悲しみの<u>涙</u>。</p></div>
+<div class="zk-qa"><b>Q6 白く光を失った月（⑥）は？</b><p>→ 消えていく人間の心。二度と人間に戻れない覚悟と悲しみ。</p></div>
+
+<h2><b>5</b>李徴の漢詩（七言律詩）</h2>
+<table class="zk-t">
+<tr><td>(1)偶因狂疾成殊類</td><td>たまたま心の病で獣になった</td></tr>
+<tr><td>(2)災患相仍不可逃</td><td>災いが重なり、のがれられない</td></tr>
+<tr><td>(3)今日爪牙誰敢敵</td><td rowspan="2">対句：今日⇔当時（今の虎の強さ⇔昔の評判）</td></tr>
+<tr><td>(4)当時声跡共相高</td></tr>
+<tr><td>(5)我為異物蓬茅下</td><td rowspan="2">対句：我⇔君（草むらの獣⇔出世した友）</td></tr>
+<tr><td>(6)君已乗軺気勢豪</td></tr>
+<tr><td>(7)此夕渓山対明月</td><td>今夜、谷と山の明月に向かい</td></tr>
+<tr><td>(8)不成長嘯但成嘷</td><td>詩を吟じられず、ただほえるだけ（むなしさ）</td></tr>
+</table>
+
+<h2><b>6</b>重要語</h2>
+<div class="zk-words">
+<div><b>狷介（けんかい）</b>人と協調しない</div>
+<div><b>節を屈する</b>信念を曲げる</div>
+<div><b>歯牙にもかけない</b>まったく相手にしない</div>
+<div><b>故人（こじん）</b>古くからの友人</div>
+<div><b>久闊を叙す</b>久しぶりのあいさつ</div>
+<div><b>愧赧（きたん）</b>恥ずかしくて赤面する</div>
+<div><b>倨傲（きょごう）</b>おごりたかぶる</div>
+<div><b>伍する（ごする）</b>肩を並べる・仲間になる</div>
+<div><b>空費（くうひ）</b>むだに使う</div>
+<div><b>自嘲（じちょう）</b>自分をあざける</div>
+<div><b>慟哭（どうこく）</b>激しく泣く</div>
+<div><b>懇ろに（ねんごろに）</b>心をこめて</div>
+</div>
+<div class="zk-foot">創才学院</div>
+</div>
+</script>
+<script>
+// ===== 古典アプリ 本体 =====
+const APPNAME='現代文アプリ';
+const VERSION='v1.0';
+const PENDING=[];
+const P='gb_';
+const store={get(k,d){try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}},
+ del(k){try{localStorage.removeItem(P+k)}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const WI={};WORKS.forEach(w=>{WI[w.id]=w;w.UI={};w.UNITS.forEach(u=>w.UI[u.id]=u);w.Q.forEach(q=>{q.w=w.id;q.gid=w.id+'.'+q.id});w.EXPL.forEach(e=>e.gid=w.id+'.'+e.id)});
+const ALLQ=WORKS.flatMap(w=>w.Q);const QI={};ALLQ.forEach(q=>QI[q.gid]=q);
+const unitQs=(w,u)=>WI[w].Q.filter(q=>q.u===u);
+const uname=q=>WI[q.w].UI[q.u];
+const lab=q=>q.lab||(uname(q).name.replace(/（.*/,'')+' '+(unitQs(q.w,q.u).indexOf(q)+1));
+const tagOf=q=>WI[q.w].num+' '+uname(q).no+' '+lab(q);
+const MODE={'4':'4択','r':'思い出す'};
+const fmtT=t=>{const x=new Date(t);return (x.getMonth()+1)+'/'+x.getDate()+' '+x.getHours()+':'+String(x.getMinutes()).padStart(2,'0')};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hira=s=>String(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
+
+// ---- koatsumori.html（v1.0/v1.1）の記録を引きつぐ（同じサイトの中なら読める） ----
+(function migrate(){if(store.get('migrated',false))return;
+ try{const g=k=>{const v=localStorage.getItem('kam_'+k);return v?JSON.parse(v):null};
+  const pre=o=>{const r={};for(const k in o)r['a.'+k]=o[k];return r};
+  const rk=g('rank'),hs=g('hist'),nt=g('note'),mk=g('mock'),ex=g('ex'),nm=g('name');
+  if(rk)store.set('rank',pre(rk));if(hs)store.set('hist',pre(hs));if(nt)store.set('note',pre(nt));
+  if(mk)store.set('mock',mk.map(m=>Object.assign({w:'a'},m)));if(ex)store.set('ex',pre(ex));if(nm)store.set('name',nm);
+ }catch(e){}store.set('migrated',true)})();
+
+// ---- 記録 ----
+let rank=store.get('rank',{}),hist=store.get('hist',{}),note=store.get('note',{});
+function record(id,ok,mode){const r=rank[id]||(rank[id]={ok:0,ng:0,last:null});ok?r.ok++:r.ng++;r.last=ok?1:0;
+ (hist[id]=hist[id]||[]).push([Date.now(),ok?1:0,mode]);if(hist[id].length>40)hist[id].shift();store.set('rank',rank);store.set('hist',hist)}
+const isWeak=id=>{const r=rank[id];return r&&r.ng>0&&(r.last===0||r.ng>=r.ok)};
+const statOf=qs=>({ok:qs.filter(q=>rank[q.gid]&&rank[q.gid].last===1).length,n:qs.length});
+
+// ---- タブ ----
+let cw=store.get('cw',WORKS[0].id);if(!WI[cw])cw=WORKS[0].id;
+let homeView=store.get('hv','list');
+function show(t){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('show'));$('s-'+t).classList.add('show');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ ({home:renderHome,zukai:renderZukai,hon:renderHon,weak:renderWeak,search:renderSearch,card:renderCard}[t]||(()=>{}))();window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+function setW(id){cw=id;store.set('cw',id);$('wname').textContent=WI[id].num+' '+WI[id].title}
+function wSwitch(after){return `<div class="wsw">${WORKS.map(w=>`<button class="${w.id===cw?'on':''}" onclick="setW('${w.id}');${after}()">${w.num}<br><small>${esc(w.title)}</small></button>`).join('')}</div>`}
+
+// ---- ホーム ----
+function renderHome(){const pr=store.get('prog',null);let h='';
+ if(pr&&pr.ids&&pr.i<pr.ids.length)h+=`<div class="resume"><b>📌 前回の続きがあります</b>（${esc(pr.title)}　${pr.i+1}問目／${pr.ids.length}問）<div class="row"><button class="btn sh" onclick="resume()">▶ 続きから再開</button><button class="btn sub" onclick="store.del('prog');renderHome()">最初からやり直す</button></div></div>`;
+ if(homeView==='list'){
+  h+=`<p class="mini" style="margin:4px 0">教材をタップしてください。⭕は「最後に正解した数／問題数」。</p>`;
+  WORKS.forEach(w=>{const s=statOf(w.Q);h+=`<div class="unit work" onclick="openWork('${w.id}')"><div class="no">${w.kind==='現代文'?'現':w.kind==='古文'?'古':'漢'}</div><div class="nm"><small>${w.num}</small>${esc(w.title)}<small>${esc(w.sub)}</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`});
+  PENDING.forEach(p=>h+=`<div class="unit" style="opacity:.45"><div class="no" style="background:#888">漢</div><div class="nm"><small>${p.num}</small>${esc(p.title)}<small>準備中</small></div></div>`);
+  const s=statOf(ALLQ);h+=`<div class="unit all" onclick="openSelect('ALL')"><div class="no">全</div><div class="nm">ぜんぶの教材から<small>テスト直前の総まとめ</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`;
+ }else{const w=WI[cw];
+  h+=`<div class="row" style="justify-content:space-between"><button class="btn sub" style="padding:6px 10px;font-size:13px" onclick="homeView='list';store.set('hv','list');renderHome()">← 教材一覧</button><span class="mini">${w.num}</span></div>
+  <h2 class="serif" style="font-size:21px;margin:6px 0 0">『${esc(w.title)}』</h2><p class="mini" style="margin:0 0 6px">${esc(w.sub)}</p>
+  <div class="row"><button class="btn sub" onclick="show('zukai')">📖 図解</button><button class="btn sub" onclick="show('hon')">📜 本文</button></div>`;
+  w.UNITS.forEach(u=>{const s=statOf(unitQs(w.id,u.id));h+=`<div class="unit" onclick="openSelect('${u.id}')"><div class="no">${u.no}</div><div class="nm">${esc(u.name)}<small>${esc(u.sub)}</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`});
+  const s=statOf(w.Q);h+=`<div class="unit all" onclick="openSelect('all')"><div class="no">全</div><div class="nm">この教材のぜんぶ<small>${esc(w.title)}の総まとめ</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`;
+  const ex=store.get('ex',{});h+=`<div class="unit" onclick="showExpl()"><div class="no" style="background:#1c7ed6">💬</div><div class="nm">自分の言葉で説明<small>録音 → キーワードを✔ → 模範とくらべる</small></div><div class="sc">${w.EXPL.filter(e=>ex[e.gid]).length}/${w.EXPL.length}</div></div>`;
+ }
+ h+=`<div class="card"><div class="row"><button class="btn sub" onclick="openPrint()">🖨 プリント</button><button class="btn sub" onclick="show('card')">📋 成績・先生に送る</button></div>
+ <p class="mini">おすすめ：①📖図解 → ②📜本文 → ③問題②〜⑥ → ④①本番の問題 → ⑤💬説明 → ⑥⭐苦手をくり返す。<b>本番では同じ問題は出ない</b>ので、②〜⑥もしっかり。</p>
+ <div style="text-align:right"><button class="btn sub" style="font-size:12px;padding:6px 10px" onclick="resetAll()">記録をリセット</button></div></div>`;
+ $('s-home').innerHTML=h}
+function openWork(id){setW(id);homeView='work';store.set('hv','work');renderHome();window.scrollTo(0,0)}
+function resetAll(){if(!confirm('これまでの記録（全教材の⭕・苦手・学習のあと・学校テスト・メモ・説明・成績）をすべて消します。よろしいですか？'))return;
+ ['rank','hist','note','prog','mock','ex'].forEach(k=>store.del(k));rank={};hist={};note={};renderHome()}
+
+// ---- 選択画面 ----
+let sel={mode:'4',order:'seq',weak:false};
+function poolOf(u){return u==='ALL'?ALLQ:u==='all'?WI[cw].Q:unitQs(cw,u)}
+function titleOf(u){return u==='ALL'?'ぜんぶの教材':u==='all'?WI[cw].title+'（ぜんぶ）':WI[cw].title+' '+WI[cw].UI[u].name.replace(/（.*/,'')}
+function openSelect(u){const qs=poolOf(u),nw=qs.filter(q=>isWeak(q.gid)).length;
+ ov(`<h2>${esc(titleOf(u))}</h2><p class="mini">${qs.length}問</p>
+ <b>答え方</b><div class="seg" id="sgM"><button data-v="4">4択</button><button data-v="r">思い出す</button></div>
+ <b>順番</b><div class="seg" id="sgO"><button data-v="seq">本文の順</button><button data-v="shuf">シャッフル</button></div>
+ <label class="chk"><input type="checkbox" id="cbW" ${sel.weak?'checked':''}>⭐ 苦手だけ（${nw}問）</label>
+ <p class="mini">「思い出す」＝答えを頭の中で言ってから「答えを見る」→ ⭕か❌を自分で押す。</p>
+ <div class="row"><button class="btn sh" onclick="startSel('${u}')">▶ スタート</button><button class="btn sub" onclick="closeOv()">やめる</button></div>`);
+ const seg=(id,key)=>{const el=$(id);el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===sel[key]);b.onclick=()=>{sel[key]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}})};
+ seg('sgM','mode');seg('sgO','order')}
+function startSel(u){sel.weak=$('cbW').checked;let qs=poolOf(u);if(sel.weak)qs=qs.filter(q=>isWeak(q.gid));
+ if(!qs.length){alert('⭐苦手の問題はありません。');return}
+ let ids=qs.map(q=>q.gid);if(sel.order==='shuf')ids=shuffle(ids);
+ closeOv();startQuiz(ids,sel.mode,titleOf(u)+(sel.weak?'（苦手）':''),(!sel.weak&&u==='h')?cw:null)}
+
+// ---- 出題 ----
+// ---- 問題に合わせて本文を出す ----
+const FW=s=>s.replace(/[A-Z]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0));
+const SKIP='(?:（[^）]*）|〔[^〕]*〕|\\[[^\\]]*\\]|⦅[^⦆]*⦆|[【】《》〜\\s「」『』、。ァ-ヶー｜])*';
+function passageTarget(q){const w=WI[q.w],T=w.HONBUN;let m,mk=null;
+ if((m=q.q.match(/傍線部\s*[\(（]?([ア-オ1-9])[\)）]?/)))mk='（'+m[1]+'）';
+ else if((m=q.q.match(/(?:傍線部|部)\s*([Ａ-ＺA-Z])/)))mk='（'+FW(m[1])+'）';
+ else if((m=q.q.match(/空欄\s*([Ａ-ＺA-Z])/)))mk='〔'+m[1].replace(/[Ａ-Ｚ]/,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))+'〕';
+ else if(/二重傍線部/.test(q.q))mk='《';
+ else if(/波線部\s*ⓐ|ⓐ〜ⓔ/.test(q.q))mk='〔ａ〕';
+ else if(/波線部/.test(q.q))mk='〜〜';
+ else if(/^Ａの和歌|Ａの歌|和歌Ａ/.test(q.q))mk='Ａ　';
+ if(mk){const i=T.findIndex(p=>p.t.includes(mk));if(i>=0)return{i,mk}}
+ const src=q.src||((m=q.q.match(/「([^」]{3,})」/))?m[1]:null);
+ if(src){const core=src.replace(/[「」『』、。\s]/g,'');if(core.length>=2){const re=new RegExp(core.split('').map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(SKIP));const i=T.findIndex(p=>re.test(p.t));if(i>=0)return{i,re}}}
+ return null}
+function paraHTML(w,p,tg,trim){let t=p.t;const W=x=>'\u0003'+x+'\u0004';
+ if(tg&&tg.re)t=t.replace(tg.re,W);
+ else if(tg&&tg.mk){const mk=tg.mk;
+  if(mk==='《')t=t.replace(/《[^》]*》/,W);else if(mk==='〜〜')t=t.replace(/〜〜[^〜]*〜〜/,W);else if(mk==='Ａ　')t=t.replace(/Ａ　[^\n]*/,W);
+  else if(mk==='〔ａ〕')t=t.replace(/〔ａ〕/,W);
+  else{const i=t.indexOf(mk),k=t.lastIndexOf('【',i);t=(k>=0&&t.slice(k,i).indexOf('】')===t.slice(k,i).length-1)?t.slice(0,k)+W(t.slice(k,i+mk.length))+t.slice(i+mk.length):t.replace(mk,W(mk))}}
+ if(trim&&t.includes('\u0003')){const S=t.match(/[^。\n]*(?:。」?|\n|$)/g).filter(x=>x);const a=S.findIndex(x=>x.includes('\u0003'));let z=S.findIndex(x=>x.includes('\u0004'));if(z<a)z=a;const s0=Math.max(0,a-1),s1=Math.min(S.length,z+2);t=(s0>0?'……':'')+S.slice(s0,s1).join('')+(s1<S.length?'……':'')}
+ let h=honHTML(t,w.kind==='漢文',w.id);
+ return h.replace(/\u0003/g,'<mark>').replace(/\u0004/g,'</mark>')}
+function passageBox(q){const w=WI[q.w],tg=passageTarget(q);
+ if(q.pr){return`<details class="pbox" open><summary>📜 本文（この問題に関係する段落）</summary><div class="mini">黄色が問題の部分。ピンクの「注」・青の「語」を押すと説明が出ます。</div>${q.pr.map(i=>{const p=w.HONBUN[i];return`<div class="mini" style="color:var(--sh);font-weight:bold;margin-top:6px">${esc(p.s)}</div><div class="honbun">${tg&&tg.i===i?paraHTML(w,p,tg,false):honHTML(p.t,false,w.id)}</div>`}).join('')}<div class="row"><button class="btn sub" style="padding:5px 10px;font-size:13px" onclick="showHonAll('${q.w}',${q.pr[0]})">本文ぜんぶ</button></div></details>`}
+ if(tg){const p=w.HONBUN[tg.i];return`<details class="pbox${q.u==='k'?' nr':''}" open><summary>📜 本文（この問題の部分）：${esc(p.s)}</summary><div class="mini">黄色が問題の部分。ピンクの「注」・青の「語」を押すと説明が出ます。</div><div class="honbun${w.kind==='漢文'?' kanbun':''}">${paraHTML(w,p,tg,true)}</div><div class="row"><button class="btn sub" style="padding:5px 10px;font-size:13px" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">${w.kind==='漢文'?'書き下し・訳':w.kind==='現代文'?'段落の要点':'現代語訳'}を見る</button><button class="btn sub" style="padding:5px 10px;font-size:13px" onclick="showHonAll('${q.w}',${tg.i})">本文ぜんぶ</button></div><div class="pyaku">${p.k?`<b>書き下し文</b><br>${esc(p.k)}<br><b>現代語訳</b><br>`:''}${esc(p.y).replace(/\n/g,'<br>')}</div></details>`}
+ return`<details class="pbox"${q.u==='h'?' open':''}><summary>📜 本文ぜんぶを見る</summary>${w.HONBUN.map(p=>`<div class="mini" style="color:var(--sh);font-weight:bold;margin-top:6px">${esc(p.s)}</div><div class="honbun${w.kind==='漢文'?' kanbun':''}">${honHTML(p.t,w.kind==='漢文',w.id)}</div>`).join('')}</details>`}
+function showHonAll(wid,i){const w=WI[wid];ov(`<div class="row" style="justify-content:space-between"><b>『${esc(w.title)}』本文</b><button class="btn sub" style="padding:4px 10px" onclick="closeOv()">✕ とじる</button></div>${w.HONBUN.map((p,k)=>`<div class="para" id="op${k}" onclick="this.classList.toggle('open')" style="${k===i?'border:2px solid var(--sh)':''}"><h3>${esc(p.s)}</h3><div class="honbun${w.kind==='漢文'?' kanbun':''}">${honHTML(p.t,w.kind==='漢文',w.id)}</div><div class="yaku">${p.k?`<b>書き下し文</b><br>${esc(p.k)}<br><b>現代語訳</b><br>`:''}${esc(p.y).replace(/\n/g,'<br>')}</div></div>`).join('')}<p class="mini">段落をタップすると要点が出ます。</p><button class="btn" onclick="closeOv()">とじる</button>`);setTimeout(()=>{const e=$('op'+i);if(e)e.scrollIntoView({block:'start'})},50)}
+
+let S=null;
+function startQuiz(ids,mode,title,mock){S={ids,i:0,ok:0,mode,title,missed:[],mock:mock||null,done:false};saveProg();show('quiz');renderQ()}
+function saveProg(){if(S)store.set('prog',{ids:S.ids,i:S.i,ok:S.ok,mode:S.mode,title:S.title,missed:S.missed,mock:S.mock,t:Date.now()})}
+function resume(){const p=store.get('prog',null);if(!p)return;p.ids=p.ids.filter(id=>QI[id]);S=Object.assign({done:false},p);show('quiz');renderQ()}
+function renderQ(){if(S.i>=S.ids.length)return finish();
+ const q=QI[S.ids[S.i]];S.done=false;
+ let h=`<div class="card"><div class="qhead"><span>${esc(S.title)}・${MODE[S.mode]}</span><span>${S.i+1}／${S.ids.length}　⭕${S.ok}</span></div>
+ <div class="row" style="justify-content:space-between;margin-top:4px"><span class="tag">${esc(tagOf(q))}</span><button class="btn sub" style="padding:4px 10px;font-size:12px" onclick="showMiss()">❌ 今回のミス（${S.missed.length}）</button></div>
+ ${passageBox(q)}<div class="qtext">${esc(q.q)}</div><div id="qa">`;
+ if(S.mode==='4'){S.opts=shuffle([q.a].concat(q.o));h+=S.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${'①②③④⑤'[i]} ${esc(o)}</button>`).join('')}
+ else h+=`<button class="btn w100" onclick="reveal()">答えを見る</button>`;
+ h+=`</div><div id="qx"></div></div><div class="row"><button class="btn sub" onclick="show('home')">🏠 中断してホームへ（続きは保存）</button></div>`;
+ $('s-quiz').innerHTML=h}
+function pick(i){if(S.done)return;S.done=true;const q=QI[S.ids[S.i]];const ok=S.opts[i]===q.a;
+ document.querySelectorAll('#qa .opt').forEach((b,j)=>{if(S.opts[j]===q.a)b.classList.add('cor');else if(j===i)b.classList.add('wr')});
+ after(q,ok,ok?'':`あなたが選んだのは：${S.opts[i]}`)}
+function reveal(){const q=QI[S.ids[S.i]];$('qa').innerHTML=`<div class="exp"><b>答え：</b>${esc(q.a)}</div><div class="row"><button class="btn ok" onclick="selfJ(1)">⭕ 言えた</button><button class="btn ng" onclick="selfJ(0)">❌ 言えなかった</button></div>`}
+function selfJ(ok){if(S.done)return;S.done=true;$('qa').querySelectorAll('.row').forEach(r=>r.remove());after(QI[S.ids[S.i]],!!ok,'')}
+function after(q,ok,msg){record(q.gid,ok,S.mode);if(ok)S.ok++;else S.missed.push(q.gid);S.i++;saveProg();
+ $('qx').innerHTML=`<div class="${ok?'res-ok':'res-ng'}">${ok?'⭕ 正解！':'❌ ざんねん'}</div>${msg?`<div class="mini">${esc(msg)}</div>`:''}${!ok&&S.mode==='4'?`<div class="exp" style="background:#ebfbee"><b>正解：</b>${esc(q.a)}</div>`:''}${q.x?`<div class="exp">💡 ${esc(q.x)}</div>`:''}<button class="btn w100 sh" style="margin-top:10px" onclick="renderQ()">${S.i<S.ids.length?'次へ ▶':'結果を見る'}</button>`}
+function showMiss(){ov(`<h2>❌ 今回のミス</h2>${S.missed.length?S.missed.map(id=>{const q=QI[id];return`<div class="hit"><span class="tag">${esc(tagOf(q))}</span>${esc(q.q)}<br><b style="color:var(--ok)">→ ${esc(q.a)}</b></div>`}).join(''):'<p>まだありません。</p>'}<button class="btn" onclick="closeOv()">とじる</button>`)}
+let lastMiss=[];
+function finish(){store.del('prog');const n=S.ids.length,p=Math.round(S.ok/n*100);
+ if(S.mock&&S.mode==='4'&&n===unitQs(S.mock,'h').length){const m=store.get('mock',[]);m.push({t:Date.now(),s:S.ok,w:S.mock});store.set('mock',m)}
+ lastMiss=S.missed.slice();
+ let h=`<div class="card" style="text-align:center"><h2>${esc(S.title)}　おつかれさま！</h2><div style="font-size:40px;font-weight:bold;color:${p>=80?'var(--ok)':p>=50?'#f59f00':'var(--ng)'}">${S.ok}／${n}</div><div>正答率 ${p}%</div>${S.mock&&S.mode==='4'?'<p class="mini">①本番の問題の点数として成績カードに記録しました。</p>':''}</div>`;
+ if(S.missed.length)h+=`<div class="card"><h2>❌ まちがえた問題</h2>${S.missed.map(id=>{const q=QI[id];return`<div class="hit" onclick="detail('${id}')"><span class="tag">${esc(tagOf(q))}</span>${esc(q.q)}<br><b style="color:var(--ok)">→ ${esc(q.a)}</b></div>`}).join('')}<button class="btn sh" onclick="startQuiz(lastMiss,'${S.mode}','ミスだけもう一度',null)">❌だけもう一度</button></div>`;
+ h+=`<div class="row"><button class="btn" onclick="show('home')">🏠 ホーム</button><button class="btn sub" onclick="show('card')">📋 成績・先生に送る</button></div>`;
+ $('s-quiz').innerHTML=h}
+
+// ---- 学習のあと ----
+function weakOrder(){return ALLQ.filter(q=>rank[q.gid]&&rank[q.gid].ng>0).sort((a,b)=>rank[b.gid].ng-rank[a.gid].ng||rank[a.gid].ok-rank[b.gid].ok)}
+function detail(id){const q=QI[id],r=rank[id]||{ok:0,ng:0},hs=hist[id]||[],nt=note[id]||{memo:'',sc:[]};const tot=r.ok+r.ng,wo=weakOrder().findIndex(x=>x.gid===id);
+ ov(`<div class="row" style="justify-content:space-between"><span class="tag">${esc(WI[q.w].num+' '+WI[q.w].title+'　'+uname(q).no+' '+lab(q))}</span><button class="btn sub" style="padding:4px 10px" onclick="closeOv()">✕</button></div>
+ ${passageBox(q).replace(' open','')}<div class="qtext">${esc(q.q)}</div><div class="exp" style="background:#ebfbee"><b>答え：</b>${esc(q.a)}</div>${q.x?`<div class="exp">💡 ${esc(q.x)}</div>`:''}
+ <h2 style="margin-top:12px">📈 学習のあと</h2><p>${tot?`${tot}回　⭕${r.ok}　❌${r.ng}　正答率 ${Math.round(r.ok/tot*100)}%`:'まだ解いていません'}${wo>=0?`　<b style="color:var(--ng)">苦手ランキング ${wo+1}位</b>`:''}</p>
+ ${hs.length?`<div class="mini">${hs.slice().reverse().map(x=>`${fmtT(x[0])}　${x[1]?'⭕':'❌'}　${MODE[x[2]]||x[2]}`).join('<br>')}</div>`:''}
+ <h2 style="margin-top:12px">🏫 学校のテスト</h2><div class="row"><button class="btn ok" onclick="addSc('${id}',1)">⭕ テストで正解</button><button class="btn ng" onclick="addSc('${id}',0)">❌ テストで間違えた</button></div>
+ ${nt.sc.length?nt.sc.map((s,i)=>`<div class="mini">${fmtT(s[0])}　${s[1]?'⭕ 正解':'❌ 間違えた'}　<a href="javascript:delSc('${id}',${i})">取り消す</a></div>`).join(''):'<p class="mini">まだ記録はありません。</p>'}
+ <h2 style="margin-top:12px">✏️ ふり返りメモ（なぜ間違えた？）</h2><textarea id="memo" rows="3" placeholder="例：地の文なのに話し手からの敬意だと考えてしまった">${esc(nt.memo)}</textarea>
+ <div class="row"><button class="btn" onclick="saveMemo('${id}')">メモを保存</button><button class="btn sh" onclick="closeOv();startQuiz(['${id}'],'4','この問題を練習',null)">▶ この問題を練習する</button></div>`)}
+function addSc(id,ok){const n=note[id]||(note[id]={memo:'',sc:[]});n.sc.push([Date.now(),ok]);store.set('note',note);detail(id)}
+function delSc(id,i){note[id].sc.splice(i,1);store.set('note',note);detail(id)}
+function saveMemo(id){const n=note[id]||(note[id]={memo:'',sc:[]});n.memo=$('memo').value.trim();store.set('note',note);alert('保存しました。');detail(id)}
+const schoolNg=id=>{const n=note[id];return n&&n.sc.length&&n.sc[n.sc.length-1][1]===0};
+
+// ---- ⭐苦手 ----
+function renderWeak(){const L=weakOrder();let h=`<div class="card"><h2>⭐ 苦手ランキング（全教材）</h2><p class="mini">まちがえた回数の多い順。タップで「学習のあと」。</p>`;
+ h+=L.length?L.map((q,i)=>`<div class="hit" onclick="detail('${q.gid}')"><b>${i+1}位</b> <span class="tag">${esc(tagOf(q))}</span>❌${rank[q.gid].ng} ⭕${rank[q.gid].ok}<br>${esc(q.q)}</div>`).join(''):'<p>まだありません。問題を解くとここに出ます。</p>';
+ h+=`</div>`;if(L.length)h+=`<button class="btn sh w100" onclick="weakAll()">⭐ 苦手だけ練習する</button>`;$('s-weak').innerHTML=h}
+function weakAll(){const ids=ALLQ.filter(q=>isWeak(q.gid)).map(q=>q.gid);if(!ids.length){alert('いま苦手として残っている問題はありません。');return}startQuiz(shuffle(ids),'4','苦手だけ',null)}
+
+// ---- 🔍検索 ----
+let sf='all';
+function renderSearch(){$('s-search').innerHTML=`<div class="card"><h2>🔍 検索（全教材）</h2><input type="search" id="sq" placeholder="ことば・ひらがな・問題番号・メモ（例：あき、もこそ、敬語 5）" oninput="doSearch()">
+ <div class="row" style="margin-top:8px">${[['all','ぜんぶ'],['weak','⭐苦手だけ'],['done','学習したもの'],['memo','📝メモあり'],['sng','❌学校テストで間違えた']].map(([k,l])=>`<button class="btn ${sf===k?'':'sub'}" style="padding:6px 9px;font-size:13px" onclick="sf='${k}';renderSearch()">${l}</button>`).join('')}</div></div><div class="card" id="sres"></div>`;doSearch()}
+function doSearch(){const w=hira(($('sq')||{}).value||'').trim();
+ const L=ALLQ.filter(q=>{const id=q.gid;if(sf==='weak'&&!isWeak(id))return false;if(sf==='done'&&!rank[id])return false;if(sf==='memo'&&!(note[id]&&note[id].memo))return false;if(sf==='sng'&&!schoolNg(id))return false;
+  if(!w)return true;return hira([q.q,q.a,q.o.join(' '),q.x||'',q.src||'',WI[q.w].title,WI[q.w].num,uname(q).name,lab(q),note[id]?note[id].memo:''].join(' ')).includes(w)});
+ $('sres').innerHTML=`<p class="mini">${L.length}件</p>`+L.slice(0,80).map(q=>{const r=rank[q.gid];return`<div class="hit" onclick="detail('${q.gid}')"><span class="tag">${esc(tagOf(q))}</span>${r?`⭕${r.ok}❌${r.ng}`:'<span class="mini">未学習</span>'}${note[q.gid]&&note[q.gid].memo?' 📝':''}${schoolNg(q.gid)?' 🏫❌':''}<br>${esc(q.q)}<br><b style="color:var(--ok)">→ ${esc(q.a)}</b></div>`}).join('')}
+
+// ---- 📖図解・📜本文 ----
+function renderZukai(){$('s-zukai').innerHTML=wSwitch('renderZukai')+$('zk_'+cw).textContent+`<div class="row" style="margin-top:10px"><button class="btn sub" onclick="printWhat('zukai')">🖨 図解を印刷（A4）</button></div>`}
+function honHTML(t,kan,wid){wid=wid||cw;let s=esc(t).replace(/｜([^｜⦅]+)⦅(.+?)⦆/g,'<ruby>$1<rt>$2</rt></ruby>');if(kan){s=s.replace(/(.)⦅(.+?)⦆/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\[(レ|一|二|三|上|下|一レ|上レ)\]/g,(m,k)=>'\u0001'+k+'\u0002').replace(/[ァ-ヶー]+/g,'<span class="okr">$&</span>').replace(/\u0001(.+?)\u0002/g,'<span class="kt">$1</span>').replace(/〔([A-Z])〕/g,'<span class="box">$1</span>')}return s.replace(/\n/g,'<br>').replace(/【(.+?)】（(.+?)）/g,'<span class="bou">$1</span><span class="chuno">（$2）</span>').replace(/【(.+?)】/g,'<span class="bou">$1</span>').replace(/《(.+?)》/g,'<span class="dbl">$1</span>').replace(/〜〜(.+?)〜〜/g,'<span class="nami">$1</span>').replace(/〔((?:注|語)[0-9Ⅰ-Ⅲ]+)〕/g,(m,k)=>`<sup class="chuno chubtn${k[0]==='語'?' go':''}" onclick="chuTap(event,'${wid}','${k}')">${k[0]==='語'?'語':k}</sup>`).replace(/〔([ａ-ｅ])〕(.+?)(?=[。、」』]|$)/g,(m,k,s)=>'<span class="chuno">'+'ⓐⓑⓒⓓⓔ'['ａｂｃｄｅ'.indexOf(k)]+'</span><span class="nami">'+s+'</span>')}
+
+// ---- 注をタップで表示 ----
+const CHUMAP={};
+function chuMap(wid){if(CHUMAP[wid])return CHUMAP[wid];const w=WI[wid],m={};let sec='',cnt=0;
+ w.CHU.forEach(c=>{let t=c;const sm=t.match(/^【文章(Ⅰ|Ⅱ|Ⅲ)】/);if(sm){sec=sm[1]==='Ⅰ'?'':sm[1];cnt=0;t=t.slice(sm[0].length)}
+  cnt++;const nm=t.match(/^(\d+)\s*/);const n=nm?+nm[1]:cnt;if(nm)t=t.slice(nm[0].length);m['注'+sec+n]=t});
+ (w.GOKU||[]).forEach((c,i)=>m['語'+(i+1)]=c);
+ return CHUMAP[wid]=m}
+function chuTap(ev,wid,k){ev.stopPropagation();const t=chuMap(wid)[k];let el=$('chuPop');
+ if(!el){el=document.createElement('div');el.id='chuPop';document.body.appendChild(el);document.addEventListener('click',e=>{if(!e.target.closest('#chuPop')&&!e.target.classList.contains('chubtn'))el.classList.remove('show')})}
+ el.innerHTML=`<button class="cx" onclick="this.parentNode.classList.remove('show')">✕</button><b>${k[0]==='語'?'言葉の意味':esc(k)}</b>　${t?esc(t).replace('――','<br>――'):'（注が見つかりません）'}`;el.classList.add('show')}
+let honOpen=false;
+function renderHon(){const w=WI[cw];let h=wSwitch('renderHon')+`<div class="card"><p class="mini" style="margin:0">段落をタップすると、その段落の要点（やさしい言いかえ）が出ます。ピンクの<span class="chuno chubtn">注</span>は本の注、青の<span class="chuno chubtn go">語</span>は言葉の意味です。押すと説明が出ます。<span class="bou">赤い線</span>＝傍線部、<span class="nami">波線</span>＝波線部${w.id==='m'?'、<span class="dbl">二重線</span>＝二重傍線部':''}。</p><div class="row"><button class="btn sub" onclick="honOpen=!honOpen;renderHon()">${honOpen?'要点をぜんぶかくす':'要点をぜんぶ出す'}</button><button class="btn sub" onclick="printWhat('hon')">🖨 本文を印刷</button></div></div>`;
+ w.HONBUN.forEach(p=>h+=`<div class="para ${honOpen?'open':''}" onclick="this.classList.toggle('open')"><h3>${esc(p.s)}</h3><div class="honbun${w.kind==='漢文'?' kanbun':''}">${honHTML(p.t,w.kind==='漢文',w.id)}</div><div class="yaku">${p.k?`<b>書き下し文</b><br><span class="serif">${esc(p.k)}</span><br><b>現代語訳</b><br>`:''}${esc(p.y).replace(/\n/g,'<br>')}</div></div>`);
+ h+=`<div class="card"><h2>注</h2>${w.CHU.map((c,i)=>`<div class="mini" style="color:var(--ink)">${/^[【0-9]/.test(c)?'':(i+1)+'　'}${esc(c)}</div>`).join('')}<p class="mini">${esc(w.LEAD)}</p></div>${w.GOKU?`<div class="card"><h2>言葉の意味（青い「語」）</h2>${w.GOKU.map((c,i)=>`<div class="mini" style="color:var(--ink)">語${i+1}　${esc(c)}</div>`).join('')}</div>`:''}`;
+ $('s-hon').innerHTML=h}
+
+// ---- 💬説明 ----
+let recS={};
+function showExpl(){show('expl');const ex=store.get('ex',{}),w=WI[cw];
+ let h=`<div class="card"><h2>💬 自分の言葉で説明しよう（${esc(w.title)}）</h2><p class="mini">①問いを読む → ②🎙で録音（声に出して説明）→ ③聞き返す → ④入っていたキーワードに✔ → ⑤模範とくらべる → 保存。</p></div>`;
+ w.EXPL.forEach((e,i)=>{const r=ex[e.gid];h+=`<div class="card"><b>${i+1}.</b> ${esc(e.q)}${r?`<div class="mini">前回：${fmtT(r.t)}　✔${r.chk.filter(x=>x).length}/${e.kw.length}</div>`:''}
+ <div class="rec" style="margin:8px 0"><button class="btn sh" id="rb${i}" onclick="recToggle(${i})">🎙 録音する</button><audio id="au${i}" controls style="display:none;max-width:100%"></audio></div>
+ <b>キーワード（言えたら✔）</b>${e.kw.map((k,j)=>`<label class="chk"><input type="checkbox" id="k${i}_${j}" ${r&&r.chk[j]?'checked':''}>${esc(k)}</label>`).join('')}
+ <details><summary style="font-weight:bold;color:var(--pu)">模範の説明を見る</summary><div class="exp">${esc(e.m)}</div></details>
+ <button class="btn" style="margin-top:8px" onclick="saveEx(${i})">保存</button></div>`});
+ h+=`<button class="btn sub" onclick="show('home')">🏠 ホームへ</button>`;$('s-expl').innerHTML=h}
+async function recToggle(i){const b=$('rb'+i);if(recS.r&&recS.i===i){recS.r.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){alert('この画面では録音できません。iPhoneの「ボイスメモ」で録音してもOKです。');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const r=new MediaRecorder(st);const ch=[];
+  r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('au'+i);a.src=URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/mp4'}));a.style.display='block';b.textContent='🎙 もう一度録音';recS={}};
+  r.start();recS={r,i};b.textContent='⏹ 止める'}catch(e){alert('マイクが使えませんでした。設定でマイクを許可するか、「ボイスメモ」で録音してください。')}}
+function saveEx(i){const e=WI[cw].EXPL[i];const ex=store.get('ex',{});ex[e.gid]={t:Date.now(),chk:e.kw.map((k,j)=>$('k'+i+'_'+j).checked)};store.set('ex',ex);alert('保存しました。');showExpl()}
+
+// ---- 🖨印刷 ----
+function openPrint(){const w=WI[cw];ov(`<h2>🖨 プリント</h2>${wSwitch('openPrint')}
+ <button class="btn w100 sub" onclick="printWhat('zukai')">📖 図解（A4）</button>
+ <button class="btn w100 sub" onclick="printWhat('hon')">📜 本文と段落の要点</button>
+ <h2 style="margin-top:12px">📝 問題プリント（4択・解答つき）</h2>
+ ${w.UNITS.map(u=>`<label class="chk"><input type="checkbox" class="pu" value="${u.id}" ${u.id!=='h'?'checked':''}>${u.no} ${esc(u.name)}（${unitQs(w.id,u.id).length}問）</label>`).join('')}
+ <label class="chk"><input type="checkbox" id="pHon" checked>問題の前に本文をつける</label><label class="chk"><input type="checkbox" id="pShuf">問題の順番をシャッフル</label><label class="chk"><input type="checkbox" id="pWeak">⭐苦手だけ</label>
+ <div class="row"><button class="btn sh" onclick="printWhat('q')">印刷する</button><button class="btn sub" onclick="closeOv()">とじる</button></div>`)}
+function printWhat(k){const w=WI[cw];let h='';const head=t=>`<div class="ph"><b>${t}</b><span>組　番　氏名　　　　　　　</span></div>`;
+ if(k==='zukai')h=$('zk_'+cw).textContent;
+ else if(k==='hon')h=head(`『${w.title}』本文と段落の要点`)+w.HONBUN.map(p=>`<div class="pq"><b>${esc(p.s)}</b><div class="serif${w.kind==='漢文'?' kanbun':''}" style="line-height:1.9">${honHTML(p.t,w.kind==='漢文',w.id)}</div>${p.k?`<div class="serif" style="margin-top:4px">${esc(p.k)}</div>`:''}<div style="background:#f3eef8;padding:4px 8px;margin-top:4px">${esc(p.y).replace(/\n/g,'<br>')}</div></div>`).join('')+`<div class="pq"><b>注</b><br>${w.CHU.map((c,i)=>(/^[【0-9]/.test(c)?'':(i+1)+' ')+esc(c)).join('<br>')}</div>`;
+ else{const us=[...document.querySelectorAll('.pu:checked')].map(x=>x.value);let qs=w.Q.filter(q=>us.includes(q.u));if($('pWeak').checked)qs=qs.filter(q=>isWeak(q.gid));if($('pShuf').checked)qs=shuffle(qs);
+  if(!qs.length){alert('問題がありません。');return}const os=qs.map(q=>shuffle([q.a].concat(q.o)));
+  const hon=$('pHon').checked?`<div class="pg">${head(`『${w.title}』本文`)}${w.HONBUN.map(p=>`<div class="pq"><b>${esc(p.s)}</b><div class="serif${w.kind==='漢文'?' kanbun':''}" style="line-height:1.9">${honHTML(p.t,w.kind==='漢文',w.id)}</div></div>`).join('')}<div class="pq" style="font-size:10pt"><b>注</b><br>${w.CHU.map((c,i)=>(/^[【0-9]/.test(c)?'':(i+1)+' ')+esc(c)).join('<br>')}</div></div>`:'';
+  h=hon+`<div class="pg">${head(`『${w.title}』問題プリント（${qs.length}問）`)}${qs.map((q,i)=>`<div class="pq">${i+1}. <span style="font-size:10pt">［${esc(uname(q).name.replace(/（.*/,''))}］</span>${esc(q.q)}<ol>${os[i].map(o=>`<li>${esc(o)}</li>`).join('')}</ol></div>`).join('')}</div>
+  <div>${head('解答')}${qs.map((q,i)=>`<div class="pq">${i+1}. <b>${os[i].indexOf(q.a)+1}</b>　${esc(q.a)}${q.x?`<br><span style="font-size:10pt">${esc(q.x)}</span>`:''}</div>`).join('')}</div>`}
+ $('printArea').innerHTML=h;closeOv();setTimeout(()=>window.print(),300)}
+
+// ---- 📋成績カード（クックブック27章） ----
+const TYPES=WORKS.map(w=>({id:w.id,no:w.num,name:w.title}));
+function rec(wid){const L=[];WI[wid].Q.forEach(q=>(hist[q.gid]||[]).forEach(h=>L.push(h)));return{n:L.length,ok:L.filter(h=>h[1]).length,h:L.map(h=>[h[0],h[1]])}}
+function rate(wid){const r=rec(wid);return r.n?Math.round(r.ok/r.n*100):null}
+function unitRates(){const L=[];WORKS.forEach(w=>w.UNITS.forEach(u=>{let n=0,ok=0;unitQs(w.id,u.id).forEach(q=>(hist[q.gid]||[]).forEach(h=>{n++;ok+=h[1]}));if(n)L.push({no:w.num,name:u.name.replace(/（.*/,''),n,p:Math.round(ok/n*100)})}));return L}
+function rcData(){const now=Date.now(),day=d=>{const x=new Date(d);return x.getFullYear()+'/'+(x.getMonth()+1)+'/'+x.getDate()};const today=day(now);
+ let all=[];TYPES.forEach(t=>rec(t.id).h.forEach(h=>all.push({t:h[0],ok:h[1]})));all.sort((a,b)=>a.t-b.t);
+ const td=all.filter(a=>day(a.t)==today);const last7=[];for(let k=6;k>=0;k--){const d=day(now-k*864e5);const L=all.filter(a=>day(a.t)==d);last7.push({d,n:L.length,ok:L.filter(a=>a.ok).length})}
+ const types=TYPES.map(t=>({no:t.no,name:t.name,id:t.id,n:rec(t.id).n,p:rate(t.id)}));
+ const weak=unitRates().sort((a,b)=>a.p-b.p).filter(t=>t.p<80).slice(0,3);
+ const n=types.reduce((s,t)=>s+t.n,0),ok=TYPES.reduce((s,t)=>s+rec(t.id).ok,0);
+ return{name:store.get('name',''),today:td.length,todayOk:td.filter(a=>a.ok).length,n,ok,p:n?Math.round(ok/n*100):null,mock:store.get('mock',[]),types,weak,last7,last:all.length?all[all.length-1].t:null}}
+const mockMax=w=>unitQs(w,'h').length;
+function renderCard(){const D=rcData();const col=p=>p==null?'#bbb':p>=80?'#2b8a3e':p>=50?'#f59f00':'#c92a2a';
+ let h=`<div class="card"><div class="row"><span style="font-size:14px">名前：</span><input id="nm" type="text" value="${esc(D.name||'')}" placeholder="名前（ニックネームでもOK）" style="flex:1" onchange="store.set('name',this.value.trim());renderCard()"></div></div>`;
+ h+=`<div class="rc"><h2>📋 成績カード</h2><div class="sub">${APPNAME}　${esc(D.name||'（名前未入力）')}　${fmtT(Date.now())} 現在</div>
+ <div class="kpi"><div>きょう<b>${D.today}</b>問（⭕${D.todayOk}）</div><div>ぜんぶで<b>${D.n}</b>問</div><div>正答率<b>${D.p??'−'}%</b></div></div>
+ <div class="kpi">${WORKS.map(w=>{const m=D.mock.filter(x=>x.w===w.id);return`<div>${w.num} 本番<b>${m.length?m[m.length-1].s+'/'+mockMax(w.id):'−'}</b>最高 ${m.length?Math.max(...m.map(x=>x.s)):'−'}</div>`}).join('')}</div></div>`;
+ h+=`<div class="card"><h2>🎯 ①本番の問題（4択で通して解いたとき）</h2>${WORKS.map(w=>{const mk=D.mock.filter(x=>x.w===w.id).slice(-8);return`<b class="mini">${w.num} ${esc(w.title)}（${mockMax(w.id)}問）</b>${mk.length?`<div class="mk">${mk.map(m=>`<div style="height:${Math.max(4,m.s/mockMax(w.id)*100)}%"><span>${m.s}</span></div>`).join('')}</div><div class="days">${mk.map(m=>`<div>${fmtT(m.t).split(' ')[0]}</div>`).join('')}</div>`:'<p class="mini">まだ受けていません。</p>'}`}).join('')}</div>`;
+ h+=`<div class="card"><h2>📅 この7日間</h2><div class="days">${D.last7.map(d=>`<div><i style="background:${d.n?'#d3f9d8':'#f1f3f5'};color:#2b8a3e">${d.n||''}</i>${d.d.split('/').slice(1).join('/')}</div>`).join('')}</div><p style="font-size:12px;color:#666;margin:6px 0 0">数字はその日に解いた問題数。最後の学習：${D.last?fmtT(D.last):'−'}</p></div>`;
+ h+=`<div class="card"><h2>📊 教材ごとの正答率</h2>${D.types.map(t=>`<div style="margin:7px 0"><div class="row" style="justify-content:space-between;font-size:13px"><span>${t.no} ${esc(t.name)}</span><b style="color:${col(t.p)}">${t.n?t.p+'%':'まだ'}<span style="font-weight:normal;color:#666;font-size:11px">${t.n?'（'+t.n+'問）':''}</span></b></div><div class="bar"><div style="width:${t.p??0}%;background:${col(t.p)}"></div></div></div>`).join('')}${D.weak.length?`<p style="font-size:14px">⚠️ 苦手な単元：<b>${D.weak.map(w=>w.no+' '+w.name).join('，')}</b></p>`:''}</div>`;
+ h+=`<div class="card"><h2>📨 先生に送る</h2><p style="font-size:13px;margin:0 0 8px">ボタンを押すとLINEが開きます。先生をえらんで送信してね。この画面のスクリーンショットを送ってもOK。<br><b style="color:#c92a2a">※LINEの中ではなく，Safari（AndroidはChrome）でアプリを開いてから押してね。</b></p>
+ <div class="row"><button class="btn ok" onclick="sendLine(0)">📨 先生にLINEで送る</button><button class="btn sub" onclick="sendLine(1)">👪 おうちの人に送る</button><button class="btn sub" onclick="copyRep()">📋 文をコピー</button><button class="btn sub" onclick="showQR()">📱 QR</button></div>
+ <pre id="reptx" style="white-space:pre-wrap;font-size:12px;background:#f8f9fa;border-radius:8px;padding:8px;margin-top:10px">${esc(repText())}</pre></div>`;
+ $('s-card').innerHTML=h+`<div class="card" style="background:#f1f8ff;border:2px solid #a5d8ff"><h2>📢 この機能について（生徒のみなさん・おうちの方へ）</h2><div style="font-size:13.5px;line-height:1.8">・この「成績カード」と「先生にLINEで送る」は，<b>学習の様子を先生が知り，一人ひとりの苦手に合わせて指導する</b>ためのものです。<br>・学習の記録は<b>このスマホの中だけ</b>に保存されます。<b>自動でどこかへ送られることはありません。</b>先生に届くのは，<b>自分でボタンを押して送ったときだけ</b>です。<br>・送られる内容：名前（ニックネーム可）・解いた問題数・正答率・①本番の問題の点数・苦手な単元と問題・学校テストで間違えた問題・説明の練習の回数・学習した日。<b>それ以外の情報は送られません</b>（送る前に，上の「先生に送る」の欄で全文を確認できます）。<br>・送られた記録は，<b>創才学院での指導のためだけ</b>に使います。<br>・LINEの中でこのアプリを開いていると，うまく送れないことがあります。<b>Safari（AndroidはChrome）で開いてください。</b></div></div>`}
+function qshort(q){const m=q.q.match(/「([^」]+)」/);return WI[q.w].num+uname(q).no+lab(q)+(m&&q.u!=='h'?'「'+m[1].slice(0,14)+'」→':'')+q.a.slice(0,14)+' '}
+function repText(short){const D=rcData();const L=[`【${APPNAME}】学習記録`,`名前：${D.name||'（未入力）'}`,`送信：${fmtT(Date.now())}`,`きょう：${D.today}問（正解${D.todayOk}）`,`ぜんぶ：${D.n}問（正答率${D.p??'−'}%）`];
+ WORKS.forEach(w=>{const m=D.mock.filter(x=>x.w===w.id);if(m.length)L.push(`${w.num}${w.title} 本番：${m.slice(-6).map(x=>x.s).join('→')}/${mockMax(w.id)}（最高${Math.max(...m.map(x=>x.s))}・${m.length}回）`)});
+ L.push('教材ごとの正答率：');D.types.forEach(t=>L.push(`${t.no}${t.name} ${t.n?t.p+'%('+t.n+'問)':'まだ'}`));
+ if(D.weak.length)L.push('苦手な単元：'+D.weak.map(w=>w.no+w.name+' '+w.p+'%').join('，'));
+ const wq=weakOrder().slice(0,short?3:8);if(wq.length){L.push('苦手な問題：');wq.forEach(q=>L.push(`・${qshort(q)}✗${rank[q.gid].ng}◯${rank[q.gid].ok}`))}
+ const sn=ALLQ.filter(q=>schoolNg(q.gid));if(sn.length){L.push('学校テストで間違えた：');sn.slice(0,short?3:10).forEach(q=>L.push(`・${qshort(q)}${note[q.gid].memo?' メモ：'+note[q.gid].memo.slice(0,30):''}`))}
+ const ex=store.get('ex',{}),ne=Object.keys(ex).length;if(ne)L.push(`💬説明：${ne}題`);
+ if(!short)L.push('7日間：'+D.last7.map(d=>d.n).join(' ')+'問');L.push(`最後の学習：${D.last?fmtT(D.last):'−'}`);return L.join('\n')}
+function needName(){if(store.get('name',''))return true;const n=prompt('名前を入れてね（ニックネームでもOK）');if(n&&n.trim()){store.set('name',n.trim());return true}return false}
+function sendLine(fam){if(!needName())return;renderCard();const tx=(fam?'【古賀先生に転送してください】\n':'')+repText();location.href='https://line.me/R/msg/text/?'+encodeURIComponent(tx)}
+function copyRep(){if(!needName())return;renderCard();const tx=repText();(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>alert('コピーしました。LINEに貼りつけて送ってね。')).catch(()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('コピーしました。')})}
+function showQR(){if(!needName())return;try{const qr=qrcode(0,'L');qr.addData(repText(true),'Byte');qr.make();ov(`<h2>📱 先生のスマホで読み取ってね</h2><div style="text-align:center">${qr.createSvgTag({cellSize:4,margin:2})}</div><p class="mini">塾で先生に見せてください（短い報告です）。</p><button class="btn" onclick="closeOv()">とじる</button>`)}catch(e){alert('QRコードを作れませんでした。「文をコピー」を使ってください。')}}
+
+// ---- ❓使い方 ----
+function ov(h){$('ovc').innerHTML=h;$('ov').classList.add('show');$('ov').scrollTop=0}
+function closeOv(){$('ov').classList.remove('show')}
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeOv()});
+function showHelp(){ov(`<h2>❓ 使い方</h2>
+<b>このアプリは？</b><p>現代文（評論・小説）の定期テスト対策アプリです。いまは ${WORKS.map(w=>w.num+'『'+w.title+'』').join('・')} が入っています。<b>本番では同じ問題は出ない</b>ので、本文をいろいろな角度から練習できるようにしてあります。</p>
+<b>🏠ホーム</b><p>教材をタップ → 単元をタップ → 答え方（4択／思い出す）・順番・⭐苦手だけ をえらんで ▶スタート。右の⭕は「最後に正解した数／問題数」。</p>
+<b>📜 問題のそばに本文が出ます</b><p>本文に関する問題では、問題の上に<b>その問題に関係する段落</b>が出ます（黄色が傍線部など）。もっと前後を読みたいときは「本文ぜんぶ」を押してください。</p>
+<b>注と言葉の意味</b><p>本文の中の<span class="chuno chubtn">注1</span>（ピンク）は本についている注、<span class="chuno chubtn go">語</span>（青）は難しい言葉の意味です。押すと画面の下に説明が出ます。</p>
+<b>①本番の問題・予習プリント</b><p>『山の霊力』は問題冊子の問1〜問6（模範解答と照合済み）。『山月記』は予習プリント①〜⑥の問題です（学校の解答がないので、答えは本文から判断したものです）。</p>
+<b>📖図解・📜本文</b><p>図解は文章の組み立てと対比のまとめ。本文は段落をタップすると、その段落の要点（やさしい言いかえ）が出ます。</p>
+<b>💬自分の言葉で説明</b><p>声に出して録音 → 聞き返す → 言えたキーワードに✔ → 模範とくらべる。</p>
+<b>⭐苦手・🔍検索・学習のあと</b><p>問題をタップすると「学習のあと」（何回・いつ・どの形式で⭕❌）。学校のテストの⭕❌とふり返りメモも残せます。</p>
+<b>📌 途中再開</b><p>1問ごとに保存。画面が消えても、ホームの「▶ 続きから再開」で続きから。</p>
+<b>🖨 プリント</b><p>図解（A4）・本文と段落の要点・問題プリント（4択・解答つき）。</p>
+<b>📋 成績・先生に送る</b><p>成績カードを先生にLINEで送れます（自動では送られません）。LINEを交換していない人は「👪おうちの人に送る」か「📱QR」を塾で見せてね。</p>
+<b>うまく動かないとき</b><p>LINEの中で開いているときは「…」→「Safariで開く」（AndroidはChrome）。記録はこのスマホのこのブラウザの中だけにあります。</p>
+<button class="btn" onclick="closeOv()">とじる</button>`)}
+
+$('ver').textContent=VERSION;setW(cw);renderHome();
+
+</script>
+</body></html>
