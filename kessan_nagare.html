@@ -29,6 +29,8 @@ main{max-width:600px;margin:0 auto;padding:12px 12px calc(28px + env(safe-area-i
 textarea{font:inherit;width:100%;min-height:130px;border:2px solid #c9d3e3;border-radius:10px;padding:8px}details{background:#f4f4f4;border-radius:10px;padding:8px 10px;margin-top:8px}summary{font-weight:700;color:#2d4e7e}
 ol.fw{margin:0;padding-left:1.4em}ol.fw li{margin:4px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #e3dccb;padding:5px;text-align:left}
+.gw{font-size:13.5px;color:#5c5c5c;margin:-4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gch{background:#eef3fa;color:#2d4e7e;border:1.5px solid #2d4e7e;border-radius:16px;padding:4px 11px;font-size:14px;font-weight:700;min-height:36px}
+.ac,#c_PL{cursor:pointer}#gm{position:fixed;inset:0;z-index:40;background:#0006;display:flex;align-items:center;justify-content:center;padding:16px}.gbox{background:#fff;border-radius:16px;padding:16px;max-width:440px;width:100%}.gbox h2{margin:0 0 6px;color:#2d4e7e;font-size:22px}.gbox p{margin:0 0 8px}.gex{background:#fff8e0;border-radius:10px;padding:8px 10px}
 @media(prefers-reduced-motion:reduce){.ac.fl{animation:none}}
 </style></head><body>
 <header><div><h1>決算の流れ 体感アプリ<small>指で分かるシリーズ　所沢商店（総合問題4-1）</small></h1><button class="q" id="hp" aria-label="使い方">？</button></div></header>
@@ -50,6 +52,38 @@ const ST=[
 {p:3,q:"のこったのは「次の年へ 持ちこす」勘定だけ。借方（左）の 合計と、貸方（右）の 合計は？",ch:["同じに なる","借方の ほうが 大きい","貸方の ほうが 大きい"],w:"決算は、左右が つりあうように できている。",mv:[],ap:s=>{s.tb=1},sw:"",ex:"左右とも 3,553,000。ぴったり 合えば、ここまでの 計算は 正しい。これが 繰越試算表。"},
 {p:4,q:"貸借対照表では、貸倒引当金 24,000 は どう 書く？",ch:["売掛金から 引いて 書く","右側（負債の側）に そのまま 書く"],w:"貸倒引当金は 借金では ない。売掛金の うち「もらえないかもしれない分」。",mv:[["hik","uri",24000]],ap:s=>{s.bs=1},sw:"",ex:"1,200,000−24,000＝1,176,000。ほかに 2つ、書き方の 決まりが ある。<br>・繰越商品は「<b>商品</b>」と 書く<br>・資本金は、もとの 2,110,000 と <b>当期純利益 200,000</b> に 分けて 書く<br>合計は 左右とも 3,529,000。"},
 {p:4,q:"繰越試算表は 3,553,000、貸借対照表は 3,529,000。なぜ 24,000 ちがう？",ch:["右側の 24,000 を、左の 売掛金から 引いたから","計算まちがい","もうけが 減ったから"],w:"どの数字が、どこへ 動いた？ 24,000 を さがそう。",mv:[],ap:s=>{},sw:"",ex:"右側に あった 貸倒引当金 24,000 を、左の 売掛金から 引いた。だから 左も右も 24,000 ずつ 小さくなった。数字は ひとつも まちがっていない。"}];
+const G={
+"現金":["お店に ある お金（お札・小銭）。","レジや 金庫に 入っている お金。"],
+"当座預金":["お店が 銀行に あずけている お金。小切手で 払うときに 使う。","お店専用の 銀行口座。"],
+"売掛金":["商品を 売ったけれど、まだ もらっていない お金。「あとで もらう 約束」。","ツケで 売った 分。月末に まとめて もらう。"],
+"貸倒引当金":["売掛金の うち「もらえないかもしれない分」を、先に メモしておく もの。本物の お金ではなく、メモ（覚悟）。","友だち50人に 100円ずつ 貸した。毎年 1人は 返してくれないので、「100円は 戻らないかも」と 覚悟しておく。"],
+"貸倒引当金繰入":["貸倒引当金（もらえないかも メモ）を 書き足した 分。今年の 費用（マイナス）に なる。","覚悟を 40円から 100円に 増やした → 足した 60円が これ。"],
+"繰越商品":["前の年から 残っていた、まだ 売れていない 商品。","去年の 年末に 棚に 残っていた 商品。"],
+"商品":["貸借対照表では、繰越商品を「商品」と 書く。売れ残りの 商品の こと。",""],
+"備品":["お店で 長く 使う 物（机・パソコン・レジなど）。","1年で なくならない 道具。"],
+"減価償却費":["長く 使う 物が、使って 古くなった 分の 値下がり。今年の 費用に なる。","600,000円の レジを 8年 使う → 1年に 75,000円ずつ 価値が 下がる。"],
+"買掛金":["商品を 買ったけれど、まだ 払っていない お金。「あとで 払う 約束」。","問屋さんへの ツケ。"],
+"借入金":["銀行などから 借りた お金。あとで 返す。",""],
+"資本金":["お店の もとで。店主が 出した お金と、これまでの もうけ。","もうけが 出ると 増える。"],
+"売上":["商品を 売って 入った（入る）金額。収益の 中心。",""],
+"受取手数料":["仲介などの お礼として もらった お金。収益。",""],
+"仕入":["売るための 商品を 買った 金額。費用。","決算では「本当に 売れた 商品の 分」に 直す。"],
+"給料":["働く 人に 払った お金。費用。",""],
+"広告料":["チラシや 広告に 払った お金。費用。",""],
+"支払家賃":["お店の 家賃。費用。",""],
+"支払利息":["借りた お金の お礼（利子）として 払った お金。費用。",""],
+"損益":["決算のときだけ 使う、もうけを 計算する ための 集計表。左に 費用、右に 収益を 集める。","右−左＝もうけ。"],
+"決算":["1年の 終わりに、もうけと 財産を まとめて 計算する こと。",""],
+"決算整理":["帳簿の 数字を、年末の 本当の 数字に 直す こと。","売れ残り・もらえないかも・値下がり を 反映する。"],
+"収益":["お店の 財産が 増える もと（売上など）。右側（貸方）に 書く。",""],
+"費用":["お店の 財産が 減る もと（仕入・給料など）。左側（借方）に 書く。",""],
+"借方・貸方":["帳簿の 左側が 借方、右側が 貸方。ただの「左」「右」の 名前。","意味は 考えなくて いい。左＝借、右＝貸。"],
+"当期純利益":["今年 1年の もうけ。収益−費用。",""],
+"繰越試算表":["次の年へ 持ちこす 勘定だけを 並べて、左右の 合計が 合うか たしかめる 表。",""],
+"貸借対照表":["年末に お店が 持っている 財産（左）と、借金・もとで（右）を 並べた 表。",""],
+"売上原価":["本当に 売れた 商品の 仕入の 値段。",""]};
+const TW=[["決算整理","繰越商品","仕入"],["繰越商品","仕入","売上原価"],["売掛金","貸倒引当金","貸倒引当金繰入"],["備品","減価償却費"],["損益","収益","費用","借方・貸方"],["損益","当期純利益","資本金"],["繰越試算表","借方・貸方"],["貸借対照表","貸倒引当金","売掛金"],["繰越試算表","貸借対照表","貸倒引当金"]];
+function gl(w){const g=G[w];if(!g)return;const d=document.createElement("div");d.id="gm";d.innerHTML=`<div class="gbox" role="dialog" aria-modal="true"><div class="ph">ことばの いみ</div><h2>${w}</h2><p>${g[0]}</p>${g[1]?`<p class="gex">たとえば：${g[1]}</p>`:""}<button class="go" id="gc">わかった</button></div>`;document.body.append(d);d.onclick=e=>{if(e.target==d||e.target.id=="gc")d.remove()}}
 const K="kessan_nagare_v1";let R={log:[],mine:"",name:""};try{const t=JSON.parse(localStorage.getItem(K));if(t&&t.log)R=t}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}};
 let s,i,miss,T=false,tok=0,busy=false;
@@ -65,8 +99,8 @@ function board(){const [L,Rr]=tots();return `<div class="sec">次の年へ 持�
 <div class="pl" id="c_PL"><div class="plh">損　益</div><div id="c_PLd"><small>借方（費用）</small><b>${Y(s.PLd)}</b></div><div id="c_PLc"><small>貸方（収益）</small><b>${Y(s.PLc)}</b></div></div>`}
 const dots=()=>`<div class="dots">${ST.map((_,k)=>`<i class="${k<i?"d":k==i?"n":""}"></i>`).join("")}</div>`;
 function go(k){tok++;busy=false;i=k;s=init(k);bar();if(k>=ST.length)return end();miss=0;const t=ST[k];
- M.innerHTML=dots()+`<div class="card" id="qa"><div class="ph">${P[t.p]}</div><p class="qt">${t.q}</p><div class="ch">${t.ch.map((c,j)=>`<button data-j="${j}">${c}</button>`).join("")}</div><div id="hn" aria-live="polite"></div></div><div id="bd">${board()}</div><div id="ex"></div>`;
- M.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>pick(+b.dataset.j,b));scrollTo(0,0)}
+ M.innerHTML=dots()+`<div class="card" id="qa"><div class="ph">${P[t.p]}</div><p class="qt">${t.q}</p><div class="gw">わからない ことばを タップ：${TW[k].map(w=>`<button class="gch" data-w="${w}">${w}</button>`).join("")}</div><div class="ch">${t.ch.map((c,j)=>`<button data-j="${j}">${c}</button>`).join("")}</div><div id="hn" aria-live="polite"></div></div><div id="bd">${board()}</div><div id="ex"></div>`;
+ M.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>pick(+b.dataset.j,b));M.querySelectorAll(".gch").forEach(b=>b.onclick=()=>gl(b.dataset.w));scrollTo(0,0)}
 function pick(j,b){if(busy||b.classList.contains("ng"))return;if(j){miss++;b.classList.add("ng");$("#hn").innerHTML=`<div class="hint">${ST[i].w}</div>`;return}
  busy=true;M.querySelectorAll(".ch button").forEach(x=>x.disabled=true);b.classList.add("ok");$("#hn").innerHTML="";if(!T){R.log[i]=miss;save()}play()}
 const ctr=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
@@ -89,9 +123,10 @@ function end(){const ok=R.log.filter(x=>x===0).length,esc=x=>x.replace(/[&<>]/g,
  const text=()=>`【決算の流れ 体感アプリ】${R.name||"（名前なし）"}\n1回で正解：${ok}/${ST.length}\n`+ST.map((t,k)=>`${k+1}. ${t.ch[0].split("（")[0]}：${R.log[k]==null?"−":R.log[k]==0?"○":"まちがい"+R.log[k]+"回"}`).join("\n")+`\n自分の説明：${R.mine||"（まだ）"}`;
  $("#ln").onclick=()=>{location.href="https://line.me/R/share?text="+encodeURIComponent(text())};$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(text());$("#cm").textContent="コピーしました。LINEに はりつけて 送ってください。"}catch(e){$("#cm").textContent="コピーできませんでした。この画面を 先生に 見せてください。"}};
  $("#sh").onclick=async()=>{const t=text();if(navigator.share){try{await navigator.share({title:"決算の流れ 体感アプリ",text:t});return}catch(e){if(e.name=="AbortError")return}}location.href="mailto:?subject="+encodeURIComponent("決算の流れ 体感アプリ 記録")+"&body="+encodeURIComponent(t)};$("#ag").onclick=()=>{R.log=[];save();go(0)};scrollTo(0,0)}
-$("#hp").onclick=()=>{tok++;busy=false;M.innerHTML=`<div class="card"><h2>使い方</h2><p>教科書 p.114 総合問題4-1（所沢商店）の 数字で、決算の 流れを 見るアプリです。</p><p>・問題を 読んで、答えを えらびます。まちがえても、ヒントを 見て もう一度 えらべます。<br>・正解すると、オレンジの 数字が 帳簿の 上を 動きます。どこから どこへ 行くか、目で 追ってください。<br>・カードの「借」「貸」は、残高が 左右 どちらに あるかです。<br>・最後に、自分の 言葉で 説明して、先生に 送れます（LINE・メール・SMSなど）。</p></div><div class="card"><h2>先生・おうちの方へ</h2><p>紙で 解く 前に 使う アプリです。流れが 分かったら、同じ 問題を 教科書（p.114〜115）で 解かせてください。</p><p style="margin:0">先生用：見出しの 文字を 2秒 長押しすると、問題を 選んで 移動できます（その間の 記録は 残りません）。</p></div><button class="go" id="cl">とじる</button>`;$("#cl").onclick=()=>go(i||0);scrollTo(0,0)};
+$("#hp").onclick=()=>{tok++;busy=false;M.innerHTML=`<div class="card"><h2>使い方</h2><p>教科書 p.114 総合問題4-1（所沢商店）の 数字で、決算の 流れを 見るアプリです。</p><p>・問題を 読んで、答えを えらびます。まちがえても、ヒントを 見て もう一度 えらべます。<br>・正解すると、オレンジの 数字が 帳簿の 上を 動きます。どこから どこへ 行くか、目で 追ってください。<br>・カードの「借」「貸」は、残高が 左右 どちらに あるかです。<br>・わからない 言葉は、問題の 下の 青い ボタンか、カードを タップすると、意味と たとえが 出ます。<br>・最後に、自分の 言葉で 説明して、先生に 送れます（LINE・メール・SMSなど）。</p></div><div class="card"><h2>先生・おうちの方へ</h2><p>紙で 解く 前に 使う アプリです。流れが 分かったら、同じ 問題を 教科書（p.114〜115）で 解かせてください。</p><p style="margin:0">先生用：見出しの 文字を 2秒 長押しすると、問題を 選んで 移動できます（その間の 記録は 残りません）。</p></div><button class="go" id="cl">とじる</button>`;$("#cl").onclick=()=>go(i||0);scrollTo(0,0)};
 function bar(){const b=$("#tb");b.hidden=!T;if(!T)return;b.innerHTML=`<b>先生用（記録しません）</b><div class="r">${ST.map((_,k)=>`<button data-j="${k}" class="${k==i?"on":""}">${k+1}</button>`).join("")}<button data-j="${ST.length}" class="${i==ST.length?"on":""}">まとめ</button></div><div class="r"><button id="cr">記録を 消す</button><button id="tc">先生用を とじる</button></div>`;
  b.querySelectorAll("[data-j]").forEach(x=>x.onclick=()=>go(+x.dataset.j));$("#tc").onclick=()=>{T=false;go(i)};const c=$("#cr");c.onclick=()=>{if(!c.dataset.y){c.dataset.y=1;c.textContent="もう一度 おす";return}R={log:[],mine:"",name:""};save();T=false;go(0)}}
 let lp=0;const h1=$("h1"),off=()=>clearTimeout(lp);h1.onpointerdown=()=>{off();lp=setTimeout(()=>{T=!T;go(i||0)},2000)};h1.onpointerup=h1.onpointerleave=h1.onpointercancel=off;h1.oncontextmenu=e=>e.preventDefault();
+M.addEventListener("click",e=>{const c=e.target.closest(".ac,#c_PL");if(!c||busy)return;const n=c.id=="c_PL"?"損益":c.querySelector(".n").textContent;gl(n)});
 go(0);
 </script></body></html>
