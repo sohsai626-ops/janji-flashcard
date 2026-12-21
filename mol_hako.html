@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>モルの箱 体感アプリ｜指で分かるシリーズ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f6f3ec;color:#222;font:17px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+header{background:#2d4e7e;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+header>div{max-width:600px;margin:auto;display:flex;align-items:center;gap:10px}h1{font-size:19px;margin:0;flex:1;line-height:1.3;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}h1 small{display:block;font-size:12px;font-weight:400;opacity:.9}
+button{font:inherit;cursor:pointer;touch-action:manipulation;border:0;color:inherit}button:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+.q{width:44px;height:44px;border-radius:50%;background:#fff;color:#2d4e7e;font-size:20px;font-weight:700;flex:none}
+main{max-width:600px;margin:0 auto;padding:12px 12px calc(28px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}.card h2{font-size:19px;margin:0 0 6px;color:#2d4e7e}.card p{margin:0 0 8px}
+.ph{font-size:13.5px;font-weight:700;color:#c95a00;margin-bottom:2px}.qt{font-size:18px;font-weight:700;line-height:1.65;margin:0 0 10px}
+.ch{display:grid;gap:8px}.ch button{min-height:52px;border-radius:12px;background:#fff;border:2px solid #2d4e7e;color:#2d4e7e;font-weight:700;text-align:left;padding:8px 13px;line-height:1.45}
+.ch button.ok{background:#2e7d32;border-color:#2e7d32;color:#fff}.ch button.ng{background:#f4f4f4;border-color:#bbb;color:#999}.ch button:disabled{cursor:default}
+.hint{background:#fff8e0;border-left:5px solid #e6a700;border-radius:8px;padding:8px 12px;margin-top:10px}
+.ex{background:#eef8ee;border-radius:12px;padding:12px 14px;margin-top:12px}
+.go{width:100%;min-height:58px;border-radius:14px;background:#2e7d32;color:#fff;font-size:20px;font-weight:700;margin-top:12px}.go:disabled{background:#bbb}
+.line{width:100%;min-height:50px;border-radius:12px;background:#2d4e7e;color:#fff;font-weight:700;margin-top:8px}
+.dots{display:flex;gap:4px;margin-bottom:10px}.dots i{flex:1;height:7px;border-radius:4px;background:#ddd}.dots .d{background:#7cb342}.dots .n{background:#f9a825}
+.rule{background:#eef3fa;border:2px solid #2d4e7e;border-radius:12px;padding:8px 12px;margin-bottom:12px;font-weight:700;text-align:center;line-height:1.6}.rule b{color:#c95a00}
+.eq{font-size:21px;font-weight:700;text-align:center;background:#fff;border:2px dashed #2d4e7e;border-radius:12px;padding:8px;margin:0 0 10px;line-height:1.5}.eq small{display:block;font-size:12px;color:#5c5c5c;font-weight:700}
+.sq{display:inline-block;min-width:1.6em;border:3px solid #c95a00;border-radius:6px;color:#c95a00;padding:0 4px;line-height:1.2}
+.gw{font-size:13.5px;color:#5c5c5c;margin:-4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gch{background:#eef3fa;color:#2d4e7e;border:1.5px solid #2d4e7e;border-radius:16px;padding:4px 11px;font-size:14px;font-weight:700;min-height:36px}
+#gm{position:fixed;inset:0;z-index:40;background:#0006;display:flex;align-items:center;justify-content:center;padding:16px}.gbox{background:#fff;border-radius:16px;padding:16px;max-width:440px;width:100%}.gbox h2{margin:0 0 6px;color:#2d4e7e;font-size:22px}.gbox p{margin:0 0 8px}.gex{background:#fff8e0;border-radius:10px;padding:8px 10px}
+/* box */
+.viz{background:#fff;border-radius:14px;padding:10px;margin-bottom:12px}
+.boxes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bx{border:3px solid #8d6e3f;border-top-width:8px;border-radius:6px 6px 10px 10px;background:#fbf4e6;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;position:relative}
+.bx.big{width:100%;max-width:330px;min-height:120px}.bx.sm{width:96px;min-height:70px;padding:4px;gap:2px}
+.bx .lb{position:absolute;top:-22px;left:0;font-size:12px;font-weight:700;color:#8d6e3f;white-space:nowrap}
+.pt{display:inline-flex;align-items:center;gap:0;padding:1px;border-radius:12px}.pt.g{border:1.5px solid #888;border-radius:10px;padding:0 1px}
+.at{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;color:#222;border:1.5px solid #0003;width:24px;height:24px;font-size:10.5px;margin-left:-3px}.at:first-child{margin-left:0}
+.bx.sm .at{width:15px;height:15px;font-size:7px}
+.A_N{background:#90caf9}.A_Cl{background:#a5d6a7}.A_C{background:#9e9e9e;color:#fff}.A_O{background:#ef9a9a}.A_H{background:#fff}.A_S{background:#fff176}.A_Ca{background:#ce93d8}
+.rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.rd div{background:#f6f3ec;border-radius:10px;padding:4px 6px;text-align:center;line-height:1.35;transition:background .4s}.rd small{display:block;font-size:12px;font-weight:700;color:#5c5c5c}.rd b{font-size:15.5px}.rd .same{background:#e3f2e3}.rd .chg{background:#fff3b0}.rd i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#2e7d32}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;justify-content:center}.sel button{min-height:44px;min-width:56px;border-radius:10px;background:#fff;border:2px solid #2d4e7e;color:#2d4e7e;font-weight:700;padding:0 10px}.sel button.on{background:#2d4e7e;color:#fff}
+.bld{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:70px;font-size:15px}.bld .pc{display:flex;flex-direction:column;align-items:center;gap:2px;animation:pop .5s}.bld .pc span{font-size:12px;font-weight:700;color:#5c5c5c}
+.bld .at{width:40px;height:40px;font-size:15px}.fm{font-size:40px;font-weight:700;text-align:center;letter-spacing:2px;line-height:1.2}.fm .hl{background:#fff3b0;border-radius:6px}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+/* home */
+.unit{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;text-align:left;border:2px solid transparent;min-height:64px}.unit b{flex:1;color:#2d4e7e;line-height:1.4}.unit b small{display:block;color:#5c5c5c;font-weight:400;font-size:13.5px}.unit .sc{font-weight:700;color:#2e7d32;white-space:nowrap}
+.tb2{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:12px}.tb2 td,.tb2 th{border:1px solid #d9d2c0;padding:4px 3px;text-align:center;line-height:1.3}.tb2 th{background:#2d4e7e;color:#fff;font-weight:700;font-size:12px}.tb2 .gv{background:#eef3fa;font-weight:700}.tb2 .an{background:#e3f2e3;font-weight:700;color:#2e7d32}.tb2 .now{background:#fff3b0;font-weight:700}
+#tb{max-width:600px;margin:10px auto 0;padding:10px;background:#fff8e0;border:2px solid #e6a700;border-radius:14px}#tb[hidden]{display:none}#tb .r{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#tb button{flex:1 0 44px;min-height:44px;border-radius:10px;background:#fff;border:2px solid #2d4e7e;color:#2d4e7e;font-weight:700;white-space:nowrap}#tb button.on{background:#2d4e7e;color:#fff}.tw{padding:0 12px}
+textarea{font:inherit;width:100%;min-height:130px;border:2px solid #c9d3e3;border-radius:10px;padding:8px}details{background:#f4f4f4;border-radius:10px;padding:8px 10px;margin-top:8px}summary{font-weight:700;color:#2d4e7e}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><h1>モルの箱 体感アプリ<small>指で分かるシリーズ　化学基礎（物質量・イオン）</small></h1><button class="q" id="hp" aria-label="使い方">？</button></div></header>
+<div class="tw"><div id="tb" hidden></div></div><main id="m"><div class="card"><h2>このままでは 動きません</h2><p>「ファイル」アプリの プレビューでは、アプリの しかけが 動きません。SafariかChromeで 開いてください（先生から 届いた URLを 開く）。</p></div></main>
+<script>
+"use strict";
+const $=q=>document.querySelector(q),M=$("#m");
+const SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻","+":"⁺"};
+const sup=s=>String(s).split("").map(c=>SUP[c]||c).join("");
+function sci(v,e){while(v>=10){v/=10;e++}while(v<1&&v>0){v*=10;e--}return `${v.toFixed(2)}×10${sup(e)}`}
+const p3=v=>{const s=Number(v.toPrecision(3));return s>=100?String(Math.round(s)):s.toPrecision(3)};
+/* 物質 */
+const S={N:{f:"N",p:[["N"]],M:14,gas:0,nm:"窒素原子"},N2:{f:"N<sub>2</sub>",p:[["N","N"]],M:28,gas:1,nm:"窒素分子"},Cl2:{f:"Cl<sub>2</sub>",p:[["Cl","Cl"]],M:71,gas:1,nm:"塩素"},CO2:{f:"CO<sub>2</sub>",p:[["C","O","O"]],M:44,gas:1,nm:"二酸化炭素"},H2S:{f:"H<sub>2</sub>S",p:[["H","H","S"]],M:34,gas:1,nm:"硫化水素"},
+CaOH2:{f:"Ca(OH)<sub>2</sub>",p:[["Ca"],["O","H"],["O","H"]],M:74,gas:0,nm:"水酸化カルシウム"},C:{f:"C",p:[["C"]],M:12,gas:0,nm:"ダイヤモンド（炭素）"},Glu:{f:"C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",p:[["C","C","C","C","C","C","H","H","H","H","H","H","H","H","H","H","H","H","O","O","O","O","O","O"]],M:180,gas:0,nm:"グルコース"}};
+const pt=(k,small)=>{const p=S[k].p;if(k=="Glu")return `<span class="pt"><span class="at A_C" style="width:${small?18:30}px;border-radius:8px">C₆…</span></span>`;
+ return `<span class="pt ${p.length>1?"":""}">${p.map(g=>g.length>1&&k=="CaOH2"?`<span class="pt g">${g.map(a=>`<span class="at A_${a}">${a}</span>`).join("")}</span>`:g.map(a=>`<span class="at A_${a}">${a}</span>`).join("")).join("")}</span>`};
+function box(k,n,show){const s=S[k];let h="";
+ if(n<=1){const c=Math.max(1,Math.round(12*n));h=`<div class="bx big"><span class="lb">${n==1?"1箱 ＝ 1 mol":n+" 箱分（"+n+" mol）"}</span>${Array(c).fill(pt(k)).join("")}${n==1?"<span style='width:100%;text-align:center;font-weight:700;color:#8d6e3f'>…（ぜんぶで 6.00×10²³個）</span>":""}</div>`}
+ else{const f=Math.floor(n),r=n-f;h=Array(Math.min(f,6)).fill(0).map((_,i)=>`<div class="bx sm">${Array(4).fill(pt(k,1)).join("")}</div>`).join("")+(r>0?`<div class="bx sm" style="opacity:.6">${pt(k,1)}</div>`:"")}
+ const cnt=sci(6*n,23),g=p3(s.M*n),L=s.gas?p3(22.4*n)+" L":"−（気体でない）";const sh=show||["n","g","L"];
+ return `<div class="viz"><div class="boxes" style="margin-top:22px">${h}</div><p style="text-align:center;margin:8px 0 0;font-weight:700">${s.nm}（${s.f}）　${n} mol</p>
+ <div class="rd">${sh.includes("n")?`<div id="rn"><small>個数</small><b>${cnt}</b></div>`:""}${sh.includes("g")?`<div id="rg"><small>質量</small><b>${g} g</b></div>`:""}${sh.includes("L")?`<div id="rL"><small>体積（標準状態）</small><b>${L}</b></div>`:""}</div></div>`}
+const RULE=`<div class="rule">1つ分（1箱）× いくつ分（mol）＝ ぜんぶ<br><span style="font-weight:400;font-size:15px">個数は <b>6.00×10²³</b>、質量は <b>1箱の重さ</b>、気体の体積は <b>22.4 L</b> が 1つ分</span></div>`;
+/* ことば */
+const G={"物質量":["粒の 数を「箱（mol）が いくつ分か」で 表した もの。単位は mol（モル）。","たまごを「何パック」で 数えるのと 同じ。"],
+"mol":["粒の 数を 数える 箱の 単位。1 mol ＝ 6.00×10²³個。中身が 何でも、1箱に 入る 数は 同じ。","1ダース＝12本。えんぴつでも ペンでも 12本。"],
+"アボガドロ定数":["1 mol の 箱に 入る 粒の 数。6.00×10²³個（6000垓個）。","1パックの たまごの 数（10個）に あたる 数。"],
+"原子":["物を つくる いちばん 小さい 粒。N・Cl・C・O など。","レゴの 1ピース。"],
+"分子":["原子が いくつか くっついた 粒。N₂ は N が 2つ くっついた 分子。","レゴの ピースを 組んだ 1つの 作品。"],
+"分子数":["分子の 個数。「何g」では なく「何個」。","箱の 中の 粒を 数えた 数。"],
+"原子量":["原子 1 mol（1箱分）の 重さ（g）。N＝14、Cl＝35.5 など。","N の 箱 1つが 14 g。"],
+"分子量":["分子 1 mol（1箱分）の 重さ（g）。原子量を 部品の 数だけ たす。","Cl₂ ＝ 35.5＋35.5 ＝ 71。"],
+"質量":["重さ（g）。はかりに のせた 数字。",""],
+"標準状態":["0℃・1気圧の こと。このとき 気体 1 mol は、中身が 何でも 22.4 L。",""],
+"モル体積":["気体 1 mol（1箱分）の かさ。標準状態で 22.4 L。中身（N₂ でも CO₂ でも）に 関係ない。","気体の 粒は すきまだらけ。かさを 決めるのは 粒の 数。"],
+"化学式":["粒 1個の「部品表」。右下の 小さい 数字は、すぐ左の 1つ（かっこなら かっこの中）だけが いくつあるか。","Ca(OH)₂ → Ca が 1つ、OH が 2つ。"],
+"イオン":["電気を おびた 粒。＋が 陽イオン、−が 陰イオン。",""],
+"陽イオン":["＋の 電気を おびた 粒。Ca²⁺ など。",""],
+"陰イオン":["−の 電気を おびた 粒。OH⁻ など。",""],
+"電離":["水に とけて、陽イオンと 陰イオンに 分かれる こと。","Ca(OH)₂ 1個 → Ca²⁺ 1個 ＋ OH⁻ 2個。"],
+"有効数字":["答えの 数字を 何けた 書くか の 決まり。「3桁」なら 0.400 や 2.24 のように 3つ 書く。",""]};
+function gl(w){const g=G[w];if(!g)return;const d=document.createElement("div");d.id="gm";d.innerHTML=`<div class="gbox" role="dialog" aria-modal="true"><div class="ph">ことばの いみ</div><h2>${w}</h2><p>${g[0]}</p>${g[1]?`<p class="gex">たとえば：${g[1]}</p>`:""}<button class="go" id="gc">わかった</button></div>`;document.body.append(d);d.onclick=e=>{if(e.target==d||e.target.id=="gc")d.remove()}}
+/* 表 */
+const T1=[["N2","窒素（N₂）",["0.100","6.00×10²²","2.80","2.24"],0],["H2S","硫化水素（H₂S）",["2.00","1.20×10²⁴","68.0","44.8"],1],["Cl2","塩素（Cl₂）",["0.400","2.40×10²³","28.4","8.96"],2],["CO2","二酸化炭素（CO₂）",["5.00","3.00×10²⁴","220","112"],3]];
+const tbl=(row,col,done)=>`<table class="tb2"><tr><th>物質</th><th>mol</th><th>個数</th><th>g</th><th>L</th></tr>${T1.map((r,i)=>i!=row?"":`<tr><td style="font-size:12.5px">${r[1]}</td>${r[2].map((v,j)=>j==r[3]?`<td class="gv">${v}</td>`:j==col?`<td class="now">？</td>`:done.includes(j)?`<td class="an">${v}</td>`:`<td>　</td>`).join("")}</tr>`).join("")}</table>`;
+/* 問題 */
+const C=(o)=>Object.assign({t:"ch"},o);
+const U=[
+{id:"u1",nm:"① モルの箱を 見る",sub:"中身を かえても、変わらない ものは？",it:[
+{t:"e1"},
+C({q:"N₂ の 箱を、N（原子）の 箱に かえた。箱の 中の 個数は？",ch:["同じ（6.00×10²³個）","半分","2倍"],w:"1箱に 入る 数は、中身で 変わる？ 上の 箱で もう一度 見てみよう。",ex:"箱は「数で 数える 入れもの」。N₂ でも N でも、1箱に 6.00×10²³個。変わるのは <b>重さ</b> だけ（28 g → 14 g）。",viz:["N",1],g:["mol","原子","分子"]}),
+C({q:"N の 箱（1 mol）の 重さは？",ch:["14 g","28 g","7 g"],w:"N 1個は N₂ 1個の 半分の 重さ。数は 同じ。",ex:"N₂ 1個の 半分の 重さの 粒が、同じ 数だけ 入っている。だから 重さも 半分の 14 g（原子量）。",g:["原子量","分子量"]}),
+C({q:"気体の N₂ の 箱と CO₂ の 箱（どちらも 1 mol、標準状態）。かさ（体積）は？",ch:["どちらも 22.4 L","CO₂ の ほうが 大きい","N₂ の ほうが 大きい"],w:"気体の 粒は、すきまだらけ。かさを 決めるのは、粒の 大きさ？ それとも 数？",ex:"気体は 粒と 粒の すきまが とても 広い。かさを 決めるのは <b>粒の 数</b>。数が 同じなら、中身が 何でも 22.4 L。",viz:["CO2",1],g:["標準状態","モル体積"]}),
+{t:"e2"},
+C({q:"Cl₂ が 0.4 箱分（0.400 mol）。重さを 出す 式は？",ch:["71 × 0.400","71 ÷ 0.400","0.400 ÷ 71"],w:"1箱が 71 g。それが 0.4 箱分。",ex:"<b>1つ分 × いくつ分 ＝ ぜんぶ</b>。71 × 0.400 ＝ 28.4 g。",viz:["Cl2",0.4],rule:1,g:["分子量","物質量"]})]},
+{id:"u2",nm:"② 化学式を 読む",sub:"右下の 数字は、どこに かかる？",it:[
+{t:"b",k:"N2"},
+C({q:"N₂ 1個の 中に、N は いくつ？",ch:["2つ","1つ"],w:"右下の 2 は、すぐ左の N に かかる。",ex:"N₂ ＝ N が 2つ くっついた 分子。",g:["化学式","分子"]}),
+{t:"b",k:"CO2"},
+C({q:"CO₂ 1個の 中に、O は いくつ？",ch:["2つ","1つ","3つ"],w:"右下の 2 は、すぐ左の 1つ だけに かかる。C には かからない。",ex:"C が 1つ、O が 2つ。2 は すぐ左の O だけに かかる。",g:["化学式"]}),
+{t:"b",k:"CaOH2"},
+C({q:"Ca(OH)₂ 1個の 中に、Ca は いくつ？",ch:["1つ","2つ"],w:"右下の 2 は、すぐ左の「かっこの 中」だけに かかる。Ca は かっこの 外。",ex:"2 は (OH) だけに かかる。Ca は 1つ。数学の 3x² で、² が x だけに かかるのと 同じ。",g:["化学式"]}),
+C({q:"Ca(OH)₂ 1個の 中に、OH は いくつ？",ch:["2つ","1つ"],w:"かっこの 右下の 数字を 見よう。",ex:"(OH)₂ ＝ OH が 2つ。",g:["化学式"]}),
+C({q:"Ca(OH)₂ 1個が 水に とけて 分かれる（電離）。イオンは ぜんぶで 何個？",ch:["3個（Ca²⁺ 1個 ＋ OH⁻ 2個）","2個（Ca²⁺ 1個 ＋ OH⁻ 1個）","4個（Ca²⁺ 2個 ＋ OH⁻ 2個）"],w:"部品表の とおりに 分かれる。Ca は いくつ だった？",ex:"Ca(OH)₂ → Ca²⁺ ＋ 2OH⁻。部品が 増えたり 減ったり しない。1個から イオンが <b>3個</b>。",g:["電離","陽イオン","陰イオン"]}),
+{t:"b",k:"Glu"},
+C({q:"C₆H₁₂O₆ 1個の 中に、C は いくつ？",ch:["6つ","1つ","24"],w:"C の すぐ右下の 数字は？",ex:"C が 6つ、H が 12、O が 6つ。",g:["化学式"]})]},
+{id:"u3",nm:"③ 表の (1)(2)　N₂・H₂S",sub:"テストの 大問1",it:[
+C({tb:[0,1,[]],q:"N₂ 0.100 mol の 個数。□の式は？",ch:["6.00×10²³ × 0.100 ＝ □","28 × 0.100 ＝ □","22.4 × 0.100 ＝ □"],w:"個数を 出したい。1箱の「個数」は いくつ？",ex:"個数の 1つ分は 6.00×10²³。",rule:1,viz:["N2",0.1],g:["分子数","アボガドロ定数"]}),
+C({tb:[0,1,[]],eq:"6.00×10²³ × 0.100 ＝ □",q:"□ は？",ch:["6.00×10²²","6.00×10²⁴","6.00×10²³"],w:"0.100 を かけると、10分の1。10 の 右上の 数字は 1つ 減る。",ex:"6.00×10²³ の 10分の1 ＝ 6.00×10²²。",g:["有効数字"]}),
+C({tb:[0,2,[1]],q:"N₂ 1箱（1 mol）の 重さは？",ch:["28 g（14×2）","14 g","2 g"],w:"N₂ は N が 2つ。部品の 重さを たす。",ex:"14 ＋ 14 ＝ 28。",g:["分子量","原子量"]}),
+C({tb:[0,2,[1]],eq:"28 × 0.100 ＝ □",q:"質量 □ は？",ch:["2.80 g","280 g","0.280 g"],w:"0.1 箱分 だから、1箱の 10分の1。",ex:"28 × 0.100 ＝ 2.80 g（有効数字3桁）。"}),
+C({tb:[0,3,[1,2]],eq:"22.4 × 0.100 ＝ □",q:"体積 □ は？",ch:["2.24 L","224 L","22.4 L"],w:"気体の 1つ分は 22.4 L。0.1 箱分。",ex:"22.4 × 0.100 ＝ 2.24 L。",viz:["N2",0.1],g:["モル体積"]}),
+C({tb:[1,0,[]],q:"H₂S が 1.20×10²⁴個。何 mol？ □の式は？",ch:["6.00×10²³ × □ ＝ 1.20×10²⁴","6.00×10²³ × 1.20×10²⁴ ＝ □","34 × □ ＝ 1.20×10²⁴"],w:"個数が 分かっている。1箱の 個数 × 箱の数（□）＝ ぜんぶの 個数。",ex:"□が「いくつ分」の 場所に 来る。それで いい。",rule:1}),
+C({tb:[1,0,[]],eq:"6.00×10²³ × □ ＝ 1.20×10²⁴",q:"□ は？",ch:["2.00","0.500","20.0"],w:"1.20×10²⁴ ＝ 12.0×10²³。6.00 の 何倍？",ex:"12.0 ÷ 6.00 ＝ 2.00 mol。"}),
+C({tb:[1,2,[0]],q:"H₂S 1箱の 重さは？",ch:["34 g（1×2＋32）","33 g（1＋32）","64 g（32×2）"],w:"H₂S ＝ H が 2つ、S が 1つ。2 は H だけに かかる。",ex:"1.0×2 ＋ 32 ＝ 34。",g:["化学式","分子量"]}),
+C({tb:[1,2,[0]],eq:"34 × 2.00 ＝ □",q:"質量 □ は？",ch:["68.0 g","17.0 g","36.0 g"],w:"2 箱分。",ex:"34 × 2.00 ＝ 68.0 g。"}),
+C({tb:[1,3,[0,2]],eq:"22.4 × 2.00 ＝ □",q:"体積 □ は？",ch:["44.8 L","11.2 L","22.4 L"],w:"気体 2 箱分。",ex:"22.4 × 2.00 ＝ 44.8 L。",viz:["H2S",2]})]},
+{id:"u4",nm:"④ 表の (3)(4)　Cl₂・CO₂",sub:"テストの 大問1",it:[
+C({tb:[2,0,[]],q:"Cl₂ 1箱の 重さは？",ch:["71 g（35.5×2）","35.5 g","37.5 g"],w:"Cl₂ ＝ Cl が 2つ。",ex:"35.5 × 2 ＝ 71。ここを 35.5 に すると、答えが 2倍に ずれる。",g:["分子量"]}),
+C({tb:[2,0,[]],eq:"71 × □ ＝ 28.4",q:"何 mol？ □ は？",ch:["0.400","2.50","0.800"],w:"71 g の 箱が、28.4 g では 何箱分？ 1箱より 多い？ 少ない？",ex:"28.4 ÷ 71 ＝ 0.400 mol。1箱より 少ないので、1より 小さい。",viz:["Cl2",0.4],rule:1}),
+C({tb:[2,1,[0]],eq:"6.00×10²³ × 0.400 ＝ □",q:"個数 □ は？",ch:["2.40×10²³","1.50×10²⁴","2.40×10²⁴"],w:"6.00 × 0.400 ＝ 2.40。10 の 右上は そのまま。",ex:"2.40×10²³ 個。"}),
+C({tb:[2,3,[0,1]],eq:"22.4 × 0.400 ＝ □",q:"体積 □ は？",ch:["8.96 L","56.0 L","4.48 L"],w:"0.4 箱分。",ex:"22.4 × 0.400 ＝ 8.96 L。"}),
+C({tb:[3,0,[]],q:"CO₂ が 112 L。何 mol？ □の式は？",ch:["22.4 × □ ＝ 112","44 × □ ＝ 112","22.4 × 112 ＝ □"],w:"体積が 分かっている。気体の 1つ分は？",ex:"体積の 1つ分は 22.4 L。",rule:1,g:["モル体積"]}),
+C({tb:[3,0,[]],eq:"22.4 × □ ＝ 112",q:"□ は？",ch:["5.00","0.200","2.50"],w:"22.4 L の 箱が、112 L では 何箱分？",ex:"112 ÷ 22.4 ＝ 5.00 mol。",viz:["CO2",5]}),
+C({tb:[3,1,[0]],eq:"6.00×10²³ × 5.00 ＝ □",q:"個数 □ は？",ch:["3.00×10²⁴","3.00×10²³","1.20×10²³"],w:"6.00 × 5.00 ＝ 30.0。30.0×10²³ を、1けたの 数 × 10ⁿ に 直す。",ex:"30.0×10²³ ＝ 3.00×10²⁴ 個。"}),
+C({tb:[3,2,[0,1]],q:"CO₂ 1箱の 重さは？",ch:["44 g（12＋16×2）","28 g（12＋16）","56 g（(12＋16)×2）"],w:"CO₂ の 2 は、O だけに かかる。",ex:"12 ＋ 16×2 ＝ 44。"}),
+C({tb:[3,2,[0,1]],eq:"44 × 5.00 ＝ □",q:"質量 □ は？",ch:["220 g","8.80 g","49.0 g"],w:"5 箱分。",ex:"44 × 5.00 ＝ 220 g。"})]},
+{id:"u5",nm:"⑤ 粒の 中の 粒",sub:"テストの 大問2（グルコース・ダイヤモンド・イオン）",it:[
+C({q:"グルコース C₆H₁₂O₆ 180 g は 何 mol？（1箱 ＝ 180 g）",eq:"180 × □ ＝ 180",ch:["1.0","180","0.0056"],w:"1箱の 重さと 同じ 重さ。",ex:"ちょうど 1箱分。1.0 mol。",viz:["Glu",1],rule:1}),
+C({q:"グルコース 1個に C は 6つ。グルコース 1 mol の 中の C は 何 mol？",ch:["6.0 mol","1.0 mol","72 mol"],w:"1個に 6つ なら、1箱分（6.00×10²³個）には？",ex:"粒の 中の 粒も「1つ分 × いくつ分」。1 × 6 ＝ 6.0 mol。"}),
+C({q:"C 6.0 mol の 質量は？",eq:"12 × 6.0 ＝ □",ch:["72 g","2.0 g","180 g"],w:"C 1箱が 12 g。",ex:"12 × 6.0 ＝ 72 g（有効数字2桁）。",g:["有効数字"]}),
+C({q:"ダイヤモンド（C）0.12 g は 何 mol？",eq:"12 × □ ＝ 0.12",ch:["0.010","100","1.44"],w:"12 g の 箱が、0.12 g では？ 1箱より ずっと 少ない。",ex:"0.12 ÷ 12 ＝ 0.010 mol。",viz:["C",0.01]}),
+C({q:"C 0.010 mol の 個数は？",eq:"6.0×10²³ × 0.010 ＝ □",ch:["6.0×10²¹","6.0×10²⁵","6.0×10²²"],w:"0.010 ＝ 100分の1。10 の 右上は 2つ 減る。",ex:"6.0×10²¹ 個。"}),
+C({q:"水酸化カルシウム Ca(OH)₂ 1箱の 重さは？",ch:["74 g（40＋17×2）","114 g（(40＋17)×2）","57 g（40＋17）"],w:"2 は (OH) だけに かかる。OH 1つ ＝ 16＋1 ＝ 17。",ex:"40 ＋ 17×2 ＝ 74。",g:["化学式"]}),
+C({q:"370 g は 何 mol？",eq:"74 × □ ＝ 370",ch:["5.0","0.20","27380"],w:"74 g の 箱が、370 g では 何箱分？",ex:"370 ÷ 74 ＝ 5.0 mol。",viz:["CaOH2",5]}),
+C({q:"Ca(OH)₂ 1個から イオンは 3個。5.0 mol なら、イオンは 何 mol？",ch:["15 mol","5.0 mol","10 mol"],w:"1個 → 3個。5 箱分なら？",ex:"5.0 × 3 ＝ 15 mol（Ca²⁺ 5.0 mol ＋ OH⁻ 10 mol）。",g:["電離","イオン"]}),
+C({q:"イオン 15 mol の 個数は？",eq:"6.0×10²³ × 15 ＝ □",ch:["9.0×10²⁴","9.0×10²³","3.0×10²⁴"],w:"6.0 × 15 ＝ 90。90×10²³ を 直す。",ex:"90×10²³ ＝ 9.0×10²⁴ 個。"})]}];
+/* 記録 */
+const K="mol_hako_v1";let R={u:{},mine:"",name:""};try{const t=JSON.parse(localStorage.getItem(K));if(t&&t.u)R=t}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}};
+let T=false,cu=-1,ci=0,miss=0,mine=[],busy=false;
+const sh=a=>{a=a.map((x,i)=>[x,i]);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function home(){cu=-1;bar();M.innerHTML=`<div class="card"><h2>モルの箱</h2><p style="margin:0">mol（モル）は「<b>粒を 数える 箱</b>」。1箱に 6.00×10²³個。上から 順に やってみよう。</p></div>${U.map((u,i)=>{const r=R.u[u.id];return `<button class="unit" data-u="${i}"><b>${u.nm}<small>${u.sub}</small></b><span class="sc">${r?"⭕ "+r.ok+"／"+r.n:""}</span></button>`}).join("")}<button class="unit" data-u="9"><b>⑥ 自分の 言葉で 説明して 送る<small>先生に 記録を 送る</small></b></button>`;
+ M.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>+b.dataset.u==9?end():start(+b.dataset.u));scrollTo(0,0)}
+function start(u){cu=u;ci=0;mine=[];show()}
+const dots=()=>`<div class="dots">${U[cu].it.map((_,k)=>`<i class="${k<ci?"d":k==ci?"n":""}"></i>`).join("")}</div>`;
+const gw=g=>g&&g.length?`<div class="gw">わからない ことばを タップ：${g.map(w=>`<button class="gch" data-w="${w}">${w}</button>`).join("")}</div>`:"";
+function bindG(){M.querySelectorAll(".gch").forEach(b=>b.onclick=()=>gl(b.dataset.w))}
+function show(){busy=false;bar();const u=U[cu];if(ci>=u.it.length)return done();const it=u.it[ci];miss=0;
+ const head=dots()+`<div class="ph" style="margin:0 2px 6px">${u.nm}</div>`;
+ if(it.t=="e1"){let seen=new Set(["N2"]),k="N2";const draw=(chg)=>{$("#bv").innerHTML=box(k,1);if(chg){$("#rn").classList.add("same");$("#rn").insertAdjacentHTML("beforeend","<i>かわらない！</i>");$("#rL").classList.add(S[k].gas?"same":"chg");$("#rg").classList.add("chg")}};
+  M.innerHTML=head+`<div class="card"><p class="qt">箱の 中身を かえてみよう。<br>個数・質量・体積、どれが 変わる？</p>${gw(["mol","アボガドロ定数"])}<div class="sel" id="ks">${["N2","N","Cl2","CO2","H2S"].map(x=>`<button data-k="${x}" class="${x==k?"on":""}">${S[x].f}</button>`).join("")}</div></div><div id="bv"></div><p id="cn" style="text-align:center;font-weight:700;color:#5c5c5c">あと 2つ ためしてね</p><button class="go" id="nx" disabled>つぎへ ▶</button>`;
+  draw(0);M.querySelectorAll("#ks button").forEach(b=>b.onclick=()=>{k=b.dataset.k;seen.add(k);M.querySelectorAll("#ks button").forEach(x=>x.classList.toggle("on",x==b));draw(1);const r=3-seen.size;$("#cn").textContent=r>0?`あと ${r}つ ためしてね`:"個数は いつも 同じ。変わったのは？";$("#nx").disabled=r>0});
+  $("#nx").onclick=()=>{ci++;show()};bindG();return}
+ if(it.t=="e2"){let n=1;const draw=()=>{$("#bv").innerHTML=box("Cl2",n);$("#eqs").innerHTML=`<div class="eq"><small>個数</small>6.00×10²³ × ${n} ＝ ${sci(6*n,23)}</div><div class="eq"><small>質量</small>71 × ${n} ＝ ${p3(71*n)} g</div><div class="eq"><small>体積</small>22.4 × ${n} ＝ ${p3(22.4*n)} L</div>`};let seen=new Set([1]);
+  M.innerHTML=head+`<div class="card"><p class="qt">箱の 数（mol）を かえてみよう。</p>${RULE}<div class="sel" id="ns">${[0.1,0.4,1,2,5].map(x=>`<button data-n="${x}" class="${x==1?"on":""}">${x} 箱</button>`).join("")}</div></div><div id="bv"></div><div id="eqs"></div><button class="go" id="nx" disabled>つぎへ ▶</button>`;
+  draw();M.querySelectorAll("#ns button").forEach(b=>b.onclick=()=>{n=+b.dataset.n;seen.add(n);M.querySelectorAll("#ns button").forEach(x=>x.classList.toggle("on",x==b));draw();$("#nx").disabled=seen.size<3});
+  $("#nx").onclick=()=>{ci++;show()};return}
+ if(it.t=="b"){const s=S[it.k];const parts=[];if(it.k=="Glu")parts.push(["C","6つ"],["H","12"],["O","6つ"]);else if(it.k=="CaOH2")parts.push(["Ca","1つ"],["OH","2つ"]);else{const c={};s.p[0].forEach(a=>c[a]=(c[a]||0)+1);for(const a in c)parts.push([a,c[a]+"つ"])}
+  M.innerHTML=head+`<div class="card"><p class="qt">化学式は、粒 1個の「部品表」。<br>右下の 小さい 数字は、<b style="color:#c95a00">すぐ左の 1つ（かっこなら かっこの中）だけ</b> に かかる。</p>${gw(["化学式","原子","分子"])}<div class="fm">${s.f}</div><div class="bld" id="bl"></div><button class="go" id="mk" style="background:#2d4e7e">1個を 組み立てる</button><button class="go" id="nx" hidden>つぎへ ▶</button></div>`;
+  let j=0;$("#mk").onclick=()=>{if(j>=parts.length)return;const [a,c]=parts[j++];const at=a=="OH"?`<span class="pt g"><span class="at A_O">O</span><span class="at A_H">H</span></span>`:`<span class="at A_${a}">${a}</span>`;
+   $("#bl").insertAdjacentHTML("beforeend",`<div class="pc">${at}<span>${a} が ${c}</span></div>`);if(j>=parts.length){$("#mk").hidden=true;$("#nx").hidden=false;$("#bl").insertAdjacentHTML("beforeend",`<div style="width:100%;text-align:center">→ 1個：${pt(it.k)}</div>`)}else $("#mk").textContent="つぎの 部品";};
+  $("#nx").onclick=()=>{ci++;show()};bindG();return}
+ const o=sh(it.ch);
+ M.innerHTML=head+(it.tb?tbl(...it.tb):"")+(it.rule?RULE:"")+(it.viz?box(...it.viz):"")+`<div class="card" id="qa">${it.eq?`<div class="eq">${it.eq.replace("□",'<span class="sq">□</span>')}</div>`:""}<p class="qt">${it.q.replace("□",'<span class="sq">□</span>')}</p>${gw(it.g)}<div class="ch">${o.map(([c,j])=>`<button data-j="${j}">${c}</button>`).join("")}</div><div id="hn" aria-live="polite"></div></div><div id="ex"></div>`;
+ M.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>pick(+b.dataset.j,b));bindG();
+ if(it.viz||it.tb)setTimeout(()=>$("#qa")?.scrollIntoView({block:"nearest"}),50)}
+function pick(j,b){if(busy||b.classList.contains("ng"))return;const it=U[cu].it[ci];
+ if(j){miss++;b.classList.add("ng");$("#hn").innerHTML=`<div class="hint">${it.w}</div>`;return}
+ busy=true;M.querySelectorAll(".ch button").forEach(x=>x.disabled=true);b.classList.add("ok");$("#hn").innerHTML="";mine.push(miss);
+ const sq=$(".eq .sq");if(sq&&it.eq){sq.textContent=it.ch[0].replace(/\s*[gL]$/,"");sq.style.background="#e3f2e3"}
+ $("#ex").innerHTML=`<div class="ex">${miss?"":`<b style="color:#2e7d32">1回で 正解！</b><br>`}${it.ex}</div><button class="go" id="nx">つぎへ ▶</button>`;
+ $("#nx").onclick=()=>{ci++;show()};setTimeout(()=>$("#nx")?.scrollIntoView({behavior:"smooth",block:"end"}),100)}
+function done(){const u=U[cu];if(!T){R.u[u.id]={ok:mine.filter(x=>x==0).length,n:mine.length,miss:mine};save()}
+ M.innerHTML=`<div class="card"><h2>${u.nm}　できた！</h2><p>1回で 正解：<b>${mine.filter(x=>x==0).length}／${mine.length}</b></p>${RULE}</div>${cu<U.length-1?`<button class="go" id="nu">つぎの 単元へ ▶</button>`:`<button class="go" id="nu">説明して 送る ▶</button>`}<button class="line" id="hm">ホームへ</button>`;
+ $("#nu").onclick=()=>cu<U.length-1?start(cu+1):end();$("#hm").onclick=home;scrollTo(0,0)}
+function end(){cu=-1;bar();const esc=x=>x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ M.innerHTML=`<div class="card"><h2>自分の 言葉で 説明しよう</h2><p>「mol（モル）って 何？」を、友だちに 教えるつもりで 書いてみよう。</p><p style="font-size:15px;background:#eef3fa;border-radius:10px;padding:8px 10px">使いたい言葉：<b>箱</b>・<b>6.00×10²³個</b>・<b>重さ</b>・<b>22.4 L</b>・<b>1つ分 × いくつ分</b></p><textarea id="tx" aria-label="自分の説明" placeholder="ここに 書く（この端末に 保存されます）"></textarea>
+<details><summary>説明の例（書いてから 見よう）</summary><p>mol は 粒を 数える 箱。1箱には 中身が 何でも 6.00×10²³個 入っている。中身で 変わるのは 1箱の 重さだけで、気体なら かさは いつも 22.4 L。だから、個数も 質量も 体積も「1つ分 × 箱の数（mol）＝ ぜんぶ」で 出せる。化学式の 右下の 数字は、すぐ左の 1つだけに かかる。</p></details></div>
+<div class="card"><h2>先生に 送る</h2><label for="nm">名前</label><input id="nm" maxlength="20" autocomplete="off" value="${esc(R.name)}" style="font:inherit;width:100%;padding:8px 10px;border:2px solid #c9d3e3;border-radius:10px"><button class="line" id="ln" style="background:#2e7d32">生徒から先生へ LINEで 送る</button><button class="line" id="sh" style="background:#c95a00">ほかの方法で 送る（メール・SMSなど）</button><button class="line" id="cp" style="background:#fff;color:#2d4e7e;border:2px solid #2d4e7e">記録を コピーする</button><p id="cm" aria-live="polite" style="margin:6px 0 0"></p></div><button class="go" id="hm">ホームへ</button>`;
+ const tx=$("#tx");tx.value=R.mine;tx.oninput=()=>{R.mine=tx.value;save()};$("#nm").oninput=e=>{R.name=e.target.value;save()};
+ const text=()=>`【モルの箱 体感アプリ】${R.name||"（名前なし）"}\n`+U.map(u=>{const r=R.u[u.id];return `${u.nm}：${r?"1回で正解 "+r.ok+"/"+r.n+(r.miss.some(x=>x)?"（まちがえた問題："+r.miss.map((x,i)=>x?(i+1)+"問目×"+x:"").filter(Boolean).join("、")+"）":""):"まだ"}`}).join("\n")+`\n自分の説明：${R.mine||"（まだ）"}`;
+ $("#ln").onclick=()=>{location.href="https://line.me/R/share?text="+encodeURIComponent(text())};
+ $("#sh").onclick=async()=>{const t=text();if(navigator.share){try{await navigator.share({title:"モルの箱 体感アプリ",text:t});return}catch(e){if(e.name=="AbortError")return}}location.href="mailto:?subject="+encodeURIComponent("モルの箱 体感アプリ 記録")+"&body="+encodeURIComponent(t)};
+ $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(text());$("#cm").textContent="コピーしました。LINEや メールに はりつけて 送ってください。"}catch(e){$("#cm").textContent="コピーできませんでした。この画面を 先生に 見せてください。"}};
+ $("#hm").onclick=home;scrollTo(0,0)}
+$("#hp").onclick=()=>{M.innerHTML=`<div class="card"><h2>使い方</h2><p>・ホームの 単元を、上から 順に タップします。<br>・問題を 読んで 答えを えらびます。まちがえても、ヒントを 見て もう一度 えらべます。<br>・青い ことばの ボタンを タップすると、意味と たとえが 出ます。<br>・最後に、自分の 言葉で 説明して、先生に 送れます（LINE・メール・SMSなど）。</p></div><div class="card"><h2>先生・おうちの方へ</h2><p>mol を「6.00×10²³個入りの 箱」として 見せ、個数・質量・体積を すべて「1つ分 × いくつ分 ＝ ぜんぶ」の □の式で 求めます。化学式の 右下の 数字の かかり方（Ca(OH)₂ の Ca は 1つ）も 練習します。数字は 後期中間考査（化学基礎）の 大問1・2 と 同じです。</p><p style="margin:0">先生用：見出しの 文字を 2秒 長押しすると、単元・問題を 選んで 移動できます（その間の 記録は 残りません）。</p></div><button class="go" id="cl">とじる</button>`;$("#cl").onclick=()=>cu<0?home():show();scrollTo(0,0)};
+function bar(){const b=$("#tb");b.hidden=!T;if(!T)return;b.innerHTML=`<b>先生用（記録しません）</b><div class="r">${U.map((u,i)=>`<button data-u="${i}" class="${i==cu?"on":""}">${i+1}</button>`).join("")}<button id="th">ホーム</button></div>${cu>=0?`<div class="r"><button id="pv">◀ 前の問題</button><button id="nv">次の問題 ▶</button></div>`:""}<div class="r"><button id="cr">記録を 消す</button><button id="tc">先生用を とじる</button></div>`;
+ b.querySelectorAll("[data-u]").forEach(x=>x.onclick=()=>start(+x.dataset.u));$("#th").onclick=home;if(cu>=0){$("#pv").onclick=()=>{ci=Math.max(0,ci-1);show()};$("#nv").onclick=()=>{ci=Math.min(U[cu].it.length,ci+1);show()}}
+ $("#tc").onclick=()=>{T=false;cu<0?home():show()};const c=$("#cr");c.onclick=()=>{if(!c.dataset.y){c.dataset.y=1;c.textContent="もう一度 おす";return}R={u:{},mine:"",name:""};save();T=false;home()}}
+let lp=0;const h1=$("h1"),off=()=>clearTimeout(lp);h1.onpointerdown=()=>{off();lp=setTimeout(()=>{T=!T;cu<0?home():show()},2000)};h1.onpointerup=h1.onpointerleave=h1.onpointercancel=off;h1.oncontextmenu=e=>e.preventDefault();
+home();
+</script></body></html>
