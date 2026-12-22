@@ -14,6 +14,7 @@ main{max-width:600px;margin:0 auto;padding:12px 12px calc(28px + env(safe-area-i
 .hint{background:#fff8e0;border-left:5px solid #e6a700;border-radius:8px;padding:8px 12px;margin-top:10px}
 .ex{background:#eef8ee;border-radius:12px;padding:12px 14px;margin-top:12px}
 .go{width:100%;min-height:58px;border-radius:14px;background:#2e7d32;color:#fff;font-size:20px;font-weight:700;margin-top:12px}.go:disabled{background:#bbb}
+.kids{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.krow{display:flex;gap:4px;padding:3px;border:1.5px dashed #8d6e3f;border-radius:8px}.kb{display:flex;flex-direction:column;align-items:center;border:3px solid #8d6e3f;border-top-width:6px;border-radius:5px 5px 8px 8px;background:#fbf4e6;padding:3px 5px;animation:pop .5s}.kb small{font-size:11px;font-weight:700;line-height:1.2}.krow .kb{padding:2px 3px}.krow .at{width:18px;height:18px;font-size:8px}
 .line{width:100%;min-height:50px;border-radius:12px;background:#2d4e7e;color:#fff;font-weight:700;margin-top:8px}
 .dots{display:flex;gap:4px;margin-bottom:10px}.dots i{flex:1;height:7px;border-radius:4px;background:#ddd}.dots .d{background:#7cb342}.dots .n{background:#f9a825}
 .rule{background:#eef3fa;border:2px solid #2d4e7e;border-radius:12px;padding:8px 12px;margin-bottom:12px;font-weight:700;text-align:center;line-height:1.6}.rule b{color:#c95a00}
@@ -130,26 +131,28 @@ C({tb:[3,2,[0,1]],q:"CO₂ 1箱の 重さは？",ch:["44 g（12＋16×2）","28 
 C({tb:[3,2,[0,1]],eq:"44 × 5.00 ＝ □",q:"質量 □ は？",ch:["220 g","8.80 g","49.0 g"],w:"5 箱分。",ex:"44 × 5.00 ＝ 220 g。"})]},
 {id:"u5",nm:"⑤ 粒の 中の 粒",sub:"テストの 大問2（グルコース・ダイヤモンド・イオン）",it:[
 C({q:"グルコース C₆H₁₂O₆ 180 g は 何 mol？（1箱 ＝ 180 g）",eq:"180 × □ ＝ 180",ch:["1.0","180","0.0056"],w:"1箱の 重さと 同じ 重さ。",ex:"ちょうど 1箱分。1.0 mol。",viz:["Glu",1],rule:1}),
+{t:"o",k:"Glu",n:1,kids:[["C","A_C",6]],cap:"グルコース 1個に C が 6つ。だから 1箱（1 mol）を あけると、C の 箱が <b>6つ</b>（6 mol）。"},
 C({q:"グルコース 1個に C は 6つ。グルコース 1 mol の 中の C は 何 mol？",ch:["6.0 mol","1.0 mol","72 mol"],w:"1個に 6つ なら、1箱分（6.00×10²³個）には？",ex:"粒の 中の 粒も「1つ分 × いくつ分」。1 × 6 ＝ 6.0 mol。"}),
 C({q:"C 6.0 mol の 質量は？",eq:"12 × 6.0 ＝ □",ch:["72 g","2.0 g","180 g"],w:"C 1箱が 12 g。",ex:"12 × 6.0 ＝ 72 g（有効数字2桁）。",g:["有効数字"]}),
 C({q:"ダイヤモンド（C）0.12 g は 何 mol？",eq:"12 × □ ＝ 0.12",ch:["0.010","100","1.44"],w:"12 g の 箱が、0.12 g では？ 1箱より ずっと 少ない。",ex:"0.12 ÷ 12 ＝ 0.010 mol。",viz:["C",0.01]}),
 C({q:"C 0.010 mol の 個数は？",eq:"6.0×10²³ × 0.010 ＝ □",ch:["6.0×10²¹","6.0×10²⁵","6.0×10²²"],w:"0.010 ＝ 100分の1。10 の 右上は 2つ 減る。",ex:"6.0×10²¹ 個。"}),
 C({q:"水酸化カルシウム Ca(OH)₂ 1箱の 重さは？",ch:["74 g（40＋17×2）","114 g（(40＋17)×2）","57 g（40＋17）"],w:"2 は (OH) だけに かかる。OH 1つ ＝ 16＋1 ＝ 17。",ex:"40 ＋ 17×2 ＝ 74。",g:["化学式"]}),
 C({q:"370 g は 何 mol？",eq:"74 × □ ＝ 370",ch:["5.0","0.20","27380"],w:"74 g の 箱が、370 g では 何箱分？",ex:"370 ÷ 74 ＝ 5.0 mol。",viz:["CaOH2",5]}),
+{t:"o",k:"CaOH2",n:5,kids:[["Ca²⁺","A_Ca",1],["OH⁻","A_O",2]],cap:"Ca(OH)₂ 1個から イオンは 3個（Ca²⁺ 1個 ＋ OH⁻ 2個）。だから 1箱を あけると、イオンの 箱が <b>3つ</b>。"},
 C({q:"Ca(OH)₂ 1個から イオンは 3個。5.0 mol なら、イオンは 何 mol？",ch:["15 mol","5.0 mol","10 mol"],w:"1個 → 3個。5 箱分なら？",ex:"5.0 × 3 ＝ 15 mol（Ca²⁺ 5.0 mol ＋ OH⁻ 10 mol）。",g:["電離","イオン"]}),
 C({q:"イオン 15 mol の 個数は？",eq:"6.0×10²³ × 15 ＝ □",ch:["9.0×10²⁴","9.0×10²³","3.0×10²⁴"],w:"6.0 × 15 ＝ 90。90×10²³ を 直す。",ex:"90×10²³ ＝ 9.0×10²⁴ 個。"})]}];
 /* 記録 */
 const K="mol_hako_v1";let R={u:{},mine:"",name:""};try{const t=JSON.parse(localStorage.getItem(K));if(t&&t.u)R=t}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(R))}catch(e){}};
-let T=false,cu=-1,ci=0,miss=0,mine=[],busy=false;
+let T=false,cu=-1,ci=0,miss=0,mine=[],wr=[],cw=[],busy=false;
 const sh=a=>{a=a.map((x,i)=>[x,i]);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function home(){cu=-1;bar();M.innerHTML=`<div class="card"><h2>モルの箱</h2><p style="margin:0">mol（モル）は「<b>粒を 数える 箱</b>」。1箱に 6.00×10²³個。上から 順に やってみよう。</p></div>${U.map((u,i)=>{const r=R.u[u.id];return `<button class="unit" data-u="${i}"><b>${u.nm}<small>${u.sub}</small></b><span class="sc">${r?"⭕ "+r.ok+"／"+r.n:""}</span></button>`}).join("")}<button class="unit" data-u="9"><b>⑥ 自分の 言葉で 説明して 送る<small>先生に 記録を 送る</small></b></button>`;
  M.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>+b.dataset.u==9?end():start(+b.dataset.u));scrollTo(0,0)}
-function start(u){cu=u;ci=0;mine=[];show()}
+function start(u){cu=u;ci=0;mine=[];wr=[];show()}
 const dots=()=>`<div class="dots">${U[cu].it.map((_,k)=>`<i class="${k<ci?"d":k==ci?"n":""}"></i>`).join("")}</div>`;
 const gw=g=>g&&g.length?`<div class="gw">わからない ことばを タップ：${g.map(w=>`<button class="gch" data-w="${w}">${w}</button>`).join("")}</div>`:"";
 function bindG(){M.querySelectorAll(".gch").forEach(b=>b.onclick=()=>gl(b.dataset.w))}
-function show(){busy=false;bar();const u=U[cu];if(ci>=u.it.length)return done();const it=u.it[ci];miss=0;
+function show(){busy=false;bar();const u=U[cu];if(ci>=u.it.length)return done();const it=u.it[ci];miss=0;cw=[];
  const head=dots()+`<div class="ph" style="margin:0 2px 6px">${u.nm}</div>`;
  if(it.t=="e1"){let seen=new Set(["N2"]),k="N2";const draw=(chg)=>{$("#bv").innerHTML=box(k,1);if(chg){$("#rn").classList.add("same");$("#rn").insertAdjacentHTML("beforeend","<i>かわらない！</i>");$("#rL").classList.add(S[k].gas?"same":"chg");$("#rg").classList.add("chg")}};
   M.innerHTML=head+`<div class="card"><p class="qt">箱の 中身を かえてみよう。<br>個数・質量・体積、どれが 変わる？</p>${gw(["mol","アボガドロ定数"])}<div class="sel" id="ks">${["N2","N","Cl2","CO2","H2S"].map(x=>`<button data-k="${x}" class="${x==k?"on":""}">${S[x].f}</button>`).join("")}</div></div><div id="bv"></div><p id="cn" style="text-align:center;font-weight:700;color:#5c5c5c">あと 2つ ためしてね</p><button class="go" id="nx" disabled>つぎへ ▶</button>`;
@@ -164,17 +167,22 @@ function show(){busy=false;bar();const u=U[cu];if(ci>=u.it.length)return done();
   let j=0;$("#mk").onclick=()=>{if(j>=parts.length)return;const [a,c]=parts[j++];const at=a=="OH"?`<span class="pt g"><span class="at A_O">O</span><span class="at A_H">H</span></span>`:`<span class="at A_${a}">${a}</span>`;
    $("#bl").insertAdjacentHTML("beforeend",`<div class="pc">${at}<span>${a} が ${c}</span></div>`);if(j>=parts.length){$("#mk").hidden=true;$("#nx").hidden=false;$("#bl").insertAdjacentHTML("beforeend",`<div style="width:100%;text-align:center">→ 1個：${pt(it.k)}</div>`)}else $("#mk").textContent="つぎの 部品";};
   $("#nx").onclick=()=>{ci++;show()};bindG();return}
+if(it.t=="o"){const s=S[it.k],tot=it.kids.reduce((a,k)=>a+k[2],0);const kb=(k)=>`<div class="kb"><span class="at ${k[1]}">${k[0].replace(/[²⁺⁻]/g,"")}</span><small>${k[0]}</small></div>`;
+  M.innerHTML=head+`<div class="card"><p class="qt">粒の 中の 粒も、箱ごと 考えよう。<br>${s.nm}（${s.f}）の 箱を あけると？</p><div class="rule" style="margin:0 0 8px">1つ分（1箱の 中の 部品の 箱数）× いくつ分（箱の数）＝ ぜんぶ</div><div class="boxes" style="margin-top:22px"><div class="bx big" style="min-height:70px"><span class="lb">${s.nm} 1箱（1 mol）</span>${Array(6).fill(pt(it.k)).join("")}</div></div><div id="op"></div><button class="go" id="mk" style="background:#2d4e7e">1箱を あける</button><button class="go" id="mk2" style="background:#2d4e7e" hidden>${it.n}箱 ぜんぶ あける</button><button class="go" id="nx" hidden>つぎへ ▶</button></div>`;
+  $("#mk").onclick=()=>{$("#op").innerHTML=`<div class="kids">${it.kids.map(k=>Array(k[2]).fill(kb(k)).join("")).join("")}</div><p class="ex" style="margin-top:8px">${it.cap}</p>`;$("#mk").hidden=true;(it.n>1?$("#mk2"):$("#nx")).hidden=false};
+  $("#mk2").onclick=()=>{$("#op").insertAdjacentHTML("beforeend",`<div class="kids">${Array(it.n).fill(0).map(()=>`<div class="krow">${it.kids.map(k=>Array(k[2]).fill(kb(k)).join("")).join("")}</div>`).join("")}</div><p class="ex" style="margin-top:8px">1箱から ${tot}箱。${it.n}箱 あけると、${tot} × ${it.n} ＝ <b>${tot*it.n} 箱</b>（${tot*it.n} mol）。</p>`);$("#mk2").hidden=true;$("#nx").hidden=false;$("#nx").scrollIntoView({block:"end",behavior:"smooth"})};
+  $("#nx").onclick=()=>{ci++;show()};return}
  const o=sh(it.ch);
  M.innerHTML=head+(it.tb?tbl(...it.tb):"")+(it.rule?RULE:"")+(it.viz?box(...it.viz):"")+`<div class="card" id="qa">${it.eq?`<div class="eq">${it.eq.replace("□",'<span class="sq">□</span>')}</div>`:""}<p class="qt">${it.q.replace("□",'<span class="sq">□</span>')}</p>${gw(it.g)}<div class="ch">${o.map(([c,j])=>`<button data-j="${j}">${c}</button>`).join("")}</div><div id="hn" aria-live="polite"></div></div><div id="ex"></div>`;
  M.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>pick(+b.dataset.j,b));bindG();
  if(it.viz||it.tb)setTimeout(()=>$("#qa")?.scrollIntoView({block:"nearest"}),50)}
 function pick(j,b){if(busy||b.classList.contains("ng"))return;const it=U[cu].it[ci];
- if(j){miss++;b.classList.add("ng");$("#hn").innerHTML=`<div class="hint">${it.w}</div>`;return}
- busy=true;M.querySelectorAll(".ch button").forEach(x=>x.disabled=true);b.classList.add("ok");$("#hn").innerHTML="";mine.push(miss);
+ if(j){miss++;cw.push(it.ch[j].split("（")[0]);b.classList.add("ng");$("#hn").innerHTML=`<div class="hint">${it.w}</div>`;return}
+ busy=true;M.querySelectorAll(".ch button").forEach(x=>x.disabled=true);b.classList.add("ok");$("#hn").innerHTML="";mine.push(miss);wr.push(cw);
  const sq=$(".eq .sq");if(sq&&it.eq){sq.textContent=it.ch[0].replace(/\s*[gL]$/,"");sq.style.background="#e3f2e3"}
  $("#ex").innerHTML=`<div class="ex">${miss?"":`<b style="color:#2e7d32">1回で 正解！</b><br>`}${it.ex}</div><button class="go" id="nx">つぎへ ▶</button>`;
  $("#nx").onclick=()=>{ci++;show()};setTimeout(()=>$("#nx")?.scrollIntoView({behavior:"smooth",block:"end"}),100)}
-function done(){const u=U[cu];if(!T){R.u[u.id]={ok:mine.filter(x=>x==0).length,n:mine.length,miss:mine};save()}
+function done(){const u=U[cu];if(!T){R.u[u.id]={ok:mine.filter(x=>x==0).length,n:mine.length,miss:mine,wr};save()}
  M.innerHTML=`<div class="card"><h2>${u.nm}　できた！</h2><p>1回で 正解：<b>${mine.filter(x=>x==0).length}／${mine.length}</b></p>${RULE}</div>${cu<U.length-1?`<button class="go" id="nu">つぎの 単元へ ▶</button>`:`<button class="go" id="nu">説明して 送る ▶</button>`}<button class="line" id="hm">ホームへ</button>`;
  $("#nu").onclick=()=>cu<U.length-1?start(cu+1):end();$("#hm").onclick=home;scrollTo(0,0)}
 function end(){cu=-1;bar();const esc=x=>x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -182,7 +190,7 @@ function end(){cu=-1;bar();const esc=x=>x.replace(/[&<>"]/g,c=>({"&":"&amp;","<"
 <details><summary>説明の例（書いてから 見よう）</summary><p>mol は 粒を 数える 箱。1箱には 中身が 何でも 6.00×10²³個 入っている。中身で 変わるのは 1箱の 重さだけで、気体なら かさは いつも 22.4 L。だから、個数も 質量も 体積も「1つ分 × 箱の数（mol）＝ ぜんぶ」で 出せる。化学式の 右下の 数字は、すぐ左の 1つだけに かかる。</p></details></div>
 <div class="card"><h2>先生に 送る</h2><label for="nm">名前</label><input id="nm" maxlength="20" autocomplete="off" value="${esc(R.name)}" style="font:inherit;width:100%;padding:8px 10px;border:2px solid #c9d3e3;border-radius:10px"><button class="line" id="ln" style="background:#2e7d32">生徒から先生へ LINEで 送る</button><button class="line" id="sh" style="background:#c95a00">ほかの方法で 送る（メール・SMSなど）</button><button class="line" id="cp" style="background:#fff;color:#2d4e7e;border:2px solid #2d4e7e">記録を コピーする</button><p id="cm" aria-live="polite" style="margin:6px 0 0"></p></div><button class="go" id="hm">ホームへ</button>`;
  const tx=$("#tx");tx.value=R.mine;tx.oninput=()=>{R.mine=tx.value;save()};$("#nm").oninput=e=>{R.name=e.target.value;save()};
- const text=()=>`【モルの箱 体感アプリ】${R.name||"（名前なし）"}\n`+U.map(u=>{const r=R.u[u.id];return `${u.nm}：${r?"1回で正解 "+r.ok+"/"+r.n+(r.miss.some(x=>x)?"（まちがえた問題："+r.miss.map((x,i)=>x?(i+1)+"問目×"+x:"").filter(Boolean).join("、")+"）":""):"まだ"}`}).join("\n")+`\n自分の説明：${R.mine||"（まだ）"}`;
+ const text=()=>`【モルの箱 体感アプリ】${R.name||"（名前なし）"}\n`+U.map(u=>{const r=R.u[u.id];return `${u.nm}：${r?"1回で正解 "+r.ok+"/"+r.n+(r.miss.some(x=>x)?"\n　まちがえた問題："+r.miss.map((x,i)=>x?(i+1)+"問目×"+x+(r.wr&&r.wr[i]&&r.wr[i].length?"（選んだ答え："+r.wr[i].join("／")+"）":""):"").filter(Boolean).join("、"):""):"まだ"}`}).join("\n")+`\n自分の説明：${R.mine||"（まだ）"}`;
  $("#ln").onclick=()=>{location.href="https://line.me/R/share?text="+encodeURIComponent(text())};
  $("#sh").onclick=async()=>{const t=text();if(navigator.share){try{await navigator.share({title:"モルの箱 体感アプリ",text:t});return}catch(e){if(e.name=="AbortError")return}}location.href="mailto:?subject="+encodeURIComponent("モルの箱 体感アプリ 記録")+"&body="+encodeURIComponent(t)};
  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(text());$("#cm").textContent="コピーしました。LINEや メールに はりつけて 送ってください。"}catch(e){$("#cm").textContent="コピーできませんでした。この画面を 先生に 見せてください。"}};
