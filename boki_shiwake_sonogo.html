@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>仕訳のその後を追いかけよう｜日商簿記3級 決算の流れ</title>
+<title>仕訳のその後を追いかけよう｜全商・日商簿記3級 決算の流れ</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3f1ea;color:#22303f}
@@ -77,7 +77,7 @@ p{line-height:1.75}
 .pan{background:#fbf4e6;border:2px solid #8d6e3f;border-radius:10px 10px 22px 22px;padding:4px 6px;line-height:1.35}.pan small{display:block;font-size:11.5px;font-weight:700;color:#555}.pan b{font-size:17px}
 .ful{width:0;height:0;margin:0 auto;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:22px solid #8d6e3f}.scm{margin:4px 0 0;font-weight:700;color:#c62828;font-size:14.5px}.scm.ok{color:#2e7d32}
 </style></head><body>
-<header><div><h1>仕訳のその後を追いかけよう</h1><div class="sub">日商簿記3級 ― 仕訳から財務諸表までの流れ</div></div><button class="hb" onclick="help(1)">？</button></header>
+<header><div><h1>仕訳のその後を追いかけよう</h1><div class="sub"><span id="modeName">全商簿記3級</span> ― 仕訳から財務諸表までの流れ　<u onclick="openMode()" style="cursor:pointer">検定を変える</u></div></div><button class="hb" onclick="help(1)">？</button></header>
 <div class="tabs"><button class="on" onclick="tab(0)">① 流れを見る</button><button onclick="tab(1)">② どの表へ？</button><button onclick="tab(2)">③ 決算の型</button><button onclick="tab(3)">④ 精算表</button><button onclick="tab(4)">⑤ きろく</button></div>
 <main>
 <div class="page on" id="p0"></div>
@@ -86,10 +86,14 @@ p{line-height:1.75}
 <div class="page" id="p2"></div>
 <div class="page" id="p3"></div>
 </main>
+<div class="modal" id="modeBox"><div class="in"><h3 style="margin-top:0;color:#1f5f5b">どの検定の勉強をする？</h3>
+<button class="kbtn" onclick="pickMode('z')"><b>全商簿記実務検定 3級</b><small>商業高校で受ける検定。減価償却は直接法。</small></button>
+<button class="kbtn" onclick="pickMode('n')"><b>日商簿記検定 3級</b><small>商工会議所の検定。減価償却は直接法と間接法。</small></button>
+<p style="font-size:13px;color:#4d6b67">あとから、上の「検定を変える」で切りかえられます。きろくは消えません。</p></div></div>
 <div class="modal" id="help"><div class="in"><h3 style="margin-top:0;color:#1f5f5b">使い方</h3>
 <b>① 流れを見る</b>：みどり商店の1か月の取引を1つずつ進めます。仕訳が、元帳 → 試算表 → 損益計算書・貸借対照表へ流れていくのを見ます。進める前に「この取引で利益は増える？」と聞かれます。<br>
 <b>② どの表へ？</b>：勘定科目が、貸借対照表（B/S）の左右・損益計算書（P/L）の左右のどこに入るかを答えます。<br>
-<b>③ 決算の型</b>：しいくり・くりしい（期首の商品あり）、貸倒引当金の差額補充法、減価償却（取得原価でわる・直接法と間接法）、損益勘定への振替と資本金、貸借対照表の書き方の決まり。数字は毎回変わります。青いボタンで、ことばの意味とたとえが見られます。<br><b>④ 精算表</b>：決算整理（売れ残りの商品・貸倒引当金・減価償却）をしてから、精算表の1行ずつ、金額をどの欄に書くか決めます。最後に当期純利益で左右がそろいます。<br>
+<b>③ 決算の型</b>：しいくり・くりしい（期首の商品あり）、貸倒引当金の差額補充法、減価償却（取得原価でわる。全商3級は直接法、日商3級は直接法と間接法）、損益勘定への振替と資本金、貸借対照表の書き方の決まり。数字は毎回変わります。青いボタンで、ことばの意味とたとえが見られます。<br><b>④ 精算表</b>：決算整理（売れ残りの商品・貸倒引当金・減価償却。全商3級は直接法）をしてから、精算表の1行ずつ、金額をどの欄に書くか決めます。最後に当期純利益で左右がそろいます。<br>
 <b>⑤ きろく</b>：結果を先生に送れます。<br>①の元帳の勘定科目の名前をタップしても、ことばの意味が出ます。<br><br>
 いちばん大事なこと：<b>損益計算書の「収益−費用」と、貸借対照表の「左−右」は、いつも同じ金額（＝利益）</b>になります。①でずっと確かめられます。
 <button class="big sec" onclick="help(0)">とじる</button></div></div>
@@ -111,7 +115,7 @@ const TX=[
  {t:'今月の家賃12,000円を、現金で支払った。',d:[['支払家賃',12000]],c:[['現金',12000]],p:'down',why:'家賃は費用。費用が増えると、利益が減る。'},
  {t:'給料15,000円を、現金で支払った。',d:[['給料',15000]],c:[['現金',15000]],p:'down',why:'給料は費用。費用が増えると、利益が減る。'},
 ];
-const ADJ=[
+let ADJ=[
  {t:'【決算整理①】売れ残りの商品（期末商品棚卸高）は20,000円だった。',d:[['繰越商品',20000]],c:[['仕入',20000]],p:'up',
   why:'売れ残りは「まだ使っていない商品」なので、費用（仕入）から外して、資産（繰越商品）にもどす。仕入が減るので<b>利益が増える</b>。いわゆる「しーくりくりしー」の後半（くりしー）。今回は期首の商品がないので、前半（しーくり）はない。'},
  {t:'【決算整理②】売掛金の残り20,000円に対して、2%の貸倒引当金を設定する。',d:[['貸倒引当金繰入',400]],c:[['貸倒引当金',400]],p:'down',
@@ -119,6 +123,8 @@ const ADJ=[
  {t:'【決算整理③】備品について、減価償却費4,000円を計上する（間接法）。',d:[['減価償却費',4000]],c:[['備品減価償却累計額',4000]],p:'down',
   why:'備品は使うほど価値が下がる。その分を費用（減価償却費）にする。間接法では、備品を直接減らさず、「備品減価償却累計額」を貸方（右）に書く。'},
 ];
+const ADJ_N=ADJ.slice();
+const ADJ_Z=ADJ.slice(0,2).concat([{t:'【決算整理③】備品について、減価償却費4,000円を計上する（直接法）。',d:[['減価償却費',4000]],c:[['備品',4000]],p:'down',why:'備品は使うほど価値が下がる。その分を費用（減価償却費）にする。全商3級は直接法なので、備品そのものを4,000円減らす。備品は36,000円になる。'}]);
 // ===== 帳簿の計算 =====
 function post(list){const L={};list.forEach((x,i)=>{x.d.forEach(([a,m])=>{(L[a]=L[a]||{d:[],c:[]}).d.push({m,i,x})});x.c.forEach(([a,m])=>{(L[a]=L[a]||{d:[],c:[]}).c.push({m,i,x})})});return L}
 function bal(L,a){const e=L[a];if(!e)return 0;const s=e.d.reduce((p,q)=>p+q.m,0)-e.c.reduce((p,q)=>p+q.m,0);return s} // 借方−貸方
@@ -171,12 +177,14 @@ function ans0(btn,v){const x=TX[F.i];btn.parentNode.querySelectorAll('button').f
  document.getElementById('f0').innerHTML=`<div class="fb ${ok?'ok':'ng'}">${ok?'⭕ そのとおり！':'答えは「'+lab+'」。'}　流れを見てみよう。</div>`;
  setTimeout(()=>{F.stage='show';F.lit=1;draw0();let k=1;const t=setInterval(()=>{k++;F.lit=k;const fl=document.querySelector('#p0 .flow');if(fl)fl.querySelectorAll('span').forEach((s,j)=>s.classList.toggle('on',j<k));if(k>=5)clearInterval(t)},350)},ok?600:1400)}
 // ===== ② どの表へ？ =====
-const CLS=[['現金','bl'],['売掛金','bl'],['備品','bl'],['繰越商品','bl'],['建物','bl'],['受取手形','bl'],['貸付金','bl'],['前払家賃','bl'],
+const CLS_ALL=[['現金','bl'],['売掛金','bl'],['備品','bl'],['繰越商品','bl'],['建物','bl'],['受取手形','bl'],['貸付金','bl'],['前払家賃','bl'],
  ['買掛金','br'],['借入金','br'],['支払手形','br'],['未払金','br'],['資本金','br'],['貸倒引当金','br'],['備品減価償却累計額','br'],['前受金','br'],
  ['仕入','pl'],['給料','pl'],['支払家賃','pl'],['水道光熱費','pl'],['減価償却費','pl'],['貸倒引当金繰入','pl'],['支払利息','pl'],['通信費','pl'],
- ['売上','pr'],['受取利息','pr'],['受取手数料','pr'],['受取家賃','pr']];
+ ['売上','pr'],['受取利息','pr'],['受取手数料','pr'],['受取家賃','pr'],['前払金','bl'],['土地','bl'],['車両運搬具','bl'],['未収金','bl']];
+const N_ONLY=[],Z_OUT=['備品減価償却累計額','前払家賃'];
+let CLS=CLS_ALL;
 const WHY={bl:'持っている財産・あとでもらえる権利＝資産 → 貸借対照表の左（借方）',br:'あとで払う義務（負債）や元手（純資産）→ 貸借対照表の右（貸方）',pl:'もうけを減らすもの＝費用 → 損益計算書の左（借方）',pr:'もうけを生むもの＝収益 → 損益計算書の右（貸方）'};
-const SPECIAL={貸倒引当金:'資産（売掛金など）を減らす見積もり。精算表や試算表では貸方（右）に書く。貸借対照表では売掛金から差し引いて表示する。',備品減価償却累計額:'備品の価値が下がった分の合計。貸方（右）に書く。貸借対照表では備品から差し引いて表示する。',仕入:'三分法では、仕入は費用。決算で売れ残りを除いたものが「売上原価」になる。',繰越商品:'売れ残っている商品＝資産。',前払家賃:'先に払った、まだ使っていない分の家賃＝あとでサービスを受ける権利なので資産。',前受金:'先にもらったお金＝あとで商品をわたす義務なので負債。'};
+const SPECIAL={前払金:'商品を受け取る前に払った代金＝あとで商品を受け取れる権利なので資産。',未収金:'商品以外の物を売って、まだもらっていないお金＝資産。',貸倒引当金:'資産（売掛金など）を減らす見積もり。精算表や試算表では貸方（右）に書く。貸借対照表では売掛金から差し引いて表示する。',備品減価償却累計額:'備品の価値が下がった分の合計。貸方（右）に書く。貸借対照表では備品から差し引いて表示する。',仕入:'三分法では、仕入は費用。決算で売れ残りを除いたものが「売上原価」になる。',繰越商品:'売れ残っている商品＝資産。',前払家賃:'先に払った、まだ使っていない分の家賃＝あとでサービスを受ける権利なので資産。',前受金:'先にもらったお金＝あとで商品をわたす義務なので負債。'};
 let C={q:null,wrong:false,deck:[]};
 function newCls(){if(!C.deck.length)C.deck=CLS.slice().sort(()=>Math.random()-.5);C.q=C.deck.pop();C.wrong=false;draw1()}
 function draw1(){const[a]=C.q;
@@ -305,11 +313,11 @@ const KATA={
    {q:`貸倒引当金は、もう ${fmt(e0)}円 残っている。いくら足す？`,ch:[fmt(add),fmt(need),fmt(need+e0)],sw:`貸倒引当金繰入 ${fmt(add)} ／ 貸倒引当金 ${fmt(add)}`,ex:`必要なのは ${fmt(need)}。もう ${fmt(e0)} あるので、足りない ${fmt(add)} だけ足す（差額補充法）。足した分は今年の費用（貸倒引当金繰入）。`,hint:`箱にもう ${fmt(e0)} 入っている。${fmt(need)} にするには、あといくら？`},
    {q:`貸借対照表では、売掛金はいくらと表示する？`,ch:[`${fmt(u)}から${fmt(need)}を引いて ${fmt(u-need)}`,`${fmt(u)}（引当金は右側に負債として書く）`,`${fmt(u)}から${fmt(add)}を引いて ${fmt(u-add)}`],sw:'',ex:`貸倒引当金は借金ではない。売掛金から、年末の引当金 ${fmt(need)} を引いて表示する。`,hint:'引くのは、足した額ではなく、年末にある引当金の合計。'}]}},
   words:['売掛金','貸倒引当金','貸倒引当金繰入','差額補充法']},
- genka:{n:'減価償却（取得原価でわる・直接法と間接法）',gen(){const n=ri(4,10),y=ri(1,Math.min(4,n-1));const per=ri(5,15)*10000;const p=per*n;const book=p-per*y;const direct=Math.random()<.5;return{qs:[
+ genka:{get n(){return MODE==='z'?'減価償却（取得原価でわる・直接法）':'減価償却（取得原価でわる・直接法と間接法）'},gen(){const n=ri(4,10),y=ri(1,Math.min(4,n-1));const per=ri(5,15)*10000;const p=per*n;const book=p-per*y;const direct=MODE==='z'?true:Math.random()<.5;return{qs:[
    {q:`${y+1}年前に ${fmt(p)}円 で買った備品。耐用年数 ${n}年、残存価額 0、定額法。帳簿には今 ${fmt(book)}円 残っている（${direct?'直接法':'間接法'}）。今年の減価償却費は？`,ch:[`${fmt(p)}÷${n}＝${fmt(per)}`,`${fmt(book)}÷${n}＝${fmt(Math.round(book/n))}`,`${fmt(p)}×${n}＝${fmt(p*n)}`],sw:'',ex:`定額法は、買ったときの値段（取得原価）${fmt(p)} を ${n}年でわる。毎年同じ ${fmt(per)}。帳簿の残り ${fmt(book)} でわるのはまちがい。`,hint:'値下がりは、買ったときの値段（取得原価）で考える。'},
    {q:`${direct?'直接法':'間接法'}では、仕訳の貸方（右）は？`,ch:direct?['備品','備品減価償却累計額','現金']:['備品減価償却累計額','備品','現金'],sw:direct?`減価償却費 ${fmt(per)} ／ 備品 ${fmt(per)}`:`減価償却費 ${fmt(per)} ／ 備品減価償却累計額 ${fmt(per)}`,ex:direct?'直接法は、備品そのものを減らす。':'間接法は、備品は減らさず、累計額を貸方にたしていく。',hint:direct?'直接法は「直接」備品を減らす。':'間接法は、備品を直接は減らさない。'},
    {q:`決算整理のあと、備品の帳簿上の価値は？`,ch:[fmt(book-per),fmt(book),fmt(p)],sw:'',ex:direct?`直接法：備品 ${fmt(book)} − ${fmt(per)} ＝ ${fmt(book-per)}。`:`間接法：備品 ${fmt(p)} − 累計額 ${fmt(p-book+per)} ＝ ${fmt(book-per)}。`,hint:'今年の値下がり分だけ、さらに減る。'}]}},
-  words:['備品','減価償却費','取得原価','直接法','間接法','備品減価償却累計額']},
+  get words(){return MODE==='z'?['備品','減価償却費','取得原価','直接法']:['備品','減価償却費','取得原価','直接法','間接法','備品減価償却累計額']}},
  furikae:{n:'損益勘定への振替 → 資本金へ',gen(){const rv=ri(300,900,10)*10000,ex=rv-ri(10,60,1)*10000;const cap=ri(100,300,10)*10000;return{qs:[
    {q:`決算整理がおわった。今年だけの勘定（収益と費用）を「損益」に集める。損益の貸方（右）に集まるのは？`,ch:['収益（売上など）','費用（仕入・給料など）','資本金'],sw:`売上など ${fmt(rv)} ／ 損益 ${fmt(rv)}`,ex:'収益はもともと貸方（右）に残高がある。だから損益の右へ。費用は左へ。',hint:'収益の勘定は、もともと右側に残高がある。'},
    {q:`損益の右は ${fmt(rv)}、左は ${fmt(ex)}。この差 ${fmt(rv-ex)} は？`,ch:['当期純利益（もうけ）','当期純損失','計算まちがい'],sw:'',ex:'右（収益）が多い＝もうけが出た。',hint:'収益と費用、どちらが多い？'},
@@ -336,5 +344,15 @@ function ansK(btn,j){const t=KATA[KS.type],q=KS.set.qs[KS.qi];
   document.getElementById('fk').innerHTML=`<div class="fb ok">${KS.wrong?'':'<b style="color:#2e7d32">1回で正解！</b><br>'}${q.ex}${q.sw?`<div class="sw">仕訳　${q.sw}</div>`:''}</div><button class="big" onclick="${last?`startK('${KS.type}')`:'KS.qi++;KS.wrong=false;drawK()'}">${last?'もう1セット（数字が変わる）▶':'次へ ▶'}</button>`}
  else{btn.classList.add('ng');btn.disabled=true;KS.wrong=true;document.getElementById('fk').innerHTML=`<div class="fb ng">💡 ${q.hint}</div>`}}
 
+
+// ===== 検定の切りかえ =====
+let MODE='z';try{MODE=localStorage.getItem('boki_sonogo_mode')||''}catch(e){}
+function applyMode(){ADJ=MODE==='n'?ADJ_N:ADJ_Z;CLS=MODE==='n'?CLS_ALL:CLS_ALL.filter(x=>!Z_OUT.includes(x[0]));C.deck=[];C.q=null;
+ W={phase:'adj',ai:0,aAns:false,ri:0,put:{},wrong:false,profitDone:false};KS.type=null;
+ document.getElementById('modeName').textContent=MODE==='n'?'日商簿記3級':'全商簿記3級';try{localStorage.setItem('boki_sonogo_mode',MODE)}catch(e){}}
+function pickMode(m){MODE=m;applyMode();document.getElementById('modeBox').classList.remove('on');tab(document.querySelector('.tabs button.on')?[...document.querySelectorAll('.tabs button')].findIndex(b=>b.classList.contains('on')):0)}
+function openMode(){document.getElementById('modeBox').classList.add('on')}
+
+if(!MODE){MODE='z';applyMode();openMode()}else applyMode();
 draw0();
 </script></body></html>
