@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>論理表現 学年末対策</title>
+<style>
+:root{--ink:#1d2a33;--sub:#5d6c76;--line:#d9e0e3;--bg:#f3f6f6;--card:#fff;--main:#0b6b5c;--soft:#e1f0ec;--ok:#0a7a3d;--ng:#b3261e;--mark:#ffe9a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+header h1{font-size:16px;margin:0;flex:1;line-height:1.3}header button{background:transparent;color:#fff;border:1px solid #ffffff88;border-radius:20px;min-width:44px;height:44px;font-size:16px;padding:0 12px}
+main{max-width:680px;margin:auto;padding:14px 14px 60px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e39b00;outline-offset:1px}
+.row{display:flex;width:100%;text-align:left;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.row b{display:block}.row small,.sub{color:var(--sub);font-size:13px}.row>span:first-child{flex:1}
+.cnt{text-align:right;white-space:nowrap;font-weight:700;color:var(--main)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--main)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px;width:100%}
+.pri{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.seg button{border:1px solid var(--line);background:#fff;border-radius:22px;min-height:44px;padding:6px 14px}.seg .on{background:var(--soft);border-color:var(--main);font-weight:700}
+h2{font-size:18px;margin:6px 0 10px}h3{font-size:15px;margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tag{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px}.tag b{color:var(--main)}
+.ja{font-size:17px;font-weight:600;margin:8px 0 12px}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:2}
+.gap{display:inline-block;min-width:64px;border-bottom:2px solid var(--main);height:1.2em;vertical-align:middle}
+.en input{font:inherit;font-size:19px;line-height:1.3;border:0;border-bottom:2px solid var(--main);background:var(--soft);border-radius:4px 4px 0 0;padding:3px 5px;margin:2px 3px;width:104px;text-align:center;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-family:Georgia,serif;font-size:19px;min-height:50px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}.chips button{font-family:Georgia,serif;font-size:18px;background:#fff;border:1px solid #9fb0b6;border-radius:10px;min-height:44px;padding:6px 12px}
+.line{border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:12px}.line button{background:var(--soft);border-color:var(--main)}
+.res{border-left:6px solid}.res.ok{border-color:var(--ok)}.res.ng{border-color:var(--ng)}.res h2{margin:0 0 6px}.ok h2{color:var(--ok)}.ng h2{color:var(--ng)}
+.ans{background:var(--mark);font-weight:700;padding:0 3px;border-radius:3px}
+.two{display:flex;gap:10px}.two>*{flex:1}
+input.txt{width:100%;font:inherit;font-size:16px;padding:11px;border:1px solid #9fb0b6;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{width:100%;font:inherit;font-size:16px;min-height:170px;border:1px solid #9fb0b6;border-radius:10px;padding:10px;color:var(--ink);background:#fff}
+.pt{padding:8px 0;border-bottom:1px solid var(--line)}.pt:last-child{border:0}.pt b{display:block;color:var(--main)}
+#paper{display:none}
+@media print{header,main{display:none!important}body{background:#fff}#paper{display:block;font-size:11pt;line-height:1.5}#paper h2{font-size:14pt;border-bottom:1px solid #000}#paper li{margin:0 0 8pt;break-inside:avoid}#paper .e{font-family:Georgia,serif;font-size:12pt}#paper .k{break-before:page}@page{margin:14mm}}
+</style></head><body>
+<header><button id="back" aria-label="戻る" hidden>← 戻る</button><h1 id="ttl"></h1><button id="help" aria-label="使い方">？</button></header>
+<main id="m"></main><div id="paper"></div>
+<script>
+function q(src,ja,en,ng,ex,o){return Object.assign({src,ja,en,ng,ex},o||{})}
+// q(出典, 日本語, 英文, まちがいの選択肢, 解説, 追加情報)
+// {}=答え  /=並べかえの区切り  ^より前と|より後は固定  a=書きかえ元 h=[ ]内の語 alt=別解
+const UNITS=[
+{id:"L21",sec:"学年末の範囲",name:"Lesson 21 比較1",sub:"as ～ as／比較級 + than（p.62・63）",
+pts:[["as + もとの形 + as B","「Bと同じくらい～」。間に入るのは、er のつかない形です。"],["not as ～ as B","「Bほど～ではない」。not は動詞のほうにつきます（don't get up as early as …）。"],["as many 名詞 as／as much 名詞 as","many と名詞は離しません。× books as many as　○ as many books as。数えられない名詞なら much。"],["倍数 + as ～ as B","twice／three times／one-fifth などは、最初の as のすぐ前に置きます。"],["比較級 + than B","長い語は more ～。less ～ than B は「Bほど～ない」で、less の後はもとの形です。"],["強める・差を言う","「ずっと」は much／far、「少し」は a little／a bit を比較級の前に。「3メートル」などの差も前に置くか、文の後ろに by ～ で置きます。"]],
+items:[
+q("p.62 例文1","トニーはあなたと同じくらいの背の高さです。","Tony/ is/ {as/ tall/ as}/ you.",["as taller as","so tall than"],"as + もとの形 + as。「同じくらい」なので taller にはしません。"),
+q("p.62 例文2","彼女は、お姉さんほど上手にテニスをしません。","She/ doesn't/ play tennis/ {as/ well/ as}/ her sister.",["as good as","as better as"],"「上手に」は動詞 play を説明するので、good ではなく well です。",{alt:["so well as"]}),
+q("p.62 例文3","私は兄と同じくらいの数の本を持っています。","I/ have/ {as many/ books}/ as/ my brother.",["books as many","as much books"],"many と books はひとかたまり。books は数えられるので many です。"),
+q("p.62 例文4","ロシアはブラジルの2倍の大きさです。","Russia/ is/ {twice/ as/ large/ as}/ Brazil.",["as twice large as","twice larger as"],"倍数は、最初の as のすぐ前です。"),
+q("p.62 例文5","ブラジルはアルゼンチンの3倍の大きさです。","Brazil/ is/ {three times/ as/ large}/ as/ Argentina.",["as three times large","three time as large"],"3倍以上は ～ times。times の s を忘れないように。"),
+q("p.62 例文6","あなたはジョンより背が高いです。","You/ are/ {taller/ than}/ John.",["more tall than","taller as"],"短い語は er をつけて、「～より」は than。"),
+q("p.62 例文7","母は父より注意深く運転します。","My mother/ drives/ {more/ carefully/ than}/ my father.",["more careful than","carefuller than"],"drive を説明するので副詞の carefully。長い語なので more をつけます。"),
+q("p.62 例文8","このドレスは、あのドレスほど高価ではありません。","This dress/ is/ {less/ expensive/ than}/ that one.",["less expensive as","least expensive than"],"less + もとの形 + than で「～ほど…ない」。"),
+q("p.62 例文8の書きかえ","このドレスは、あのドレスほど高価ではありません。","This dress/ is/ {not as/ expensive/ as}/ that one.",["not as expensive than","not more expensive as"],"less expensive than を not as ～ as で言いかえた形です。",{a:"This dress is less expensive than that one.",alt:["not so expensive as"]}),
+q("p.62 例文9","ジョンはトニーより背が高いということはありません。","John/ {isn't/ taller/ than}/ Tony.",["isn't tall than","isn't taller as"],"not + 比較級 + than。「より高い」を打ち消しています。"),
+q("p.62 例文10","彼女はお姉さん（妹さん）より2歳年上です。","She/ is/ {two years/ older/ than}/ her sister.",["older two years than","two years old than"],"差（two years）は比較級のすぐ前に置きます。"),
+q("p.62 例文10の書きかえ","彼女はお姉さん（妹さん）より2歳年上です。","She/ is/ older than/ her sister/ {by/ two years}.",["for two years","in two years"],"差を後ろに置くときは by。「～の差で」という意味です。",{a:"She is two years older than her sister."}),
+q("p.62 注意","トニーはジョンよりずっと背が高いです。","Tony/ is/ {much/ taller/ than}/ John.",["very taller than","more taller than"],"比較級を強めるのは much／far。very は使えません。",{alt:["far taller than","even taller than","still taller than"]}),
+q("p.62 注意","トニーはあなたより少し背が高いです。","Tony/ is/ {a little/ taller/ than}/ you.",["a few taller than","little tall than"],"「少し」は a little／a bit を比較級の前に。",{alt:["a bit taller than"]}),
+q("p.63 ❶1)","私の兄は母と同じくらいの背の高さです。","My brother/ is/ {as/ tall/ as}/ my mother.",["as tall","as taller as"],"後ろの as まで入れて、はじめて「～と同じくらい」になります。"),
+q("p.63 ❶2)","私は祖母ほど早く起きません。","I/ {don't/ get up/ as early}/ as/ my grandmother.",["get up not as early","don't get up as earlier"],"否定は動詞につけるので don't get up。"),
+q("p.63 ❶3)","ジムは私と同じくらいの数の本を持っています。","Jim/ has/ {as many/ books}/ as/ me.",["books as many","as much books"],"as many + 名詞 + as の順です。"),
+q("p.63 ❷1)","父はスズキさんほど忙しくありません。","My father/ is/ {not/ as}/ busy/ as/ Ms. Suzuki.",["as not","less as"],"「スズキさんのほうが忙しい」＝「父はスズキさんほど忙しくない」。",{a:"Ms. Suzuki is busier than my father.",alt:["not so"]}),
+q("p.63 ❷2)","テッドが海外旅行に使ったお金は、ナンシーの5分の1でした。","Ted/ spent/ {one-fifth/ as}/ much money/ traveling abroad/ {as}/ Nancy.",["five times as … as","one-fifth as … than"],"ナンシーがテッドの5倍なら、テッドはナンシーの5分の1。one-fifth はハイフンでつないで1語です。",{a:"Nancy spent five times more money traveling abroad than Ted."}),
+q("p.63 ❷3)","私の弟は、あなたの弟さんより5歳年下です。","My brother/ is/ younger than/ your brother/ {by/ five/ years}.",["for five years","by five year"],"差を後ろに置くときは by。years の s も忘れずに。",{a:"My brother is five years younger than your brother."}),
+q("p.63 ❸1)","この湖は私の家の近くのものよりも美しいです。","This lake/ is/ {more/ beautiful}/ than/ the one/ near my house.",["most beautiful","much beautiful"],"than があるので比較級。長い語なので more です。"),
+q("p.63 ❸2)","今日は昨日と同じくらいの量の宿題があります。","Today^ I/ have/ {as/ much}/ homework/ as/ yesterday.",["as many","so many"],"homework は数えられない名詞なので much です。"),
+q("p.63 ❸3)","ボブはケンよりも上手にピアノを弾きます。","Bob/ plays/ the piano/ {better/ than}/ Ken.",["well than","more well than"],"well の比較級は better です。"),
+q("p.63 ❸4)","この問題は環境の問題ほど重要ではありません。","This problem/ is/ {not/ as/ important}/ as/ that of/ the environment.",["as not important","not more important"],"not as ～ as。that は the problem のくり返しを避ける語です。",{alt:["not so important"]}),
+q("p.63 ❸5)","この問題はあの問題よりもずっと難しいです。","This problem/ is/ {much/ more/ difficult}/ than/ that one.",["very more difficult","much difficult more"],"「ずっと」は much／far を比較級の前に。",{alt:["far more difficult","a lot harder"]}),
+q("p.63 ❹1)","この腕時計は私の腕時計の5倍の値段です。","This watch/ is/ {five/ times/ as/ expensive/ as}| mine.",["as five times expensive as","five times expensive as as"],"倍数 → as → もとの形 → as の順です。"),
+q("p.63 ❹2)","この部屋はあの部屋ほど、会議には便利ではありません。","This room/ is/ {less/ convenient/ than}/ that one| for meetings.",["less convenient as","not convenient than"],"than があるので、not as ～ as ではなく less ～ than の形です。"),
+q("p.63 ❹3)","この穴は向こうの穴よりも3メートル深いです。","This hole/ is/ {three/ meters/ deeper/ than}| the one over there.",["deeper three meters than","three meters deep than"],"差（three meters）は比較級の前です。")
+]},
+{id:"L22",sec:"学年末の範囲",name:"Lesson 22 比較2",sub:"最上級／最上級の意味を表す文（p.64・65）",
+pts:[["最上級の後ろの in と of","in + 場所・範囲（in my school）、of + 同じ仲間の複数・数（of the three）。"],["the least ～","「最も～でない」。"],["the second + 最上級","「2番目に～」。second は the と最上級の間です。"],["one of the + 最上級 + 複数名詞","「最も～な…の1人（1つ）」。名詞の s を忘れやすい所です。"],["最上級の意味の言いかえ","No (other) 単数名詞 … as ～ as A ／ No (other) 単数名詞 … 比較級 than A ／ A … 比較級 than any other 単数名詞。"],["Nothing と anything else","Nothing … as ～ as A ／ Nothing … 比較級 than A ／ A … 比較級 than anything else。人なら Nobody[No one] と anybody[anyone] else。"]],
+items:[
+q("p.64 例文1","ジョンは家族の中でいちばん頭がいいです。","John/ is/ {the/ smartest/ in}/ his family.",["the smartest of","the smarter in"],"his family は「範囲」なので in です。"),
+q("p.64 例文2","彼は3人の少年の中でいちばん速く走れます。","He/ can run/ the/ {fastest/ of}/ the three boys.",["fastest in","faster of"],"the three boys は「同じ仲間の複数」なので of です。"),
+q("p.64 例文3","私は店でいちばん高価でない（安い）ドレスを選びました。","I/ chose/ {the least/ expensive}/ dress/ in the store.",["the less expensive","the most expensive"],"the least + もとの形で「最も～でない」。"),
+q("p.64 例文4","カナダは世界で2番目に大きい国です。","Canada/ is/ {the/ second/ largest}/ country/ in the world.",["second the largest","the two largest"],"the → second → 最上級の順です。"),
+q("p.64 例文5","彼は世界で最も有名な芸術家の1人です。","He/ is/ {one of/ the most/ famous/ artists}/ in the world.",["one of the most famous artist","one of most famous artists"],"「たくさんの中の1人」なので、artists と複数にします。"),
+q("p.64 注意","ニセコは断然いちばん人気のあるスキーリゾートです。","Niseko/ is/ {by far/ the most/ popular}/ ski resort.",["very the most popular","the by far popular"],"最上級を強めるときは by far／much を the の前に。"),
+q("p.64 例文6","世界にロシアほど大きい国はありません。","No country in the world/ is/ {as/ large/ as}/ Russia.",["as larger as","larger as"],"No + 単数名詞 … as + もとの形 + as A。",{alt:["so large as"]}),
+q("p.64 例文7","世界にロシアより大きい国はありません。","No country in the world/ is/ {larger/ than}/ Russia.",["large than","largest than"],"比較級 + than でも、同じ内容を言えます。"),
+q("p.64 例文8","ロシアは世界のほかのどの国よりも大きいです。","Russia/ is/ larger/ than/ {any/ other/ country}/ in the world.",["any other countries","all other country"],"any other の後は単数名詞です。"),
+q("p.64 例文9","光ほど速く進めるものはありません。","Nothing/ can travel/ {as/ fast/ as}/ light.",["as faster as","fast as as"],"Nothing … as ～ as A「Aほど～なものはない」。",{alt:["so fast as"]}),
+q("p.64 例文10","光より速く進めるものはありません。","Nothing/ can travel/ {faster/ than}/ light.",["fast than","more fast than"],"Nothing … 比較級 than A。"),
+q("p.64 例文11","光はほかの何よりも速く進めます。","Light/ can travel/ faster/ {than/ anything/ else}.",["than nothing else","than any else"],"anything else で「ほかの何か」。nothing ではありません。"),
+q("p.64 注意","兄ほど上手にギターを弾く人はいません。","{Nobody/ plays}/ the guitar/ as well as/ my brother.",["Nobody play","Anybody plays"],"Nobody は単数扱いなので plays。",{}),
+q("p.64 注意","兄はほかの誰よりも上手にギターを弾きます。","My brother/ plays/ the guitar/ {better/ than/ anybody/ else}.",["better than nobody else","well than anybody else"],"人のときは anybody[anyone] else。",{alt:["better than anyone else"]}),
+q("p.65 ❶1)","ジュディは私の学校でいちばん頭がいいです。","Judy/ is/ the/ {smartest}/ in/ my school.",["smarter","most smart"],"短い語は est。",{h:"smart"}),
+q("p.65 ❶2)","父は会社でいちばん忙しいです。","My father/ is/ the/ {busiest}/ in/ his office.",["busyest","most busy"],"y を i に変えて est。つづりに注意です。",{h:"busy"}),
+q("p.65 ❶3)","私は4人の女の子の中でいちばん速く泳げます。","I/ can swim/ the/ {fastest}/ of/ the four girls.",["most fast","faster"],"fast は副詞としても形が同じです。",{h:"fast"}),
+q("p.65 ❶4)","私の犬は全部の中でいちばん大きいです。","My dog/ is/ the/ {biggest}/ of/ them all.",["bigest","most big"],"g を重ねて biggest です。",{h:"big"}),
+q("p.65 ❶5)","ルミは私たちの学校でいちばん上手に歌を歌えます。","Rumi/ can sing/ songs/ the/ {best}/ in/ our school.",["most well","better"],"well → better → best。",{h:"well"}),
+q("p.65 ❶6)","テニスはこの国でいちばん人気があります。","Tennis/ is/ the/ {most/ popular}/ in/ this country.",["more popular","popularest"],"長い語は most をつけます。",{h:"popular"}),
+q("p.65 ❷1)","この本は図書館でいちばん古いです。","This book/ is/ the oldest/ {in}/ the library.",["of","than"],"the library は場所なので in。教科書では日本語に直す問題です。"),
+q("p.65 ❷2)","ケンは3人の中でいちばん早く起きます。","Ken/ gets up/ the earliest/ {of}/ the three.",["in","than"],"the three（3人）は仲間の数なので of。教科書では日本語に直す問題です。"),
+q("p.65 ❸1)","私はその店でいちばんカラフルでないTシャツを買いました。","I/ bought/ the/ {least/ colorful}/ T-shirt/ in the shop.",["less colorful","most colorful"],"「いちばん～でない」は the least。"),
+q("p.65 ❸2)","この店にはこれほど高い時計はありません。","No watch in this shop/ is/ {as/ expensive}/ as/ this.",["more expensive","as expensiver"],"後ろに as があるので、as + もとの形です。",{alt:["so expensive"]}),
+q("p.65 ❸3)","これは世界のほかのどのコンピューターよりも小さいです。","This/ is/ smaller/ than/ {any}/ other/ {computer}/ in the world.",["any … computers","all … computer"],"any other + 単数名詞です。"),
+q("p.65 ❸4)","カナほど上手に英語を話す生徒はいません。","{No/ student}/ speaks/ English/ {as/ well}/ as/ Kana.",["No students … as well","No student … as good"],"speaks に s があるので student は単数。「上手に」は well。",{alt:["No student so well"]}),
+q("p.65 ❸5)","毎日ジョギングすることは、彼女にとって何よりも大切です。","Jogging/ every day/ is/ more important/ {than/ anything/ else}| for her.",["than nothing else","than any other"],"「ほかの何よりも」は than anything else。"),
+q("p.65 ❹1)","ピカソは世界で最も有名な画家の1人です。","Picasso^/ is/ {one/ of/ the/ most/ famous/ artists}| in the world.",["one of the most famous artist","one of most the famous artists"],"one of the + 最上級 + 複数名詞。"),
+q("p.65 ❹2)","利根川は日本で2番目に長い川です。","The Tone River/ is/ {the/ second/ longest/ river}| in Japan.",["second the longest river","the longest second river"],"the → second → longest → river の順です。"),
+q("p.65 ❹3)","東京スカイツリーは日本のほかのどの建物よりも高いです。","Tokyo Sky Tree^/ is/ {higher/ than/ any/ other/ building}| in Japan.",["higher than other any building","higher than any other buildings"],"比較級 + than any other + 単数名詞。")
+]},
+{id:"P9",sec:"学年末の範囲",name:"Plus 9 比較",sub:"to を使う比較／no more than など（p.66・67）",
+pts:[["than ではなく to","superior to（優れている）／inferior to（劣っている）／senior to・junior to（地位が上・下）／prefer A to B（BよりAを好む）。"],["the + 比較級 + of the two","「2つのうち～なほう」。2つのうちの1つに決まるので the がつきます。"],["the をつけない最上級","同じ人・物の中で比べるとき（I'm happiest when …）。"],["no と not の区別","no more than ＝たったの（少ない気持ち）／no less than ＝～も（多い気持ち）／not more than ＝多くても（at most）／not less than ＝少なくとも（at least）。no には話し手の気持ち、not は範囲、と分けると覚えやすいです。"],["The 比較級 …, the 比較級 ～","「…すればするほど、ますます～」。どちらも the + 比較級を文の先頭へ出します。"],["not so much A as B","「AというよりはむしろB」＝ B rather than A ＝ more (of) B than A。AとBの順に注意。"]],
+items:[
+q("p.66 例文1","この車はほかの車より優れています。","This car/ is/ {superior/ to}/ the other cars.",["superior than","more superior than"],"superior は than ではなく to を使います。"),
+q("p.66 注意","私はクラシック音楽よりポップスのほうが好きです。","I/ {prefer}/ pop music/ {to}/ classical music.",["prefer … than","like … to"],"prefer A to B。先に言うほう（A）が好きなものです。"),
+q("p.66 例文2","私は2つの新型のうち、安いほうを選びました。","I/ chose/ {the/ cheaper}/ of/ the two new models.",["cheaper","the cheapest"],"2つのうちなので、最上級ではなく the + 比較級です。"),
+q("p.66 例文3","私は旅行の計画を立てているときがいちばん幸せです。","I'm/ {happiest}/ when/ I'm planning/ a trip.",["the happiest","happier"],"自分の中で比べているので the をつけません。"),
+q("p.66 例文4","できるだけ早く私に知らせてください。","Please/ let me know/ {as/ soon/ as/ possible}.",["as soon than possible","soon as possible as"],"as ～ as possible「できるだけ～」。"),
+q("p.66 解説4","彼らはできるだけ早く戦争を止めようとしました。","They/ tried to/ stop the war/ {as soon as/ they/ could}.",["as soon as they can","as soon they could"],"tried と過去なので、can ではなく could です。"),
+q("p.66 例文5","5千人もの人々がその運動に参加しました。","{As/ many/ as}/ five thousand people/ took part in/ the campaign.",["As much as","So many than"],"people は数えられるので many。「～もの」と多さを強めます。"),
+q("p.66 解説5","その旅行には千ドルもかかりました。","The trip/ cost me/ {as/ much/ as}/ one thousand dollars.",["as many as","as more as"],"お金は「量」と考えるので much です。"),
+q("p.66 例文6","彼は歌手というよりはむしろ俳優です。","He/ is/ {not/ so much}/ a singer/ {as}/ an actor.",["not so much … than","not as many … as"],"not so much A as B。言いたいのは後ろの B です。"),
+q("p.66 解説6","彼は歌手というよりはむしろ俳優です。","He/ is/ an actor/ {rather/ than}/ a singer.",["rather as","more as"],"not so much A as B ＝ B rather than A。順番が入れかわります。",{a:"He is not so much a singer as an actor."}),
+q("p.66 例文7","だんだん暑くなってきています。","It's/ getting/ {hotter/ and/ hotter}.",["hot and hot","more and more hotter"],"比較級 and 比較級。hot は t を重ねて hotter。"),
+q("p.66 例文8","高く登れば登るほど、景色はますます美しくなります。","{The/ higher}/ you go/,/ {the/ more/ beautiful}/ the view/ becomes.",["The high … the more beautiful","The higher … the beautiful more"],"more と beautiful は離さずに、いっしょに前へ出します。"),
+q("p.66 例文9","トムは多くても10ドルしか持っていません。","Tom/ has/ {not/ more/ than}/ 10 dollars.",["not less than","no less than"],"not more than ＝ at most（多くても）。"),
+q("p.66 例文10","トムは少なくとも10ドルは持っています。","Tom/ has/ {not/ less/ than}/ 10 dollars.",["not more than","no more than"],"not less than ＝ at least（少なくとも）。"),
+q("p.66 例文11","トムはたったの10ドルしか持っていません。","Tom/ has/ {no/ more/ than}/ 10 dollars.",["no less than","not less than"],"no more than ＝ only。少ないという気持ちです。"),
+q("p.66 例文12","トムは10ドルも持っています。","Tom/ has/ {no/ less/ than}/ 10 dollars.",["no more than","not more than"],"no less than は、多いという気持ちです。"),
+q("p.66 例文13","そのコンピューターは私の手のひらほどの大きさしかありません。","The computer/ is/ {no/ bigger/ than}/ the palm/ of my hand.",["no big than","not big as"],"no + 比較級 + than B「Bと同じくらいの～しかない」。"),
+q("p.66 例文14","ネズミが鳥でないのと同様に、コウモリは鳥ではありません。","A bat/ is/ {no/ more}/ a bird/ {than}/ a rat is.",["no less … than","not much … as"],"A … no more ～ than B。than の後に not はありませんが、「Bも～でない」の意味です。"),
+q("p.67 ❶1)","このCDはほかのCDよりも優れています。","This CD/ is/ {superior/ to}/ the other CDs.",["superior than","superior as"],"superior の後は to です。"),
+q("p.67 ❶2)","その男の人は2つの家のうち古いほうに入って行きました。","The man/ entered/ {the/ older}/ of/ the two houses.",["older","the oldest"],"of the two があれば the + 比較級です。"),
+q("p.67 ❶3)","私たちはその選手を見たときに、いちばんわくわくしました。","We/ were/ {most/ excited}/ when/ we saw/ the player.",["the most excited","more excited"],"自分たちの中での比較なので the はつきません。"),
+q("p.67 ❷1)","私たちの野球チームには選手が6人しかいません。少なくともあと3人必要です。","Our baseball team/ has/ {no/ more/ than}/ six players.| We need at least another three members.",["no less than","not less than"],"「足りない」という流れなので、少ない気持ちの no more than。教科書で空いているのは more の部分です。"),
+q("p.67 ❷2)","もうすぐ大きな催しが開かれます。競技場には1万人もの人がいます。","A big event will be held soon.^ There are/ {no/ less/ than}/ ten thousand/ people/ in the stadium.",["no more than","not more than"],"「大きな催し」なので、多い気持ちの no less than。教科書で空いているのは less の部分です。"),
+q("p.67 ❷3)","リサとジョンが学園祭に来ます。チケットが少なくとも2枚必要です。","Lisa and John will come to our school festival.^ I/ need/ {not/ less/ than}/ two tickets.",["not more than","no more than"],"2人来るので「少なくとも2枚」＝ not less than。教科書で空いているのは less の部分です。"),
+q("p.67 ❷4)","駅から私の家までは、長くても15分です。便利です。","It/ takes/ {not/ more/ than}/ fifteen minutes/ from the station to my house.| It's convenient.",["not less than","no less than"],"「便利」なので「多くても15分」＝ not more than。教科書で空いているのは more の部分です。"),
+q("p.67 ❸1)","彼らはテレビよりラジオのほうが好きです。","They/ prefer/ radio/ {to}/ TV.",["than","as"],"like A better than B ＝ prefer A to B。",{a:"They like radio better than TV."}),
+q("p.67 ❸2)","私はできるだけ速く泳ごうとしました。","I/ tried/ to swim/ as fast as/ {possible}.",["can","possibly"],"as ～ as S can ＝ as ～ as possible。",{a:"I tried to swim as fast as I could."}),
+q("p.67 ❸3)","彼は弁護士というよりはむしろテレビタレントです。","He/ is/ a TV personality/ {rather/ than}/ a lawyer.",["rather as","less than"],"not so much A as B ＝ B rather than A。",{a:"He is not so much a lawyer as a TV personality.",alt:["more than"]}),
+q("p.67 ❸4)","教室には少なくとも50人の生徒がいます。","There are/ {not/ less}/ than/ 50 students/ in the classroom.",["no more","not more"],"at least ＝ not less than。",{a:"There are at least 50 students in the classroom.",alt:["not fewer"]}),
+q("p.67 ❹1)","私の英語は彼女の英語よりも劣っています。","My/ English/ is/ {inferior/ to}/ hers.",["inferior than","superior to"],"inferior to「～より劣っている」。"),
+q("p.67 ❹2)","人は年を取れば取るほど、ますます多くのことを知るものです。","{The/ older}/ you/ become/,/ {the/ more}/ you/ know.",["The old … the more","The older … the most"],"The + 比較級 + S V, the + 比較級 + S V。"),
+q("p.67 ❹3)","今日、ますます多くの人々がインターネットを使うようになっています。","Today^/ {more/ and/ more}/ people/ are/ beginning/ to/ use/ the Internet.",["many and many","much and more"],"「ますます多くの」は more and more。")
+]},
+{id:"L23",sec:"学年末の範囲",name:"Lesson 23 仮定法1",sub:"仮定法過去／仮定法過去完了（p.68・69）",
+pts:[["直説法と仮定法","実際に起こりうることは、ふつうの形（If it rains tomorrow, I will …）。現実とちがう想像は、時制を1つ過去にずらします。"],["仮定法過去（今の想像）","If + 過去形, S + would／could／might + 動詞の原形。be動詞は were（口語では was も）。"],["仮定法過去完了（過去の想像）","If + had + 過去分詞, S + would／could／might + have + 過去分詞。"],["if と後ろで時がちがう","「もし（あの時）～だったら、（今）…だろう」は、If + had + 過去分詞, S + would + 動詞の原形。now がヒントです。"]],
+items:[
+q("p.68 例文1","もし明日雨が降れば、私は家にいます。","If it/ {rains}/ tomorrow,/ I/ {will stay}/ home.",["rained … would stay","will rain … will stay"],"明日は本当に降るかもしれないので、ふつうの形。if の中は未来でも現在形です。"),
+q("p.68 例文2","もし海の近くに住んでいたら、毎日泳ぎに行けるのに。","If I/ {lived}/ near the sea,/ I/ {could go}/ swimming/ every day.",["live … can go","had lived … could go"],"今の現実とちがう想像なので、過去形にずらします。"),
+q("p.68 例文3","もし私がひまなら、あなたと一緒に行けるのに。","If I/ {were}/ free,/ I/ {could go}/ with you.",["am … can go","had been … could go"],"仮定法では I でも were が基本です。"),
+q("p.68 例文4","もし彼の電話番号を知っていたら、彼に電話するのに。","If I/ {knew}/ his phone number,/ I/ {would call}/ him.",["know … will call","had known … would call"],"今のことなので仮定法過去です。"),
+q("p.68 例文5","もし（あの時）彼の電話番号を知っていたら、彼に電話したのに。","If I/ {had known}/ his phone number,/ I/ {would have called}/ him.",["knew … would call","had known … would call"],"過去のことなので、had + 過去分詞 と would have + 過去分詞。"),
+q("p.68 例文6","もし（あの時）彼がチームに入っていたら、今ごろスターだろうに。","If he/ {had joined}/ the team,/ he/ {would be}/ a star/ now.",["joined … would have been","had joined … would have been"],"if は過去、後ろは今（now）。時がずれる形です。"),
+q("p.69 ❶1)","もし明日あなたが来れば、その話をします。","If you/ {come}/ tomorrow,/ I will talk/ about the story.",["came","will come"],"後ろが will なので、ふつうの条件。if の中は現在形です。"),
+q("p.69 ❶2)","もしコンピューターを持っていたら、ジョンにメールを送れるのに。","If I/ {had}/ a computer,/ I could send/ John/ an email.",["have","had had"],"後ろが could send なので仮定法過去です。"),
+q("p.69 ❶3)","もし今夜寒くなれば、このあたりは雪が降るでしょう。","If it/ {gets}/ cold tonight,/ it will snow/ around here.",["got","will get"],"後ろが will なので、ふつうの条件です。"),
+q("p.69 ❶4)","もしロンドンに住んでいたら、サッカーの試合を見に行くのに。","If we/ {lived}/ in London,/ we would go/ to see/ the soccer games.",["live","had lived"],"後ろが would go なので仮定法過去です。"),
+q("p.69 ❷1)","もし元気なら、彼らと公園に行くのに。","If I were fine,^/ I/ {would go}/ to the park/ with them.",["went","will go"],"if に were があるので、後ろは would + 動詞の原形。教科書では日本語に直す問題です。"),
+q("p.69 ❷2)","もしリカにもう一度チャンスがあったら、彼女は何をするだろうか。","If Rika had another chance,^/ what/ {would}/ she do?",["will","would have"],"had another chance は今の想像。教科書では日本語に直す問題です。"),
+q("p.69 ❷3)","もしその事実を知っていたら、昨夜ジョンに話したのに。","If I had known the fact,^/ I/ {would have told}/ it/ to John/ last night.",["would tell","had told"],"last night（過去）なので would have + 過去分詞。教科書では日本語に直す問題です。"),
+q("p.69 ❷4)","もしベンがもっと一生懸命勉強していたら、今この問題に答えられるのに。","If Ben had studied harder,^/ he/ {could answer}/ this question/ now.",["could have answered","can answer"],"now があるので、後ろは今のこと。教科書では日本語に直す問題です。"),
+q("p.69 ❸1)","もし次の日曜日、することがなければ、私はピアノを弾きます。","If I have nothing to do next Sunday,^/ I/ {will/ play}/ the piano.",["would play","played"],"have（現在形）なので、実際にありうる条件。will です。"),
+q("p.69 ❸2)","もっとお腹が空いていれば、そのレストランに行くのに。","If I were hungrier,^/ I/ {would/ go}/ to the restaurant.",["will go","went"],"were があるので仮定法過去です。",{alt:["could go"]}),
+q("p.69 ❸3)","もし100万円当たったら、どうしますか。","{What}/ {would}/ you/ {do}/ if you won/ one million yen?",["What … will … do","What … did … do"],"won（過去形）の想像なので would。",{}),
+q("p.69 ❸4)","ジムがその話を信じたなら、彼はミキに手紙を書いたのに。","If Jim had believed the story,^/ he/ {would/ have/ written}/ to Miki.",["would write","had written"],"過去の想像なので would have + 過去分詞。"),
+q("p.69 ❸5)","10年前にギターを始めていたなら、今ごろアンは上手に弾くことができるだろうに。","If Ann had started playing the guitar ten years ago,^/ she/ {could/ play}/ it/ well/ now.",["could have played","can play"],"now があるので、後ろは今。could + 動詞の原形です。"),
+q("p.69 ❹1)","地図を持っていれば、彼の家に行くことができるのに。","If I^/ {had}/ a map/,/ I/ {could/ get}/ to| his house.",["have … can get","had had … could get"],"今の想像なので had と could get。"),
+q("p.69 ❹2)","リサが家にいたなら、彼はその本を渡すことができたのに。","If Lisa^/ {had/ been}/ at/ home/,/ he/ {could/ have/ given}| her the book.",["was … could give","had been … could give"],"過去の想像。had been と could have given です。"),
+q("p.69 ❹3)","トムはその帽子を買っていたなら、今ごろそれをかぶっているだろうに。","If Tom^/ {had/ bought}/ the cap/,/ he/ {would/ wear}/ it| now.",["bought … would have worn","had bought … would have worn"],"買ったのは過去、かぶるのは今（now）です。")
+]},
+{id:"L24",sec:"学年末の範囲",name:"Lesson 24 仮定法2",sub:"were to／should／wish／as if（p.70・71）",
+pts:[["If S were to + 動詞の原形","「仮に～するとしたら」。起こりそうもないことから、ありうることまで使えます。後ろは would など。"],["If S should + 動詞の原形","「万一～すれば」。後ろは would も will も、命令文も使えます。"],["I wish + 過去形","「～であればいいのに」（今）。I wish + had + 過去分詞 は「～だったらよかったのに」（過去）。"],["as if + 過去形","「まるで～のように」（今）。as if + had + 過去分詞 は「まるで～したかのように」。as though でも同じです。"]],
+items:[
+q("p.70 例文1","仮にあなたが本を書くとしたら、それは何についての本になりますか。","If you/ {were to}/ write/ a book,/ what/ {would}/ it be/ about?",["are to … will","had … would have"],"If S were to + 動詞の原形, … would …。"),
+q("p.70 例文2","万一彼の気が変わったら、私たちに知らせてくれるでしょう。","If he/ {should}/ change/ his mind,/ he/ {would let}/ us know.",["shall … will let","should … would have let"],"「万一」は should。"),
+q("p.70 例文3","彼の電話番号を知っていればなあ。","I wish^/ I/ {knew}/ his phone number.",["know","will know"],"I wish の後は、今のことでも過去形にずらします。"),
+q("p.70 注意","もっと勉強しておけばよかったなあ。","I wish^/ I/ {had studied}/ more.",["studied","have studied"],"過去のことなので had + 過去分詞。"),
+q("p.70 例文4","彼はまるで私を小さな子どものように扱います。","He/ treats/ me/ {as if/ I/ were}/ a little child.",["as if I am","even if I were"],"as if の後は過去形にずらします。I でも were。",{alt:["as though I were"]}),
+q("p.70 注意","まるでひどい悪夢を見たかのような気分です。","I/ feel/ as if/ I/ {had had}/ a horrible nightmare.",["had","have had"],"「見たかのように」と前のことなので had + 過去分詞。"),
+q("p.71 ❶1)","仮に外国に住むとしたら、どこに住みますか。","If you/ {were to}/ live/ in a foreign country,| where would you live?",["are to","will"],"後ろが would なので were to。"),
+q("p.71 ❶2)","万一、彼が来れば、私たちは楽しい時を過ごせるでしょう。","If he/ {should}/ come,| we could have a good time.",["shall","will"],"「万一」は should。"),
+q("p.71 ❶3)","彼が私の友達ならなあ。","I wish^/ he/ {were}/ my friend.",["is","will be"],"I wish の後は過去形。be動詞は were です。"),
+q("p.71 ❷1)","仮にあなたがそのレストランに行くとしたら、何を食べますか。","If you^/ {were/ to/ go}| to the restaurant, what would you eat?",["are to go","were going"],"[ be ] を使うので were to go。",{h:"be"}),
+q("p.71 ❷2)","万一、ビルが遅刻すれば、彼は私たちに電話をしてくるでしょう。","If Bill^/ {should/ be}| late, he would call us.",["should is","will be"],"should の後は動詞の原形 be。",{h:"should"}),
+q("p.71 ❷3)","地図を持っていればなあ。","I wish^/ {I/ had}| a map.",["I have","I had had"],"今のことなので had（過去形）。",{h:"have"}),
+q("p.71 ❷4)","彼はまるで彼女のことをよく知っているかのように話します。","He talks^/ {as/ if/ he/ knew}| her well.",["as if he knows","as if he had known"],"as if の後は過去形 knew。",{h:"know",alt:["as though he knew"]}),
+q("p.71 ❸1)","仮にあなたが写真を撮るとしたら、どこで撮りますか。","If you/ {were/ to}/ take pictures,/ where/ {would}/ you take them?",["are to … will","should … will"],"were to と would の組み合わせです。"),
+q("p.71 ❸2)","万一、図書館へ行くならば、彼女は自転車で行くでしょう。","If she/ {should}/ go/ to the library,| she would go there by bike.",["shall","will"],"「万一」は should。"),
+q("p.71 ❸3)","彼女と話す時間があればなあ。","I/ {wish}/ I/ {had}/ time/ to talk/ with her.",["hope … had","wish … have"],"I wish + 過去形。hope は仮定法には使いません。"),
+q("p.71 ❸4)","ケンはまるで中国人のように中国語を話します。","Ken/ speaks/ Chinese/ {as/ if}/ he/ {were}/ Chinese.",["as if … is","even if … were"],"as if + 過去形。",{alt:["as though were"]}),
+q("p.71 ❹1)","仮に彼の家に行くとしたら、どのようにして行きますか。","If we^/ {were/ to}/ go/ to/ his house/,/ how/ {would}| we go there?",["are to … will","should … would have"],"were to と would。how は後半の先頭です。"),
+q("p.71 ❹2)","万一、その機械を使うならば、あなたに使い方を尋ねます。","If I^/ {should}/ use/ the machine/,/ I/ {would}/ ask/ you| how to use it.",["shall … will","would … should"],"前半が should、後半が would です。"),
+q("p.71 ❹3)","彼はまるでプロの選手であるかのようにサッカーをします。","He/ plays/ soccer/ {as/ if/ he/ were}| a professional player.",["as if he is","if as he were"],"as if he were の順です。")
+]},
+{id:"P10",sec:"学年末の範囲",name:"Plus 10 仮定法",sub:"if の省略／without／otherwise など（p.72・73）",
+pts:[["if の省略","if を取ると、疑問文の順になります。Were I …／Had I been …／Should you …"],["if を使わない仮定","Without ～「～がなければ」、With ～「～があれば」、otherwise「そうでなければ」、In your place「あなたの立場なら」、主語や to 不定詞が「もし」を表すこともあります。"],["If it were not for ～","「もし～がなければ」（今）。過去なら If it had not been for ～。Without ～ と同じ意味です。"],["If only ～!","「～でさえあればなあ」。I wish より強い願いです。"],["It's time + 過去形","「もう～してよいころだ」。high をつけると「とっくに～する時間だ」。"]],
+items:[
+q("p.72 例文1","もし私がお金持ちなら、その車を買えるのに。","{Were/ I}/ rich,/ I/ could buy/ the car.",["I were","If were I"],"If I were rich の if を取ると Were I の順になります。"),
+q("p.72 例文2","もし（あの時）私がお金持ちだったら、その車を買ったのに。","{Had/ I/ been}/ rich,/ I/ would have bought/ the car.",["I had been","Have I been"],"If I had been の if を取ると Had I been。"),
+q("p.72 例文3","万一気が変わったら、私に知らせてください。","{Should/ you}/ change/ your mind,/ please/ let me know.",["You should","If should you"],"If you should の if を取ると Should you。"),
+q("p.72 例文4","あなたの助けがなければ、私はこの仕事ができないでしょう。","{Without}/ your help,/ I/ would not/ be able to/ do this job.",["With","Except"],"Without ～「～がなければ」。But for ～ も同じ意味です。"),
+q("p.72 参考","もう少しお金があれば、別のコートを買えるのに。","{With}/ a little more money,/ I/ could buy/ another coat.",["Without","For"],"With ～「～があれば」。"),
+q("p.72 例文5","私たちはジムをよく知っています。そうでなければ彼を信用しないでしょう。","We/ know/ Jim/ very well;/ {otherwise}/ we/ would not/ trust/ him.",["however","therefore"],"otherwise「そうでなければ」。"),
+q("p.72 例文6","もしあなたの立場なら、私も同じことをしたでしょう。","{In/ your/ place},/ I/ would have done/ the same thing.",["On your place","In you place"],"In your place ＝ If I had been in your place。"),
+q("p.72 例文7","正直な人なら、そんなことはしないでしょう。","An honest man/ {wouldn't/ do}/ such/ a thing.",["won't do","didn't do"],"主語が「もし～なら」を表しています。"),
+q("p.72 例文8","彼女が話すのを聞けば、東京出身だと思うでしょう。","{To/ hear}/ her/ speak/,/ you/ would think/ she was/ from Tokyo.",["Hearing to","To hearing"],"To 不定詞が「もし～すれば」を表しています。"),
+q("p.72 例文9","あなたの助けがなければ、私はこの仕事ができないでしょう。","{If/ it/ were/ not/ for}/ your help| , I would not be able to do this job.",["If it is not for","If it were not with"],"If it were not for ～ ＝ Without ～。"),
+q("p.72 参考","あなたの助けがなかったら、私はこの仕事ができなかったでしょう。","If it/ {had/ not/ been}/ for/ your help| , I would not have been able to do this job.",["were not","has not been"],"過去なら If it had not been for ～。"),
+q("p.72 例文10","お金持ちでさえあればなあ。","{If/ only}/ I/ were/ rich!",["Only if","If just"],"If only ～!「～でさえあればなあ」。"),
+q("p.72 例文11","もう寝てよいころですよ。","It's/ time/ you/ {went}/ to bed.",["go","have gone"],"It's time の後は過去形です。"),
+q("p.73 ❶1)","もし若かったら、あなたと一緒に行けたのに。","{Had}/ I been young,| I could have gone with you.",["Were","Should"],"後ろが could have gone なので Had I been。"),
+q("p.73 ❶2)","万一メアリーに会ったら、私の家に来るように伝えてください。","{Should}/ you meet Mary,| tell her to come to my house.",["Had","Were"],"後ろが命令文なので Should。"),
+q("p.73 ❶3)","もし問題が簡単なら、答えられるのに。","{Were}/ the question easy,| I could answer it.",["Had","Should"],"If the question were easy の if を取った形です。"),
+q("p.73 ❷1)","ケンは毎日ギターを練習します。そうでなければ彼は上手に弾けないでしょう。","Ken practices the guitar every day;^/ {otherwise}/ he/ {could}/ not/ play it well.",["however … could","otherwise … can"],"otherwise の後は仮定法なので could。",{alt:["otherwise would"]}),
+q("p.73 ❷2)","もしあなたの立場だったら、私は怒ったでしょう。","{Had/ I/ been/ you}| , I would have got angry.",["If I were you","Were I you"],"後ろが would have なので過去の想像。If I had been you の if を取って4語にします。"),
+q("p.73 ❷3)","アヤが話すのを聞くと、アメリカ人だと思ってしまうでしょう。","{To/ hear}/ Aya/ speak,/ you/ {would}/ think/ she was an American.",["Hearing … would","To hear … will"],"To 不定詞が「もし～すれば」。後ろは would。"),
+q("p.73 ❷4)","彼女が手伝ってさえくれていたらなあ。","{If/ only}/ she/ {had/ helped}/ me!",["If only … helped","Only if … had helped"],"過去のことなので If only + had + 過去分詞。"),
+q("p.73 ❸1)","もしポールが大学生だったら、フランス語を学べたのに。","If/ {Paul/ had/ been}/ a college student,| he could have learned French.",["Paul were","Paul has been"],"Had Paul been ＝ If Paul had been。",{a:"Had Paul been a college student, he could have learned French."}),
+q("p.73 ❸2)","この地図がなければ、私はこの建物にたどり着けないでしょう。","If/ {it/ were/ not}/ for/ this map,| I wouldn't be able to get to this building.",["it is not","it had not"],"Without ～ ＝ If it were not for ～。",{a:"Without this map, I wouldn't be able to get to this building."}),
+q("p.73 ❸3)","彼の声を聞けば、すぐに彼を思い出すでしょう。","If/ {you/ heard}/ his voice,| you would remember him soon.",["you hear","you had heard"],"To hear ～ ＝ If you heard ～。",{a:"To hear his voice, you would remember him soon."}),
+q("p.73 ❹1)","万一、雨が降れば、私たちは泳ぎに行かないでしょう。","{Should/ it/ rain}/,/ we/ would/ not/ go/ swimming.",["It should rain","Should rain it"],"If it should rain の if を取った形です。"),
+q("p.73 ❹2)","お腹の空いた男の人ならここにあるクッキーをすべて食べるでしょう。","{A/ hungry/ man}/ would/ eat/ all the/ cookies| here.",["A man hungry","Hungry a man"],"主語が「もし～なら」を表しています。"),
+q("p.73 ❹3)","とっくに起きる時間です。","It's/ {high/ time}/ you/ {got}/ up.",["time high … got","high time … get"],"It's high time + 過去形。")
+]},
+{id:"E1",sec:"学年末の範囲",name:"Extra 1 否定1",sub:"not／hardly・seldom・few・little／部分否定（p.74・75）",
+pts:[["not と no","not は動詞などを打ち消し、no は名詞につけて「1つも～ない」。"],["準否定語","hardly／scarcely「（程度が）ほとんど～ない」、seldom／rarely「（回数が）めったに～ない」。"],["few と little","few＋数えられる名詞、little＋数えられない名詞で「ほとんどない」。a few／a little は「少しある」。"],["部分否定と全否定","Not all ～「すべてが～というわけではない」、None of ～「誰も～ない」。"],["二重否定","never … without ～ing「…すれば必ず～する」、not unusual「よくあることだ」。"]],
+items:[
+q("p.74 例文1","姉は泳ぐのが好きではありません。","My sister/ {doesn't/ like}/ swimming.",["not likes","doesn't likes"],"doesn't の後は動詞の原形です。"),
+q("p.74 例文2","先生は私たちに教科書を開かないように言いました。","Our teacher/ told us/ {not/ to/ open}/ our textbooks.",["don't open","no to open"],"to 不定詞の否定は not を to の前に。"),
+q("p.74 例文3","ケイトは決して肉を食べません。","Kate/ {never/ eats}/ meat.",["never eat","doesn't never eat"],"never は一般動詞の前。eats の s も忘れずに。"),
+q("p.74 例文4","通りには車が1台もありません。","There are/ {no}/ cars/ on the street.",["not","any"],"名詞の前で「1つも～ない」は no。"),
+q("p.74 例文5","私は近所の人をほとんど知りません。","I/ {hardly}/ know/ my neighbors.",["hard","few"],"程度が「ほとんど～ない」は hardly。hard（一生懸命）と混同しないこと。",{alt:["scarcely"]}),
+q("p.74 例文6","最近はいとこにめったに会いません。","I/ {seldom}/ see/ my cousins/ these days.",["little","few"],"回数が「めったに～ない」は seldom。",{alt:["rarely"]}),
+q("p.74 例文7","私たちはこの町に友達がほとんどいません。","We/ have/ {few}/ friends/ in this town.",["little","a few"],"friends は数えられるので few。a がつくと「少しいる」になります。"),
+q("p.74 例文8","スピーチの準備をする時間がほとんどありません。","I/ have/ {little}/ time/ to prepare/ for the speech.",["few","a little"],"time は数えられないので little。"),
+q("p.74 注意","数分で戻ります。","I'll be back/ in/ {a few}/ minutes.",["few","a little"],"a few は「少しある」。"),
+q("p.74 例文10","彼ら全員がパーティーに招待されたわけではありません。","{Not/ all}/ of them/ were invited/ to the party.",["All not","None"],"Not all ～ は部分否定です。"),
+q("p.74 例文11","彼らの誰もパーティーに招待されませんでした。","{None}/ of them/ were invited/ to the party.",["Not all","No"],"None of ～ は全否定です。"),
+q("p.74 例文12","彼女は家を出る時は必ず携帯電話を持っていきます。","She/ {never}/ leaves home/ {without/ carrying}/ her cell phone.",["never … with carrying","always … without carry"],"never … without ～ing「…すれば必ず～する」。"),
+q("p.74 参考","子どもが高熱を出すのはよくあることです。","It's/ {not/ unusual}/ for children/ to have/ high fevers.",["not usual","unusual not"],"not unusual「よくあることだ」。"),
+q("p.75 ❶1)","私は自転車で学校に行きません。","I do/ {not}/ go/ to school/ by bike.",["no","nothing"],"do の後で動詞を打ち消すのは not。"),
+q("p.75 ❶2)","母は私に1人で公園に行かないように言いました。","My mother/ asked me/ {not to}/ go/ to the park/ alone.",["no to","don't"],"not to + 動詞の原形。"),
+q("p.75 ❶3)","ケンジは決して川で泳ぎません。","Kenji/ {never}/ swims/ in the river.",["not","no"],"swims（一般動詞）の前に置けるのは never。"),
+q("p.75 ❶4)","私の庭には木が1本もありません。","There are/ {no}/ trees/ in my garden.",["not","none"],"名詞の前は no。"),
+q("p.75 ❷1)","父はめったに夕食を作りません。","My father/ {seldom}/ cooks/ dinner.",["hardly","little"],"回数なので seldom。"),
+q("p.75 ❷2)","放課後、教室にはほとんど生徒がいませんでした。","There were/ {few}/ students/ in the classroom/ after school.",["little","seldom"],"students は数えられるので few。"),
+q("p.75 ❷3)","彼らは昼食を食べる時間がほとんどありませんでした。","They/ had/ {little}/ time/ to eat lunch.",["few","hardly"],"time は数えられないので little。"),
+q("p.75 ❷4)","彼は疲れていたので、ほとんど走ることができませんでした。","Because he was tired,^/ he/ could/ {hardly}/ run.",["seldom","little"],"程度なので hardly。"),
+q("p.75 ❸1)","子どもたち全員がケーキを食べたわけではありませんでした。","{Not/ all}/ of the children/ ate/ the cake.",["All not","No"],"部分否定は Not all。"),
+q("p.75 ❸2)","私の友達の誰も、その事実を知りませんでした。","{None/ of}/ my friends/ knew/ the fact.",["Not all","No one"],"全否定は None of。"),
+q("p.75 ❸3)","彼が彼女を訪れる時は必ず花を買います。","He/ {never}/ visits her/ {without}/ buying flowers.",["always … without","never … with"],"never … without ～ing。"),
+q("p.75 ❸4)","ケイトがテストで間違いをするのはよくあることです。","It's/ {not/ unusual}/ for Kate/ to make mistakes/ in a test.",["not usual","no unusual"],"not unusual「よくあることだ」。"),
+q("p.75 ❹1)","グリーンさんはジュディーにその箱を開けないように言いました。","Ms. Green/ told/ Judy/ {not/ to/ open}/ the box.",["to not open","not open to"],"told + 人 + not to + 動詞の原形。"),
+q("p.75 ❹2)","この辺りでは、6月にはめったに太陽が見られません。","We/ can/ {seldom/ see}/ the sun/ in/ June| around this region.",["see seldom","seldom can see"],"seldom は can と動詞の間です。"),
+q("p.75 ❹3)","彼女は駅へ行く時、必ずバスに乗ります。","She/ {never/ goes}/ to/ the station/ {without/ taking}| a bus.",["always goes … without taking","never goes … with taking"],"never … without ～ing。")
+]},
+{id:"E2",sec:"学年末の範囲",name:"Extra 2 否定2",sub:"not の位置／not until／anything but など（p.76・77）",
+pts:[["not の位置","「～ではないと思う」は I don't think …。hope の場合は that の中を打ち消します（I hope … won't …）。"],["It won't be long before ～","「まもなく～するだろう」。"],["not … until ～","「～して初めて…する」。It was not until ～ that … の形も大切です。"],["no longer／nothing but","no longer「もはや～ない」、nothing but ～「ただの～」、do nothing but + 動詞の原形「～してばかりいる」。"],["否定語のない否定","anything but／far from「決して～でない」、the last person「決して～しない人」、fail to「～し損なう」。"]],
+items:[
+q("p.76 例文1","両親は賛成しないと思います。","I/ {don't/ think}/ my parents/ {will/ agree}.",["think … won't agree","don't think … won't agree"],"think の文は、前の動詞を打ち消します。"),
+q("p.76 例文2","先生が気を悪くしないといいなと思います。","I/ hope/ our teacher/ {won't/ be}/ offended.",["will not","doesn't"],"hope の文は、that の中を打ち消します。"),
+q("p.76 例文3","まもなくあなたの夢はかなうでしょう。","It/ {won't/ be/ long/ before}/ your dream/ comes true.",["won't be long after","will be long before"],"It won't be long before ～「まもなく～」。"),
+q("p.76 例文4","彼は40歳になって初めて海外に行きました。","He/ {didn't}/ go abroad/ {until}/ he was 40.",["went … until","didn't … since"],"not … until ～「～して初めて…」。"),
+q("p.76 解説4","彼は40歳になって初めて海外に行きました。","{It/ was/ not/ until}/ he was 40/ {that}/ he went abroad.",["It was until … that","It was not until … when"],"It was not until ～ that … の形です。",{a:"He didn't go abroad until he was 40."}),
+q("p.76 例文5","彼女はもはやここで働いていません。","She/ {no/ longer}/ works/ here.",["not longer","no more longer"],"no longer「もはや～ない」。"),
+q("p.76 例文6","彼はただのうそつきです。","He/ is/ {nothing/ but}/ a liar.",["anything but","not but"],"nothing but ～「ただの～」。"),
+q("p.76 例文7","彼は批判してばかりいます。","He/ {does/ nothing/ but/ criticize}.",["does nothing but criticizes","does anything but criticize"],"but の後は動詞の原形です。"),
+q("p.76 例文8","彼女の人生は決して楽ではありませんでした。","Her life/ was/ {anything/ but}/ easy.",["nothing but","not but"],"anything but「決して～でない」。nothing but と逆の意味です。"),
+q("p.76 例文9","彼の体調は決して万全ではありません。","His physical condition/ is/ {far/ from}/ perfect.",["far away","far of"],"far from「決して～でない」。"),
+q("p.76 例文10","彼は決してうそをつかない人です。","He/ is/ {the/ last/ person}/ who/ would tell/ a lie.",["the first person","a last person"],"the last person「決して～しない人」。"),
+q("p.76 例文11","彼女は観客によい印象を与えられませんでした。","She/ {failed/ to/ make}/ a good impression/ on the audience.",["failed making","failed to making"],"fail to + 動詞の原形「～し損なう」。"),
+q("p.77 ❶1)","私はアメリカへ行って初めて英語を話しました。","I/ {didn't}/ speak English/ {until}/ I went to the U.S.",["don't … until","didn't … since"],"not … until ～。"),
+q("p.77 ❶2)","マイクはもはや日本に住んでいません。","Mike/ {no/ longer}/ lives/ in Japan.",["not longer","no more"],"no longer。"),
+q("p.77 ❶3)","彼女はただお金のことだけを考えています。","She/ thinks of/ {nothing/ but}/ money.",["anything but","nothing and"],"nothing but「～だけ」。"),
+q("p.77 ❶4)","ケイはスマートフォンでゲームばかりしています。","Kei/ {does}/ nothing/ {but}/ play games/ on her smartphone.",["is … but","does … and"],"do nothing but + 動詞の原形。"),
+q("p.77 ❷1)","その物語は決して幸せなものではありませんでした。","The story/ was/ {anything}/ but/ happy.",["far","nothing"],"anything but「決して～でない」。"),
+q("p.77 ❷2)","私はほかの生徒の前でよいスピーチをし損なうことがよくあります。","I/ often/ {fail}/ to make/ a good speech/ in front of other students.",["last","anything"],"fail to「～し損なう」。"),
+q("p.77 ❷3)","スミスさんは、競技場で会うとは思ってもみなかった人です。","Mr. Smith/ is/ the/ {last}/ person/ I expected/ to see/ in the stadium.",["first","far"],"the last person「最も～しそうにない人」。"),
+q("p.77 ❷4)","あなたの問題は決して重要ではありません。","Your problem/ is/ {far}/ from/ important.",["anything","last"],"far from「決して～でない」。"),
+q("p.77 ❸1)","メグはその本を読んで初めてその話を知りました。","It was/ {not/ until}/ Meg read the book/ {that}/ she knew the story.",["until not … that","not until … when"],"It was not until ～ that …。",{a:"Meg didn't know the story until she read the book."}),
+q("p.77 ❸2)","父はいつもコーヒーばかり飲んでいます。","My father/ {does/ nothing}/ but/ drink coffee.",["is nothing","does anything"],"do nothing but + 動詞の原形。",{a:"My father always drinks coffee."}),
+q("p.77 ❸3)","キタノさんは決してひまではありません。","Ms. Kitano/ {is/ anything}/ but/ free.",["is nothing","does anything"],"very busy ＝ anything but free。",{a:"Ms. Kitano is very busy."}),
+q("p.77 ❸4)","スピーチをする時は、必ず聴衆を見なさい。","Never/ {fail/ to}/ look at/ the audience/ when you make a speech.",["fail of","failed to"],"Be sure to ～ ＝ Never fail to ～。",{a:"Be sure to look at the audience when you make a speech.",alt:["forget to"]}),
+q("p.77 ❹1)","私たちは、彼はその犬の世話をしなかったと思います。","We/ {don't/ think}/ he/ took care/ of/ the dog.",["think","didn't think"],"think の文は、前の動詞を打ち消します。"),
+q("p.77 ❹2)","試合はまもなく始まるでしょう。","It/ {won't/ be/ long/ before}/ the game/ starts.",["won't be before long","will be long before"],"It won't be long before ～。"),
+q("p.77 ❹3)","その女の子は彼が決して忘れられない人です。","The girl/ is/ {the/ last/ person}/ he/ can/ forget.",["the person last","a last person"],"the last person + 文「決して～しない人」。")
+]},
+{id:"E3",sec:"学年末の範囲",name:"Extra 3 無生物主語・名詞構文",sub:"make／allow／prevent／take a rest など（p.78・79）",
+pts:[["無生物主語","物事が主語で「物事が人に～させる」。日本語では「～のおかげで」「～のせいで」と訳すと自然です。"],["よく出る形","make O do（～させる）、allow O to do（～できる）、prevent O from ～ing（～できない）、take O to ～（連れていく）、rob O of ～（奪う）、cost O ～（費やさせる）、tell O ～（伝える）、remind O of ～（思い出させる）。"],["名詞構文","take a rest（休む）、take a look at（見る）、have a talk（話す）、make a mistake（間違える）、give O a call（電話する）など。"],["名詞で言いかえ","She sings well. ＝ She is a good singer.／news that he had died ＝ news of his death。"]],
+items:[
+q("p.78 例文1","この写真を見ると、私は笑ってしまいます。","This picture/ {makes/ me/ laugh}.",["makes me to laugh","makes me laughing"],"make O + 動詞の原形。to はつけません。"),
+q("p.78 例文2","インターネットのおかげで、私たちは世界中の人とつながることができます。","The Internet/ {allows/ us/ to/ connect}/ with people/ all over the world.",["allows us connect","lets us to connect"],"allow O to + 動詞の原形。"),
+q("p.78 例文3","雨のせいで、私たちは浜辺に行けませんでした。","The rain/ {prevented/ us/ from/ going}/ to the beach.",["prevented us to go","prevented us of going"],"prevent O from ～ing。",{alt:["kept us from going","stopped us from going"]}),
+q("p.78 例文4","スクールバスで、子どもたちは学校へ行きます。","The school bus/ {takes/ children/ to}/ school.",["takes children for","brings children for"],"take O to ～「Oを～へ連れていく」。"),
+q("p.78 例文5","恐怖のあまり、彼は口がきけなくなりました。","The fear/ {robbed/ him/ of}/ speech.",["robbed him from","robbed of him"],"rob O of ～「Oから～を奪う」。"),
+q("p.78 例文6","その食事は50ドルかかりました。","The meal/ {cost/ us}/ 50 dollars.",["took us","cost to us"],"cost O ～「Oに～を費やさせる」。"),
+q("p.78 例文7","その地図を見れば、駅への行き方が分かります。","The map/ {tells/ you}/ how to get/ to the station.",["says you","tells to you"],"tell O ～「Oに～を伝える」。"),
+q("p.78 参考","この写真を見ると、子どものころを思い出します。","This picture/ {reminds/ me/ of}/ my childhood.",["reminds me to","remembers me of"],"remind O of ～「Oに～を思い出させる」。"),
+q("p.78 例文8","「休んだらどうですか」「分かりました」","“Why don't you^/ {take/ a rest}?| ” “All right.”",["make a rest","do a rest"],"take a rest「休む」。"),
+q("p.78 例文9","彼女は歌が上手です。","She/ is/ {a/ good/ singer}.",["a well singer","good a singer"],"She sings well. ＝ She is a good singer.",{a:"She sings well."}),
+q("p.78 例文10","私は彼が亡くなった知らせに衝撃を受けました。","I/ was shocked/ at/ the news/ {of/ his/ death}.",["of he died","that his death"],"news that he had died ＝ news of his death。",{a:"I was shocked at the news that he had died."}),
+q("p.78 例文11","列車の到着が遅れたことをおわびします。","We/ apologize for/ {the/ late/ arrival/ of}/ the train.",["the arrival late of","the late arriving of"],"the train arrived late → the late arrival of the train。"),
+q("p.79 ❶1)","1杯のお茶で、私は気分がよくなりました。","A cup of tea/ {made}/ me/ feel better.",["had","caused"],"make O + 動詞の原形。"),
+q("p.79 ❶2)","辞書のおかげで、私たちは言葉の意味を見つけられます。","Dictionaries/ allow us/ {to find}/ meanings of words.",["find","finding"],"allow O to + 動詞の原形。"),
+q("p.79 ❶3)","大雪のせいで、私たちは野球の試合ができませんでした。","The heavy snow/ prevented us/ {from}/ having the baseball game.",["of","to"],"prevent O from ～ing。"),
+q("p.79 ❶4)","あの飛行機に乗ればシドニーへ行けます。","That plane/ will take you/ {to}/ Sydney.",["for","at"],"take O to ～。"),
+q("p.79 ❶5)","たくさんの仕事のせいで、私は心の平穏を失いました。","A lot of work/ robbed me/ {of}/ peace of mind.",["from","to"],"rob O of ～。"),
+q("p.79 ❶6)","英語のレッスンは50ドルかかります。","The English lesson/ {costs}/ me/ 50 dollars.",["takes","pays"],"お金は cost。時間なら take です。"),
+q("p.79 ❶7)","この写真を見れば、あの女性が誰か分かります。","This picture/ {tells}/ you/ who that woman is.",["says","speaks"],"tell O ～。say は人を後ろに置けません。"),
+q("p.79 ❷1)","トムが昨夜あなたに電話をしました。","Tom/ {gave}/ you/ a call/ last night.",["made","took"],"give O a call「Oに電話する」。"),
+q("p.79 ❷2)","彼女はその問題を見て、簡単だと思いました。","She/ {took}/ a look/ at the question/ and found it easy.",["made","gave"],"take a look at「～を見る」。",{alt:["had"]}),
+q("p.79 ❷3)","とても疲れているので、休みます。","I'm very tired,^/ so/ I will/ {take}/ a rest.",["make","give"],"take a rest「休む」。"),
+q("p.79 ❷4)","ケンは宿題をした時に間違いをしました。","Ken/ {made}/ a mistake/ when he did his homework.",["took","gave"],"make a mistake「間違いをする」。"),
+q("p.79 ❷5)","祖父母は毎朝公園を散歩します。","My grandparents/ {take}/ a walk/ in the park/ every morning.",["make","takes"],"take a walk「散歩する」。主語が複数なので s はつけません。"),
+q("p.79 ❸1)","20分歩くと川に着きます。","Twenty minutes'/ {walk/ takes}/ you/ to the river.",["walking takes","walk makes"],"It takes twenty minutes to walk … を無生物主語で。",{a:"It takes twenty minutes to walk to the river.",alt:["walk brings"]}),
+q("p.79 ❸2)","父は注意深い運転手です。","My father/ is/ a/ {careful/ driver}.",["carefully driver","careful drive"],"drives carefully ＝ a careful driver。",{a:"My father always drives carefully."}),
+q("p.79 ❸3)","私たちは彼女が亡くなった知らせを聞きました。","We/ heard/ the news/ of/ {her/ death}.",["her died","she death"],"that she had died ＝ of her death。",{a:"We heard the news that she had died."}),
+q("p.79 ❸4)","彼らはみな科学の大切さを知っています。","They all know^/ the/ {importance}/ of/ {science}.",["important … science","importance … scientific"],"important（形容詞）→ importance（名詞）。",{a:"They all know science is important."}),
+q("p.79 ❹1)","その映画を見て、私たちはわくわくしました。","{The/ movie/ made/ us/ feel}/ excited.",["The movie made us to feel","The movie made feel us"],"make O + 動詞の原形。"),
+q("p.79 ❹2)","するべきことがたくさんあったので、ポールはテレビゲームができませんでした。","A lot of/ things/ to do/ {kept/ Paul/ from}| playing video games.",["kept Paul of","prevented Paul to"],"keep O from ～ing。"),
+q("p.79 ❹3)","私はバスの到着が早まったことを知りませんでした。","I didn't know about^/ {the/ early/ arrival/ of}/ the bus.",["the arrival early of","the early arriving of"],"the bus arrived early → the early arrival of the bus。")
+]},
+{id:"E4",sec:"学年末の範囲",name:"Extra 4 話法1",sub:"時制の一致／平叙文の間接話法（p.80・81）",
+pts:[["時制の一致","前の動詞が過去なら、that の中も過去（過去形→過去完了、will→would）にずらします。"],["ずらさない場合","変わらない真理、今も続く習慣、歴史上の事実、仮定法。"],["直接話法→間接話法","①said to → told ②「 」を that 節に ③I・you などを変える ④時制をずらす ⑤時や場所の言葉を変える。"],["時・場所の言葉","here→there、now→then、ago→before、today→that day、yesterday→the day before、last night→the night before、tomorrow→the next day。"]],
+items:[
+q("p.80 例文2","私は彼女が怒っていると思いました。","I/ {thought}/ she/ {was}/ angry.",["thought … is","think … was"],"thought（過去）に合わせて was。"),
+q("p.80 解説","私は彼女が怒るだろうと思いました。","I/ thought/ she/ {would/ be}/ angry.",["will be","is"],"will を過去にずらして would。"),
+q("p.80 注意①","子どもたちは、光が音より速く進むことを知っていました。","The kids/ knew/ light/ {travels}/ faster/ than sound.",["traveled","had traveled"],"変わらない真理は現在形のまま。"),
+q("p.80 注意②","彼は週に2回ジムに行くと言いました。","He/ said/ he/ {goes}/ to the gym/ twice a week.",["had gone","go"],"今も続く習慣は現在形のままでよい。"),
+q("p.80 注意③","彼女は第二次世界大戦が1945年に終わったことを知っていました。","She/ knew/ the Second World War/ {ended}/ in 1945.",["had ended","ends"],"歴史上の事実は過去形のまま。"),
+q("p.80 例文3","彼はリサが怒っていると言いました。","He/ said/ Lisa/ {was}/ angry.",["is","has been"],"said に合わせて was。",{a:"He said, “Lisa is angry.”"}),
+q("p.80 例文4","ニックは私に、その日に書類を出さなければならないと言いました。","Nick/ {told/ me}/ I/ {had to}/ hand in/ the paper/ {that/ day}.",["said me … had to … that day","told me … have to … today"],"said to → told、You → I、have → had、today → that day。",{a:"Nick said to me, “You have to hand in the paper today.”"}),
+q("p.81 ❶1)","ルーシーがサッカーに興味があることを、私たちは知っていました。","We/ {knew}/ that/ Lucy/ {was}/ interested/ in soccer.",["knew … is","knew … had been"],"knew に合わせて was。",{a:"We know that Lucy is interested in soccer."}),
+q("p.81 ❶2)","マイクがオーストラリアからあなたを訪ねたと聞きました。","I/ {heard}/ that/ Mike/ {had/ visited}/ you/ from Australia.",["heard … has visited","hear … had visited"],"visited（過去）はさらに前なので had visited。",{a:"I hear that Mike visited you from Australia."}),
+q("p.81 ❶3)","彼らは私が試合に勝つだろうと信じていました。","They/ {believed}/ that/ I/ {would/ win}/ the game.",["believed … will win","believe … would win"],"will → would。",{a:"They believe that I will win the game."}),
+q("p.81 ❷1)","その子どもは地球が太陽の周りを回ることを知っていました。","The child/ knew/ the Earth/ {goes}/ around the sun.",["went","had gone"],"真理なので現在形のまま。"),
+q("p.81 ❷2)","兄は、この本はわくわくすると言いました。","My brother/ said/ that/ this book/ {was}/ exciting.",["is","has been"],"said に合わせて was。"),
+q("p.81 ❷3)","彼は宿題を終えていたと言いました。","He/ said/ that/ he/ {had finished}/ his homework.",["finished","has finished"],"言ったより前なので had finished。"),
+q("p.81 ❷4)","私たちはジムがまもなく日本に戻ってくることを望んでいました。","We/ hoped/ that/ Jim/ {would}/ come back/ to Japan soon.",["will","shall"],"hoped に合わせて would。"),
+q("p.81 ❸1)","兄はいつも、自分はよいサッカー選手だと言います。","My brother/ always says/ {he/ is}/ a good soccer player.",["he was","I am"],"says（現在）なので時制はそのまま。I → he。",{a:"My brother always says, “I am a good soccer player.”"}),
+q("p.81 ❸2)","私はメグに、日本語がとても上手だと言いました。","I/ {told}/ Meg that/ {she/ spoke}/ Japanese very well.",["said … she speaks","told … you spoke"],"said to → told、You → she、speak → spoke。",{a:"I said to Meg, “You speak Japanese very well.”"}),
+q("p.81 ❸3)","ジョンはあの白い建物が好きだと言いました。","John said/ {he/ liked/ that}/ white building.",["he likes this","I liked that"],"I → he、like → liked、this → that。",{a:"John said, “I like this white building.”"}),
+q("p.81 ❸4)","グリーンさんはその時車を洗っていると言いました。","Mr. Green said that/ {he/ was}/ washing a car/ {then}.",["he is … now","I was … now"],"I → he、am → was、now → then。",{a:"Mr. Green said, “I am washing a car now.”"}),
+q("p.81 ❹1)","ナンシーは駅の近くに住んでいると言いました。","Nancy said^/ {she/ lived}/ near/ the station.",["I lived","she lives"],"I → she、live → lived。",{a:"Nancy said, “I live near the station.”"}),
+q("p.81 ❹2)","先生は私に「教室であなたのペンを見つけたわよ」と言いました。","Our teacher said to me, “I^/ {found}/ {your}/ pen/ in the classroom.”",["had found … my","found … my"],"間接話法の had found → 直接話法では found、my → your。",{a:"Our teacher told me that she had found my pen in the classroom."}),
+q("p.81 ❹3)","母は私に、その日にその仕事を終えなければならないと言いました。","My mother/ {told}/ me/ I/ {had to}/ finish/ {that}/ work/ {that day}.",["said … had to … this … today","told … have to … that … that day"],"said to → told、have → had、this → that、today → that day。",{a:"My mother said to me, “I have to finish this work today.”"}),
+q("p.81 ❹4)","ミキは私に「1か月前に東京に引っ越したの」と言いました。","Miki said to me, “I^/ {moved}/ to Tokyo/ one month/ {ago}.”",["had moved … before","moved … before"],"間接話法の had moved → moved、before → ago。",{a:"Miki told me that she had moved to Tokyo one month before."}),
+q("p.81 ❹5)","彼女はトムに、前の晩その店で彼を見たと言いました。","She/ {told}/ Tom/ she/ {had/ seen}/ him/ at the shop/ {the night before}.",["said … had seen … last night","told … saw … the night before"],"said to → told、saw → had seen、last night → the night before。",{a:"She said to Tom, “I saw you at the shop last night.”",alt:["told had seen the previous night"]})
+]},
+{id:"E5",sec:"学年末の範囲",name:"Extra 5 話法2",sub:"疑問文・命令文・感嘆文の間接話法（p.82・83）",
+pts:[["疑問詞のある疑問文","ask + 人 + 疑問詞 + S + V（ふつうの文の順）。"],["Yes/No 疑問文","ask + 人 + if（whether）+ S + V。"],["命令文","tell + 人 + to + 動詞の原形。頼むなら ask、すすめるなら advise。「～するな」は not to。"],["感嘆文","exclaim など + how／what ～ + S + V。時制は合わせます。"],["and／but でつながった文","接続詞の後に that を入れて、発言の続きだと示します（but that …）。"]],
+items:[
+q("p.82 例文1b","リサは私に誕生日はいつかと尋ねました。","Lisa/ {asked}/ me/ {when/ my/ birthday/ was}.",["said to … when was my birthday","asked … when my birthday is"],"疑問詞の後はふつうの文の順。is → was。",{a:"Lisa said to me, “When is your birthday?”"}),
+q("p.82 例文2b","マイクは私にイタリア料理が好きかどうか尋ねました。","Mike/ {asked}/ me/ {if/ I/ liked}/ Italian food.",["said to … if I liked","asked … if do I like"],"Yes/No 疑問文は if（whether）。",{a:"Mike said to me, “Do you like Italian food?”",alt:["asked whether I liked"]}),
+q("p.82 例文3b","彼は私に急ぐように言いました。","He/ {told/ me/ to/ hurry up}.",["said me to hurry up","told me hurry up"],"命令文は tell + 人 + to + 動詞の原形。",{a:"He said to me, “Hurry up!”"}),
+q("p.82 注意","母は私たちに音を立てないように言いました。","My mother/ told us/ {not/ to/ make}/ a noise.",["to not make","don't make"],"否定の命令文は not to。"),
+q("p.82 例文4b","ジャックは彼女はなんて美しいのだろうと叫びました。","Jack/ exclaimed/ {how/ beautiful/ she/ was}.",["how beautiful was she","how beautiful she is"],"感嘆文はそのままの順、時制を合わせて was。",{a:"Jack said, “How beautiful she is!”"}),
+q("p.82 例文5b","その女性は、彼らが着くまで待つと言いました。","The woman/ said/ she/ {would/ wait}/ until they/ {arrived}.",["will wait … arrive","would wait … arrive"],"従属節の動詞も時制を合わせます。",{a:"The woman said, “I will wait until they arrive.”"}),
+q("p.82 例文6b","アンは彼の電話番号を知っているが、電話はしないと言いました。","Ann said she knew his phone number,^/ {but/ that}/ she/ wouldn't/ call him.",["but","so that"],"but の後に that を入れます。",{a:"Ann said, “I know his phone number, but I won't call him.”"}),
+q("p.83 ❶1)","ジェーンは私に家がどこか尋ねました。","Jane/ {asked}/ me/ where my house was.",["said to","told"],"疑問文なので ask。"),
+q("p.83 ❶2)","ケンの父は彼に新しい自転車が欲しいかと尋ねました。","Ken's father/ {asked}/ him/ if he wanted a new bike.",["said to","told"],"if があるので ask。"),
+q("p.83 ❶3)","先生は私たちに立つように言いました。","Our teacher/ {told}/ us/ to stand up.",["said to","spoke"],"tell + 人 + to + 動詞の原形。"),
+q("p.83 ❶4)","彼女はあの映画はなんてわくわくしたのだろうと叫びました。","She/ {exclaimed}/ how exciting/ that movie was.",["spoke","asked"],"感嘆文は exclaim。"),
+q("p.83 ❷1)","マイクは私に、日本でいちばんよい季節はいつかと尋ねました。","Mike/ {asked}/ me/ when the best season in Japan/ {was}.",["said … was","asked … is"],"ask、is → was。",{a:"Mike said to me, “When is the best season in Japan?”"}),
+q("p.83 ❷2)","彼女は私に、その作家を知っているかと尋ねました。","She/ {asked}/ me/ {if}/ I/ {knew/ that}/ writer.",["asked … if … know this","told … that … knew that"],"if、know → knew、this → that。",{a:"She said to me, “Do you know this writer?”"}),
+q("p.83 ❷3)","その少年は、問題がなんて難しいのだろうと叫びました。","The boy/ {exclaimed}/ how difficult/ the question/ {was}.",["asked … was","exclaimed … is"],"exclaim、is → was。",{a:"The boy said, “How difficult the question is!”"}),
+q("p.83 ❷4)","アンは、雨が降らなければ私と一緒に行くと言いました。","Ann said that she/ {would}/ go with me/ if it/ {didn't}/ rain.",["will … doesn't","would … won't"],"will → would、doesn't → didn't。",{a:"Ann said, “I will go with you if it doesn't rain.”"}),
+q("p.83 ❷5)","母は、忙しくて夕食を作る時間がないと言いました。","My mother said that she/ {was}/ busy,/ {and/ that}/ she/ {had}/ no time/ to cook dinner.",["is … and that … has","was … but … had"],"and の後に that。am → was、have → had。",{a:"My mother said, “I am busy, and I have no time to cook dinner.”"}),
+q("p.83 ❸1)","私は妹にあの女の子は誰かと尋ねました。","I/ {asked}/ my sister/ {who/ that girl/ was}.",["said to … who was that girl","asked … who that girl is"],"ask + 人 + who + S + V。",{a:"I said to my sister, “Who is that girl?”"}),
+q("p.83 ❸2)","その野球選手はコーチに水をくれるように頼みました。","The baseball player/ {asked}/ the coach/ {to/ give/ him}/ some water.",["told … give him","asked … to give me"],"Please があるので ask + 人 + to。me → him。",{a:"The baseball player said to the coach, “Please give me some water.”"}),
+q("p.83 ❸3)","ジムは私に、自分の猫の世話をしているかと尋ねました。","Jim/ {asked}/ me/ {if/ I/ took}/ care of/ {my}/ cats.",["asked … if do I take … your","asked … if I took … his"],"if + S + V、take → took、your → my。",{a:"Jim said to me, “Do you take care of your cats?”"}),
+q("p.83 ❸4)","その少年は、なんてよい歌だろうと叫びました。","The boy/ {exclaimed}/ {what/ a good song/ that/ was}.",["exclaimed … what a good song this is","said … what a good song was that"],"this → that、is → was。",{a:"The boy said, “What a good song this is!”"}),
+q("p.83 ❸5)","ケンタは、彼女は自分の家の近くに住んでいるが、違う学校に通っていると言いました。","Kenta said^/ she/ {lived}/ near/ {his}/ house/,/ {but/ that}/ she/ {went}| to a different school.",["lives … my … but … goes","lived … my … but that … went"],"my → his、but の後に that。",{a:"Kenta said, “She lives near my house, but she goes to a different school.”"}),
+q("p.83 ❹1)","私はジョンに、いつ日本に来たのか尋ねました。","I/ asked/ John/ {when/ he/ had/ come}/ to/ Japan.",["when had he come","when he has come"],"疑問詞の後はふつうの文の順です。"),
+q("p.83 ❹2)","私たちの先生は私たちに浜辺へ行かないように言いました。","Our teacher/ told/ us/ {not/ to/ go}/ to/ the beach.",["to not go","not go to"],"not to + 動詞の原形。")
+]},
+{id:"E6",sec:"学年末の範囲",name:"Extra 6 接続詞1",sub:"and・but・so・for／both A and B／that・whether（p.84・85）",
+pts:[["等位接続詞","and（と）、or（か）、but（しかし）、so（だから）、for（というのは～だから）。"],["命令文 + and／or","「～しなさい、そうすれば」は and、「～しなさい、そうでないと」は or。"],["2つを組む形","both A and B（両方）、not only A but (also) B（AだけでなくBも）、not A but B（AではなくB）、either A or B（どちらか）、neither A nor B（どちらも～ない）。"],["that と whether／if","that ～「～ということ」、whether ～「～かどうか」。主語になるときは if は使えません。"]],
+items:[
+q("p.84 例文3","私は寝ましたが、眠れませんでした。","I/ went/ to bed,/ {but}/ I/ couldn't sleep.",["so","for"],"反対の内容は but。"),
+q("p.84 例文4","具合が悪かったので、早く帰宅しました。","I/ was sick,/ {so}/ I/ went home early.",["but","for"],"「だから」は so。"),
+q("p.84 例文5","私はスキーのリフトが好きではありません。というのは高い所がこわいからです。","I don't like ski lifts,/ {for}/ I'm afraid/ of heights.",["so","or"],"理由を後から足す for。"),
+q("p.84 参考","角を右に曲がりなさい。そうすれば地下鉄の駅が見つかります。","Turn right/ at the corner,/ {and}/ you'll find/ the subway station.",["or","but"],"命令文 + and「そうすれば」。"),
+q("p.84 参考","急ぎなさい。そうしないと遅れますよ。","Hurry up,/ {or}/ you'll be late.",["and","so"],"命令文 + or「そうしないと」。"),
+q("p.84 参考","植物は水と太陽の両方を必要とします。","Plants/ need/ {both}/ water/ {and}/ the sun.",["either … or","not only … and"],"both A and B。"),
+q("p.84 参考","植物は水だけでなく太陽も必要とします。","Plants/ need/ {not only}/ water/ {but also}/ the sun.",["not … but","both … and also"],"not only A but also B。"),
+q("p.84 参考","彼は英語ではなくスペイン語を話します。","He/ speaks/ {not}/ English/ {but}/ Spanish.",["neither … nor","both … and"],"not A but B。"),
+q("p.84 参考","トムかスティーブのどちらかが来るでしょう。","{Either}/ Tom/ {or}/ Steve/ will come.",["Neither … or","Both … or"],"either A or B。"),
+q("p.84 参考","トムもスティーブもどちらも来ませんでした。","{Neither}/ Tom/ {nor}/ Steve/ came.",["Neither … or","Either … nor"],"neither A nor B。"),
+q("p.84 例文6","彼がうそをついているのは明らかです。","It's clear/ {that}/ he/ is lying.",["what","if"],"It … that ～。"),
+q("p.84 例文8","問題は、私たちにはあまり時間がないということです。","The problem is/ {that}/ we/ don't have/ much time.",["what","which"],"The problem is that ～「問題は～だ」。"),
+q("p.84 例文9","試合が行われるかどうかは天気しだいです。","{Whether}/ the game/ will be held/ depends on/ the weather.",["If","That"],"主語になる「～かどうか」は whether。if は使えません。"),
+q("p.84 例文10","トムが来るかどうか分かりません。","I don't know/ {whether}/ Tom/ will come.",["that","what"],"目的語なら if も使えます。",{alt:["if"]}),
+q("p.85 ❶1)","私は毎朝メグとクミと一緒に学校に行きます。","I go to school/ with Meg/ {and}/ Kumi/ every morning.",["but","or"],"「メグとクミ」は and。"),
+q("p.85 ❶2)","私たちは10月か11月に学園祭を行います。","We will have/ the school festival/ in October/ {or}/ in November.",["so","and"],"「か」は or。"),
+q("p.85 ❶3)","マイクが私を訪ねてきましたが、私は家にいませんでした。","Mike visited me,/ {but}/ I was not/ at home.",["so","for"],"反対の内容は but。"),
+q("p.85 ❶4)","兄はお腹が空いていたので、クッキーを食べました。","My brother was hungry,/ {so}/ he had/ some cookies.",["for","but"],"「だから」は so。"),
+q("p.85 ❶5)","私は庭を掃除しました。というのは父がそうするように言ったからです。","I cleaned the garden,/ {for}/ my father told me/ to do so.",["but","so"],"理由を後から足す for。"),
+q("p.85 ❸1)","ケンは数学と英語の両方が好きです。","Ken likes/ {both}/ math/ {and}/ English.",["either … or","not … but"],"both A and B。"),
+q("p.85 ❸2)","水かお茶のどちらかをください。","Give me/ {either}/ water/ {or}/ tea.",["both … and","neither … nor"],"either A or B。"),
+q("p.85 ❸3)","私は問題1も問題2も答えられませんでした。","I could answer/ {neither}/ Question 1/ {nor}/ Question 2.",["either … or","neither … or"],"could に not がないので neither A nor B。"),
+q("p.85 ❸4)","その建物は家ではなくて博物館です。","The building is/ {not}/ a house/ {but}/ a museum.",["not … and","neither … but"],"not A but B。"),
+q("p.85 ❸5)","ジムが私たちに同意するかどうかは重要ではありません。","{Whether}/ Jim/ agrees with us/ is not/ important.",["If","That"],"主語なので whether。"),
+q("p.85 ❹1)","早く起きなさい。そうしないと授業に遅れます。","Get up/ early/,/ {or}/ you'll be/ late/ for| class.",["and","so"],"命令文 + or。"),
+q("p.85 ❹2)","子どもだけでなく大人もその映画を楽しみます。","{Not/ only}/ children/ {but/ also}/ adults/ enjoy/ the movie.",["Not only … and also","Both … but also"],"not only A but also B。"),
+q("p.85 ❹3)","あなたは明日雨が降るかどうか知っていますか。","Do/ you/ know/ {if}/ it/ will/ rain/ tomorrow?",["that","what"],"目的語の「～かどうか」は if（whether）。",{alt:["whether"]})
+]},
+{id:"E7",sec:"学年末の範囲",name:"Extra 7 接続詞2",sub:"時・条件・譲歩・理由・目的の接続詞（p.86・87）",
+pts:[["時","when（時に）、while（間に）、as（時に）、before／after、since（以来）、until（まで）、as soon as（するとすぐに）、by the time（までに）。"],["条件","if（もし）、unless（～でない限り）、once（いったん～すると）、as long as（～しさえすれば・～する限り）。as far as は「～する範囲では」。"],["譲歩","though／although（だけれども）、even if（たとえ～だとしても）、whether A or B（AであろうとBであろうと）。"],["理由・結果・目的","because／since（なので）、so ～ that …（とても～なので…）、such a ～ that …、so that S can（～するために）、in case（～するといけないから）。"]],
+items:[
+q("p.86 例文1","私が7歳の時、家族は東京へ引っ越しました。","{When}/ I was seven,/ my family/ moved to Tokyo.",["While","Until"],"「～する時に」は when。"),
+q("p.86 例文2","夕食を食べている間に携帯電話が鳴りました。","My cell phone/ rang/ {while}/ I was eating dinner.",["during","until"],"while の後は S + V。during の後は名詞です。"),
+q("p.86 例文3","私が部屋に入った時、彼らはトランプをしていました。","{As}/ I entered the room,/ they were playing cards.",["Since","Unless"],"as「～する時に」。",{alt:["When"]}),
+q("p.86 例文6","私たちは子どものころからお互いを知っています。","We've known each other/ {since}/ we were kids.",["for","when"],"現在完了と since「～以来」。"),
+q("p.86 例文7","私たちは眠くなるまで話し続けました。","We continued talking/ {until}/ we got sleepy.",["by the time","since"],"until「～するまで（ずっと）」。",{alt:["till"]}),
+q("p.86 例文8","家に着くとすぐに電話が鳴りました。","{As/ soon/ as}/ I got home,/ the phone rang.",["As long as","So soon as"],"as soon as「～するとすぐに」。"),
+q("p.86 参考","私たちが着くまでに、劇はもう始まっていました。","{By/ the/ time}/ we arrived,/ the play/ had already started.",["Until","By"],"by the time「～するまでに」（終わっている）。"),
+q("p.86 参考","ベッドに入るとすぐに眠ってしまいました。","{The/ moment}/ I got into bed,/ I fell asleep.",["A moment","The time"],"the moment ＝ as soon as。"),
+q("p.86 例文10","チケットを持っていなければ入れません。","You can't enter/ {unless}/ you have a ticket.",["if","though"],"unless「～でない限り」。"),
+q("p.86 例文11","彼はいったん決心すると、それを変えません。","{Once}/ he makes up his mind,/ he doesn't change it.",["Since","Unless"],"once「いったん～すると」。"),
+q("p.86 例文12","返してくれさえすれば、ノートを貸しますよ。","I'll lend you my notebooks/ {as/ long/ as}/ you give them back.",["as soon as","as far as"],"as long as「～しさえすれば」。"),
+q("p.86 参考","私が知る限りでは、彼はいい人です。","{As/ far/ as}/ I know,/ he is a good guy.",["As long as","As soon as"],"as far as「～する範囲では」。"),
+q("p.86 例文13","雨が降っていましたが、私たちは買い物に出かけました。","We went out shopping,/ {though}/ it was raining.",["because","if"],"though「～だけれども」。",{alt:["although"]}),
+q("p.86 例文14","彼女はトニーの冗談が面白くなくても笑います。","She laughs at Tony's jokes,/ {even/ if}/ they're not funny.",["as if","only if"],"even if「たとえ～だとしても」。"),
+q("p.86 例文15","バスで行こうと電車で行こうと、約2時間かかります。","It takes about two hours/ {whether}/ you go by bus/ {or}/ by train.",["either … or","if … or"],"whether A or B。"),
+q("p.86 参考","厚いコートを着ていたのに寒く感じました。","I felt cold/ {even/ though}/ I was wearing a thick coat.",["as though","so that"],"even though「～だけれども」（強め）。"),
+q("p.86 例文17","あなたは彼をよく知っているので、電話してほしいのです。","{Since}/ you know him very well,/ I want you/ to call him up.",["Unless","Until"],"since「～なので」。"),
+q("p.86 例文18","その本はとても面白かったので、1日で読みました。","The book was/ {so}/ interesting/ {that}/ I read it/ in a day.",["such … that","so … as"],"so + 形容詞 + that。"),
+q("p.86 参考","それはとても面白い本だったので、1日で読みました。","It was/ {such/ an}/ interesting book/ {that}/ I read it/ in a day.",["so an … that","such a … that"],"such + a(an) + 形容詞 + 名詞 + that。"),
+q("p.86 例文19","始発電車に乗るために、早く起きなければなりません。","I have to get up early/ {so/ that}/ I can catch/ the first train.",["so as","such that"],"so that S can「～するために」。"),
+q("p.86 例文20","雨が降るといけないから傘を持っていきなさい。","Take an umbrella/ {in/ case}/ it rains.",["in time","unless"],"in case「～するといけないから」。"),
+q("p.87 ❶1)","通りでアンに会った時、彼女はとても幸せそうでした。","Ann looked very happy/ {when}/ I met her/ on the street.",["while","until"],"「会った時」は一瞬なので when。"),
+q("p.87 ❶2)","野球をしている間に雨が降り始めました。","{While}/ we were playing baseball,/ it began to rain.",["After","Until"],"「～している間に」は while。"),
+q("p.87 ❶3)","私は寝る前に風呂に入りました。","I took a bath/ {before}/ I went to bed.",["after","until"],"「寝る前に」は before。"),
+q("p.87 ❶4)","宿題を終えたら映画に行きたいです。","I want to go to the movies/ {after}/ I finish my homework.",["until","before"],"「終えた後に」は after。"),
+q("p.87 ❶5)","彼女は生まれてからずっとこの町に住んでいます。","She has lived in this city/ {since}/ she was born.",["because","when"],"has lived と since。"),
+q("p.87 ❶6)","時間があれば、釣りに行きましょう。","{If}/ you have time,/ let's go fishing.",["Unless","Though"],"「もし」は if。"),
+q("p.87 ❶7)","その本がとても面白いので、読むのをやめられません。","I can't stop reading/ {because}/ the book is very interesting.",["that","though"],"理由は because。"),
+q("p.87 ❷1)","雨が降らない限り、コンサートは開かれます。","The concert will be held/ {unless}/ it rains.",["until","although"],"unless「～でない限り」。"),
+q("p.87 ❷2)","母親がミルクをあげるまで、赤ちゃんは泣き続けました。","The baby kept crying/ {until}/ his mother gave him milk.",["unless","since"],"until「～するまで」。"),
+q("p.87 ❷3)","ジェーンは具合が悪かったけれども、ピアノを練習しました。","{Although}/ Jane felt sick,/ she practiced the piano.",["Since","Unless"],"although「～だけれども」。"),
+q("p.87 ❷4)","私がマイクを訪ねた時、彼は部屋を掃除していました。","{As}/ I visited Mike,/ he was cleaning his room.",["Until","Although"],"as「～する時に」。"),
+q("p.87 ❷5)","あなたは英語を上手に話せるので、留学すべきです。","{Since}/ you can speak English well,/ you should study abroad.",["Unless","Until"],"since「～なので」。"),
+q("p.87 ❸1)","いったん始めたら、それを終わらせるべきです。","{Once}/ you begin,/ you should finish it.",["Since","Unless"],"once「いったん～すると」。"),
+q("p.87 ❸2)","その辞書が必要な限り、あなたはそれを持っていていいですよ。","Keep the dictionary/ {as/ long/ as}/ you need it.",["as soon as","as far as"],"時間の「～する限り」は as long as。"),
+q("p.87 ❸3)","たとえ雨が降っても、彼は毎日ランニングをします。","He runs every day/ {even/ if}/ it rains.",["even though","as if"],"「たとえ～でも」は even if。"),
+q("p.87 ❸4)","その問題が簡単だろうと、難しかろうと、あなたは答えなくてはなりません。","You have to answer the question,/ {whether}/ it is easy/ {or}/ difficult.",["either … or","if … or"],"whether A or B。"),
+q("p.87 ❸5)","大学へ行くために、あなたは一生懸命勉強しなければなりません。","You must study hard/ {so/ that}/ you can go/ to college.",["so as","such that"],"so that S can。"),
+q("p.87 ❸6)","寒くなるといけないからジャケットを着なさい。","Put on your jacket/ {in/ case}/ it gets cold.",["in time","so that"],"in case。"),
+q("p.87 ❹1)","家に帰るとすぐに、ジョンは顔を洗いました。","{As/ soon/ as}/ John/ got/ home/,/ he/ washed| his face.",["As long as","So soon as"],"as soon as。"),
+q("p.87 ❹2)","とても暑かったので、彼らは休憩をしました。","It/ was/ {so}/ hot/ {that}/ they/ took| a rest.",["such … that","so … as"],"so + 形容詞 + that。")
+]},
+{id:"E8",sec:"学年末の範囲",name:"Extra 8 前置詞",sub:"at・in・on／through・across／between・among など（p.88・89）",
+pts:[["at・in・on","at は一点（at the bus stop／at three）、in は広がりの中（in the room／in 2008）、on は接触や曜日・日付（on the table／on Monday）。"],["動きを表す","along（沿って）、across（横切って）、through（通り抜けて）、into／out of（中へ・外へ）、over／under（上・下）。"],["位置","above／below（～より上・下）、up／down、in front of／behind、by（そば）。"],["between と among","2つの間は between、3つ以上の間は among。"],["その他","from A to B、for（方向・期間）、until（までずっと）と by（までに）、with（一緒に）、of（部分・所属）。"]],
+items:[
+q("p.89 ❶1)","弟と私はリビングで2時間テレビゲームをしました。","My brother and I^/ played/ video games/ {in}/ the living room/ {for}/ two hours.",["at … from","in … from"],"部屋の中は in、期間は for。"),
+q("p.89 ❶2)","11時にバス停で会いましょう。","Let's meet/ {at}/ the bus stop/ {at}/ eleven o'clock.",["with … in","at … in"],"場所の一点も時刻も at。"),
+q("p.89 ❶3)","父は水曜日にニューヨークへ出発します。","My father/ will leave/ {for}/ New York/ {on}/ Wednesday.",["to … on","for … in"],"leave for ～「～へ向けて出発する」、曜日は on。"),
+q("p.89 ❶4)","その時、テーブルの上にお茶が2杯ありました。","There were/ two cups of tea/ {on}/ the table/ {at}/ that time.",["in … at","on … in"],"接触は on、「その時」は at that time。"),
+q("p.89 ❶5)","母は月曜日から金曜日まで図書館で働いています。","My mother/ works/ in the library/ {from}/ Monday/ {to}/ Friday.",["on … for","from … for"],"from A to B。"),
+q("p.89 ❶6)","その男性は2010年に自転車で国を横断しました。","The man/ traveled/ {across}/ the country/ by bike/ {in}/ 2010.",["between … at","across … at"],"横切るは across、年は in。"),
+q("p.89 ❶7)","この通りに沿って10分歩きなさい。","Walk/ {along}/ this street/ {for}/ ten minutes.",["over … from","along … from"],"沿っては along、期間は for。"),
+q("p.89 ❶8)","彼らは大きな袋からボールを取り出して、箱の中に入れました。","They/ took balls/ {out of}/ a big bag/ and put them/ {into}/ a box.",["around … through","out of … through"],"外へは out of、中へは into。"),
+q("p.89 ❶9)","私たちは朝食前に森を通り抜けました。","We/ walked/ {through}/ the forest/ {before}/ breakfast.",["over … between","through … between"],"通り抜けるは through。"),
+q("p.89 ❷1)","木々の間の湖のそばに小さな家があります。","There is a small house/ {by}/ the lake/ {among}/ the trees.",["by … between","at … among"],"そばは by、たくさんの木の間は among。"),
+q("p.89 ❷2)","私たちはこの町を歩きまわりました。","We walked/ {around}/ this town.",["along","among"],"「歩きまわる」は around。"),
+q("p.89 ❷3)","猫は階段を降りて、テーブルの下で座りました。","The cat came/ {down}/ the stairs/ and sat/ {under}/ the table.",["up … under","down … below"],"降りるは down、真下は under。"),
+q("p.89 ❷4)","地平線の上に雲が見えます。","I can see a cloud/ {above}/ the horizon.",["on","below"],"「～より上に」は above。"),
+q("p.89 ❷5)","ドアの後ろに誰かが立っていました。","Someone was standing/ {behind}/ the door.",["in front of","after"],"後ろは behind。"),
+q("p.89 ❷6)","その線よりも下に名前を書いてください。","Write your name/ {below}/ the line.",["above","down"],"「～より下に」は below。"),
+q("p.89 ❸1)","あなたの家の前に青い車があります。","There/ is/ a/ blue car/ {in/ front/ of}/ your house.",["in the front of","before of"],"in front of「～の前に」。"),
+q("p.89 ❸2)","私は昨夜、11時までジェーンと電話で話しました。","I/ talked to/ Jane/ on the phone/ {until}| eleven last night.",["by","since"],"続いていたことの終わりは until。"),
+q("p.89 ❸3)","今、飛行機は山の上を飛んでいます。","The/ plane/ is/ flying/ {over}/ the/ mountains| now.",["through","on"],"上をおおうように越えていくのは over。"),
+q("p.89 ❸4)","彼女はこの学校の生徒です。","She/ is/ a/ student/ {of}/ this/ school.",["for","with"],"所属を表す of。")
+]},
+{id:"E9",sec:"学年末の範囲",name:"Extra 9 疑問詞",sub:"疑問詞／間接疑問／do you think（p.90・91）",
+pts:[["疑問詞","who（誰）、whose（誰の）、what（何）、which（どちら）、when、where、why、how（どうやって・どのような）。"],["How + 形容詞","How old／How tall／How far／How many + 複数名詞／How much + 数えられない名詞。"],["間接疑問","文の中に入れた疑問文は、ふつうの文の順（疑問詞 + S + V）。"],["疑問詞 + do you think …?","疑問詞を先頭に出し、think の後はふつうの文の順。"],["決まった形","What … for?（何のために）、How come + S + V?（どうして）、What's S like?（どのような人・もの）。"]],
+items:[
+q("p.90 例文1","「赤い服のあの女の子は誰ですか」「私の妹です」","“^{Who}/ is/ that girl/ in red?| ” “(She is) my sister.”",["Whose","Which"],"人を尋ねるのは who。"),
+q("p.90 例文2","「これは誰のコートですか」「私のです」","“^{Whose}/ coat/ is this?| ” “It's mine.”",["Who","Who's"],"「誰の」は whose。"),
+q("p.90 例文3","「いつ来ましたか」「5時ごろです」","“^{When}/ did you/ come?| ” “Around five.”",["What","Where"],"時は when。"),
+q("p.90 例文4","「お姉さんは何歳ですか」「23歳です」","“^{How/ old}/ is/ your sister?| ” “She is 23.”",["What old","How many"],"年齢は How old。"),
+q("p.90 発展","「何人の人がパーティーに来ましたか」「6人です」","“^{How/ many}/ people/ came/ to the party?| ” “Six people (did).”",["How much","What many"],"数は How many + 複数名詞。"),
+q("p.90 発展","「お金はいくら必要ですか」「50ドルくらいです」","“^{How/ much}/ money/ do you need?| ” “About 50 dollars.”",["How many","What much"],"量は How much。"),
+q("p.90 例文5","私は彼がどこに住んでいるか知っています。","I know/ {where/ he/ lives}.",["where does he live","where he live"],"間接疑問はふつうの文の順。"),
+q("p.90 例文6","誰が窓を割ったのか彼に聞いてみます。","I'll ask him/ {who/ broke}/ the window.",["who did break","who breaks"],"who が主語なので、そのままの順です。"),
+q("p.90 例文7","「彼女は何歳だと思いますか」「20代だと思います」","“^{How/ old/ do/ you/ think/ she/ is}?| ” “I think she's in her twenties.”",["Do you think how old she is","How old do you think is she"],"疑問詞を先頭に出し、think の後はふつうの順。"),
+q("p.90 例文8","「何のために大学へ行くのですか」「法律を学ぶためです」","“^{What}/ do you go/ to college/ {for}?| ” “To study law.”",["Why … for","What … to"],"What … for?「何のために」。"),
+q("p.90 例文9","「どうして図書館は閉まっているのですか」「今日は祝日です」","“^{How/ come/ the library/ is}/ closed?| ” “Today is a national holiday.”",["How come is the library","Why come the library is"],"How come の後はふつうの順。"),
+q("p.90 例文10","「リチャードはどんな人ですか」「とても親切です」","“^{What's}/ Richard/ {like}?| ” “He is very nice.”",["How's … like","What's … as"],"What's S like?。"),
+q("p.91 ❶1)","「あの建物は何ですか」「病院です」","“^{What}/ is/ that building?| ” “It is a hospital.”",["Which","Who"],"物は what。"),
+q("p.91 ❶2)","「この写真の男の子は誰ですか」「ジムです。アメリカにいる友達です」","“^{Who}/ is/ the boy/ in this picture?| ” “He is Jim, my friend in the U.S.”",["Whose","What"],"人は who。"),
+q("p.91 ❶3)","「どの季節がいちばん好きですか」「夏がいちばん好きです」","“^{Which}/ season/ do you like/ the best?| ” “I like summer the best.”",["When","Where"],"「どの～」は which + 名詞。"),
+q("p.91 ❶4)","「これは誰のかばんですか」「母のです」","“^{Whose}/ bag/ is this?| ” “It is my mother's.”",["Who","Who's"],"「誰の」は whose。"),
+q("p.91 ❶5)","「ロンドンの天気はどうですか」「雨です」","“^{How}/ is/ the weather/ in London?| ” “It's rainy.”",["What","Which"],"様子は how。"),
+q("p.91 ❶6)","「どうしてこの本が好きなのですか」「幸せな気分になるからです」","“^{Why}/ do you like/ this book?| ” “Because it makes me happy.”",["What","How"],"Because と答えているので why。"),
+q("p.91 ❶7)","「去年の夏はどこへ行きましたか」「両親と九州に行きました」","“^{Where}/ did you go/ last summer?| ” “I went to Kyushu with my parents.”",["Who","When"],"場所は where。"),
+q("p.91 ❶8)","「誕生日はいつですか」「11月9日です」","“^{When}/ is/ your birthday?| ” “It is November 9.”",["What","Where"],"日付は when。"),
+q("p.91 ❷1)","A：図書館へ行きたいのですが、5番と15番のどちらのバスに乗ればよいですか。B：15番に乗るとよいですよ。","A: I want to go to the library.^/ {Which}/ bus/ should I take,| bus No. 5 or No. 15?",["What","Whose"],"2つから選ぶので which。"),
+q("p.91 ❷2)","A：毎朝どうやって学校に行きますか。B：自転車で行きますが、雨の時は歩きます。","A:^/ {How}/ do you go/ to school/ every morning?/ B: I go to school/ {by}| bike, but I walk when it rains.",["What … by","How … with"],"手段は how、「自転車で」は by bike。"),
+q("p.91 ❷3)","A：ジムはどこに住んでいますか。B：あら、彼がどこに住んでいるか知らないの？あなたの家の近くよ。","B: Oh, don't you know^/ {where/ he/ lives}?| He lives near your house.",["where does he live","where he live"],"間接疑問はふつうの順。"),
+q("p.91 ❸1)","彼女は私にその時何が起こったのか尋ねました。","She asked me/ {what/ happened}/ at that time.",["what happens","what did happen"],"what が主語なのでそのままの順。"),
+q("p.91 ❸2)","あなたは何のためにそこへ行ったのですか。","{What}/ did you go there/ {for}?",["Why … for","What … to"],"What … for?。"),
+q("p.91 ❸3)","サトウ先生はどのような人ですか。","{What's}/ Mr. Sato/ {like}?",["How's … like","What's … as"],"What's S like?（短縮形）。"),
+q("p.91 ❸4)","このタワーの高さはどのくらいですか。","{How/ tall}/ is this tower?",["What tall","How long"],"高さは How tall。",{alt:["How high"]}),
+q("p.91 ❹1)","あなたは電車がいつ出発するか知っていますか。","Do you know/ {when/ the train/ leaves}?",["when does the train leave","when leaves the train"],"間接疑問はふつうの順。"),
+q("p.91 ❹2)","あなたはあれが何だと思いますか。","{What/ do/ you/ think}/ that/ is?",["Do you think what","What you think do"],"疑問詞 + do you think + S + V。"),
+q("p.91 ❹3)","どうしてトムは先生と話しているのでしょう。","{How/ come/ Tom/ is}/ talking/ with/ our/ teacher?",["How come is Tom","Why come Tom is"],"How come + S + V。")
+]},
+{id:"E10",sec:"学年末の範囲",name:"Extra 10 代名詞1",sub:"mine・myself／it の用法／that・those（p.92・93）",
+pts:[["所有代名詞","mine（私のもの）、yours、his、hers、ours、theirs。a friend of mine のように使います。"],["再帰代名詞","myself など。主語と同じ人が目的語になるとき（enjoy myself）や、強めるとき（do it yourself）。"],["it の用法","前に出た内容、形式主語（It is … to ～）、形式目的語（find it … to ～）、時間・天候・距離など。"],["It takes／It costs","It takes (人) 時間 to ～「～するのに時間がかかる」、It costs (人) 金額 to ～。"],["that と those","前の名詞のくり返しをさける。単数・数えられない名詞は that、複数は those。"]],
+items:[
+q("p.92 例文2","「これは誰のかばんですか」「私のです」","“Whose bag is this?”^/ “It's/ {mine}.”",["my","me"],"「私のもの」は mine。"),
+q("p.92 例文3","私はとても楽しみました。","I/ enjoyed/ {myself}/ very much.",["me","my"],"enjoy oneself「楽しむ」。"),
+q("p.92 例文4","あなたは自分でそれをするべきです。","You/ should/ do/ it/ {yourself}.",["you","your"],"「自分で」と強める yourself。"),
+q("p.92 注意","「あれは誰ですか」「私の友達です」","“Who is that?”^/ “He/ is/ {a/ friend/ of/ mine}.”",["a friend of my","a my friend"],"a と my は並べられないので a friend of mine。"),
+q("p.92 例文6","十分な睡眠をとることは大切です。","{It}/ is important/ {to}/ get/ enough sleep.",["That … to","It … for"],"形式主語 It … to ～。"),
+q("p.92 例文7","私はネットでホテルを予約するのは簡単だと分かりました。","I/ {found/ it/ easy/ to}/ book/ a hotel/ online.",["found easy to","found it easy for"],"形式目的語 it。"),
+q("p.92 注意","（あなたが）空港に行くのに1時間かかります。","{It/ takes}/ you/ an hour/ to get/ to the airport.",["It costs","That takes"],"時間は It takes。"),
+q("p.92 注意","車を借りるのに1日約40ドルかかります。","{It/ costs}/ you/ about 40 dollars/ per day/ to rent a car.",["It takes","It pays"],"費用は It costs。"),
+q("p.92 例文11","日本の人口はフランスの人口より多いです。","The population of Japan/ is larger/ than/ {that}/ of France.",["this","it"],"the population のくり返しをさける that。"),
+q("p.92 解説11","上海の高層ビルは東京の高層ビルと同じくらい高いです。","The skyscrapers in Shanghai/ are as high as/ {those}/ in Tokyo.",["that","them"],"複数なので those。"),
+q("p.93 ❶1)","アメリカでは英語を話します。","{They}/ speak/ English/ in the U.S.",["It","Its"],"「（その国の）人々」は they。"),
+q("p.93 ❶2)","「これは誰の自転車ですか」「私のです」","“Whose bike is this?”^/ “It's/ {mine}.”",["my","me"],"「私のもの」は mine。"),
+q("p.93 ❶3)","「あのゾウを見て」「名前はハナというのよ」","“Look at that elephant.”^/ “{Its}/ name/ is Hana.”",["It's","It"],"「それの」は its。it's は it is。"),
+q("p.93 ❶4)","私は彼女の（持っている）この絵が好きです。","I like/ this picture/ of/ {hers}.",["she","herself"],"this と her は並べられないので of hers。"),
+q("p.93 ❶5)","私は彼の誕生日にこのハンカチを彼にあげます。","I will give/ {him}/ this handkerchief/ for his birthday.",["his","he"],"give + 人（目的格）+ もの。"),
+q("p.93 ❶6)","リサは浜辺で友達と楽しみました。","Lisa/ enjoyed/ {herself}/ with her friends/ on the beach.",["her","she"],"enjoy oneself。"),
+q("p.93 ❸1)","あれらの本は彼らのものです。","Those books/ are/ {theirs}.",["their","them"],"「彼らのもの」は theirs。"),
+q("p.93 ❸2)","だんだん寒くなってきています。コートを着なさい。","{It}/ is getting/ cold.| Put on your coat.",["That","This"],"天候の it。"),
+q("p.93 ❸3)","あなたは自分で宿題をしなければなりません。","You/ have to/ do/ your homework/ {yourself}.",["you","your"],"「自分で」は yourself。"),
+q("p.93 ❸4)","「これは何ですか」「それは風呂敷です」","“What is/ {this}?”| “It's a furoshiki.”",["it","these"],"手元の物は this。"),
+q("p.93 ❸5)","学校に遅刻しないことは大切です。","{It}/ is important/ not/ {to}/ be late/ for school.",["That … to","It … for"],"It … not to ～。"),
+q("p.93 ❸6)","ここの空気は東京の空気よりもきれいです。","The air here/ is clearer/ than/ {that}/ of Tokyo.",["this","it"],"the air のくり返しをさける that。"),
+q("p.93 ❹1)","ここから駅まで15分かかります。","{It/ takes}/ fifteen/ minutes/ from/ here/ to/ the station.",["It costs","That takes"],"時間は It takes。"),
+q("p.93 ❹2)","この川で泳ぐことは危険です。","{It/ is}/ dangerous/ {to}/ swim/ in/ this river.",["That is … to","It is … for"],"形式主語 It … to ～。")
+]},
+{id:"E11",sec:"学年末の範囲",name:"Extra 11 代名詞2",sub:"one・another・the other／both・each・either（p.94・95）",
+pts:[["one と it","one は同じ種類の「どれか1つ」、it は「まさにそれ」。複数なら ones。"],["some と any","some は肯定文、any は疑問文・否定文・if の中。"],["another と the other","another は「（決まっていない）もう1つ」、the other は「（2つのうち）残りの1つ」、the others は「残り全部」、others は「ほかのいくつか」。"],["both・all・each・either・neither","both（両方、複数扱い）、all（すべて）、each（それぞれ、単数扱い）、either（どちらか）、neither（どちらも～ない）。"]],
+items:[
+q("p.94 例文1","「ペンを持っていますか」「はい、持っています」","“Do you have a pen?”^/ “Yes,/ I/ have/ {one}.”",["it","ones"],"どれでもよい1本なので one。"),
+q("p.94 例文2","りんごが安かったので、いくつか買いました。","The apples were cheap,^/ so/ I/ bought/ {some}.",["any","one"],"肯定文は some。"),
+q("p.94 例文3","ネットカフェに行きたいです。この辺りにありますか。","I want to go to an Internet cafe.^/ Are there/ {any}/ around here?",["one","it"],"疑問文は any。"),
+q("p.94 例文4","彼はコーヒーを1杯飲んで、もう1杯注文しました。","He drank a cup of coffee/ and/ ordered/ {another}.",["the other","other"],"「もう1つ（別の1つ）」は another。"),
+q("p.94 例文5","彼女は猫を2匹飼っています。1匹は黒で、もう1匹は白です。","She has two cats.^/ One is black,/ and/ {the/ other}/ is white.",["another","other"],"2つのうち残りの1つは the other。"),
+q("p.94 参考","彼女は猫を3匹飼っています。1匹は黒で、残りは白です。","She has three cats.^/ One is black,/ and/ {the/ others}/ are white.",["others","the other"],"残り全部は the others。"),
+q("p.94 参考","彼女はたくさん猫を飼っています。黒いのもいれば、白いのもいます。","She has many cats.^/ Some are black,/ and/ {others}/ are white.",["the others","another"],"ほかのいくつかは others。"),
+q("p.94 注意","大きなスーツケースは小さいものより良いです。","A big suitcase/ is better/ than/ a small/ {one}.",["it","ones"],"形容詞のついた one。"),
+q("p.94 例文6","答えは両方とも正しいです。","{Both}/ (of) the answers/ are correct.",["Either","All"],"「両方」は both。"),
+q("p.94 例文7","店はすべて閉まっていました。","{All}/ (of) the stores/ were closed.",["Each","Every"],"「すべて」は all。"),
+q("p.94 例文8","私たちは猫を3匹飼っていて、それぞれ違う色です。","We have three cats/ and/ {each}/ is a different color.",["every","all"],"each は単数扱い。"),
+q("p.94 例文9","「紅茶とコーヒーのどちらがいいですか」「どちらでもいいです」","“Would you like tea or coffee?”^/ “{Either}/ is fine.”",["Both","Neither"],"「どちらでも」は either。"),
+q("p.94 例文10","「紅茶とコーヒーのどちらがいいですか」「どちらもいりません」","“Would you like tea or coffee?”^/ “{Neither},/ thanks.”",["Either","None"],"「どちらも～ない」は neither。"),
+q("p.95 ❶1)","もしよければ、りんごを1つ買ってあげますよ。","I will buy an apple for you^/ if/ you/ want/ {one}.",["it","ones"],"どれでもよい1つなので one。"),
+q("p.95 ❶2)","黒い犬は白い犬より強そうに見えます。","The black dogs/ look stronger/ than/ the white/ {ones}.",["some","one"],"複数なので ones。"),
+q("p.95 ❶3)","「クッキーはいかがですか」「ありがとう。いただきます」","“How about some cookies?”^/ “Thank you./ I'll have/ {some}.”",["any","one"],"すすめられて受けるときは肯定なので some。"),
+q("p.95 ❶4)","今週末に面白いDVDを借りたいです。何か知っていますか。","I want to rent some interesting DVDs for this weekend.^/ Do you know/ {any}?",["it","one"],"疑問文は any。"),
+q("p.95 ❶5)","卵が1つもありません。スーパーに行かなくては。","There are/ {not any}/ eggs.| I have to go to the supermarket.",["some","no any"],"否定は not any。"),
+q("p.95 ❷1)","ここにTシャツが何枚かあります。1枚は私ので、残りは姉のです。","There are some T-shirts here. One is mine.^/ {The others}/ are my sister's.",["Others","The other"],"残り全部は the others。"),
+q("p.95 ❷2)","これらの鳥は、大きな鳥より速く飛べます。","These birds can fly faster/ than/ the bigger/ {ones}.",["one","others"],"複数の birds なので ones。"),
+q("p.95 ❷3)","絵を描いた女の子もいれば、絵本を読んだ女の子もいました。","Some girls drew pictures,/ and/ {others}/ read picture books.",["the others","another"],"Some … others …。"),
+q("p.95 ❷4)","辞書が必要です。持っていますか。","I need a dictionary.^/ Do you have/ {one}?",["ones","another"],"どれでもよい1冊なので one。"),
+q("p.95 ❷5)","学校の前に車が2台あります。1台は新しく、もう1台は古いです。","There are two cars in front of our school.^/ One is new/ and/ {the other}/ is old.",["another","the others"],"2つのうち残りの1つは the other。"),
+q("p.95 ❷6)","私の自転車は古すぎます。別のものを買いたいです。","My bike is too old.^/ I want to buy/ {another}.",["the other","others"],"別のもう1つは another。"),
+q("p.95 ❸1)","その問題は両方とも難しいです。","{Both/ of}/ the questions/ are difficult.",["Either of","All of"],"「両方とも」は both of。"),
+q("p.95 ❸2)","生徒たち全員がすでに家に帰ってしまいました。","{All/ of}/ the students/ have already gone home.",["Each of","Every of"],"「全員」は all of。"),
+q("p.95 ❸3)","女の子たちにはそれぞれ大好きな歌手がいます。","{Each/ of}/ the girls/ has her own/ favorite singer.",["All of","Every of"],"has（単数）なので each of。"),
+q("p.95 ❸4)","あなたたちのうちのどちらか1人がコンサートに行くことができます。","{Either/ of}/ you/ can go/ to the concert.",["Both of","Neither of"],"「どちらか1人」は either of。"),
+q("p.95 ❸5)","私はどちらの先生も知りません。","I know/ {neither/ of}/ the teachers.",["either of","both of"],"know に not がないので neither of。"),
+q("p.95 ❹1)","私はアメリカの映画よりも日本の映画のほうが好きです。","I/ like/ Japanese/ movies/ {better/ than}/ American/ {ones}.",["better than … one","more than … ones"],"movies のくり返しは ones。"),
+q("p.95 ❹2)","私の姉は両方とも留学しています。","{Both/ of}/ my sisters/ are/ studying/ abroad.",["Both my of","Either of"],"Both of my sisters。"),
+q("p.95 ❹3)","生徒たちはそれぞれスピーチをしました。","{Each/ of}/ the students/ {made}/ a speech.",["Each of … make","Every of … made"],"Each of ～ は単数扱い。")
+]},
+{id:"L20",sec:"2学期の範囲（念のための復習）",name:"Lesson 20 関係詞3",sub:"カンマのある関係詞／where・when・why・how（p.58・59）",
+pts:[["カンマなし と カンマあり","two sons who … は「～した息子が2人」（ほかにもいるかもしれない）。two sons, who … は「息子は2人で、その2人は…」と説明を足す形です。"],["カンマの後に that は使えない",", who ／ , which にします。"],[", which は前の文全体も受ける","「そのことが～」と訳せるときは , which です。"],["where・when・why・how","場所→where、時→when、理由→why、方法→how。後ろは、主語も目的語もそろった文になります。"],["前置詞 + which で言いかえ","where ＝ at which／in which、when ＝ on which など。前置詞は、元の文で使うものを選びます（on the day）。"],["how と the way","「そのように」は how か the way のどちらか一方だけ。× the way how"]],
+items:[
+q("p.58 例文1","彼女には、俳優になった息子が2人います（ほかにも息子がいるかもしれません）。","She/ has/ two sons/ {who}/ became/ actors.",["which","whose"],"カンマがないので「俳優になった2人の息子」と限る形です。",{alt:["that"]}),
+q("p.58 例文2","彼女には息子が2人いて、2人とも俳優になりました。","She/ has/ two sons/,/ {who}/ became/ actors.",["that","which"],"カンマの後なので that は使えません。"),
+q("p.58 例文3","彼女は突然部活をやめ、そのことが私たちを驚かせました。","She/ suddenly left/ the club/,/ {which/ surprised}/ us.",["that surprised","who surprised"],"前の文全体を受けて「そのことが」。カンマ + which です。"),
+q("p.58 例文4","私たちが泊まったホテルはすばらしかったです。","The hotel/ {where/ we stayed}/ was/ wonderful.",["which we stayed","what we stayed"],"We stayed there. となる（there が where に変わる）ので where です。"),
+q("p.58 例文4の書きかえ","私たちが泊まったホテルはすばらしかったです。","The hotel/ {at/ which}/ we stayed/ was/ wonderful.",["to which","at where"],"stay at the hotel なので at which。where には前置詞をつけません。",{a:"The hotel where we stayed was wonderful.",alt:["in which"]}),
+q("p.58 注意","そこが、来年その試合が行われる場所です。","That's/ {where}/ the game/ will be held/ next year.",["which","what"],"the place が省略された形です。"),
+q("p.58 例文5","私はあなたに初めて会った日を覚えています。","I/ remember/ the day/ {when}/ I first/ met you.",["which","where"],"時を説明するので when です。",{alt:["that"]}),
+q("p.58 例文5の書きかえ","私はあなたに初めて会った日を覚えています。","I/ remember/ the day/ {on/ which}/ I first/ met you.",["at which","on when"],"on the day なので on which。",{a:"I remember the day when I first met you."}),
+q("p.58 注意","今こそ、それを始めるべき時です。","Now/ is/ {when}/ you/ should start/ it.",["where","which"],"the time が省略された形です。"),
+q("p.58 例文6","あなたが遅れた理由を教えてください。","Tell me/ the reason/ {why}/ you/ were late.",["which","how"],"the reason（理由）を説明するので why です。",{alt:["that"]}),
+q("p.58 例文7","そのようにして、その事故は起こりました。","That's/ {how}/ the accident/ happened.",["which","what"],"That's how ～「そのようにして～」。"),
+q("p.58 例文7の書きかえ","そのようにして、その事故は起こりました。","That's/ {the/ way}/ the accident/ happened.",["the how","way how"],"how と the way は、どちらか一方だけを使います。",{a:"That's how the accident happened."}),
+q("p.58 例文8","私たちはパリに滞在し、そこでトムに会いました。","We/ stayed/ in Paris/,/ {where}/ we met/ Tom.",["which","that"],"「そして、そこで」＝ , where。"),
+q("p.59 ❶1)(a)","ジョーンズさんには、東京に住んでいる娘が3人います（ほかにも娘がいるかもしれません）。","Mr. Jones/ has/ three daughters/ {who/ live}/ in Tokyo.",["which live","who lives"],"daughters は複数なので live。教科書では日本語に直す問題です。",{alt:["that live"]}),
+q("p.59 ❶1)(b)","ジョーンズさんには娘が3人いて、3人とも東京に住んでいます。","Mr. Jones/ has/ three daughters/,/ {who/ live}/ in Tokyo.",["that live","who lives"],"カンマがあると「娘は3人だけ」。教科書では日本語に直す問題です。"),
+q("p.59 ❶2)(a)","ミカは、ボールで遊ぶのが好きな猫を4匹飼っています（ほかにも猫がいるかもしれません）。","Mika/ has/ four cats/ {which/ like}/ to play/ with balls.",["which likes","where like"],"cats は複数なので like。教科書では日本語に直す問題です。",{alt:["that like"]}),
+q("p.59 ❶2)(b)","ミカは猫を4匹飼っていて、4匹ともボールで遊ぶのが好きです。","Mika/ has/ four cats/,/ {which/ like}/ to play/ with balls.",["that like","which likes"],"カンマの後なので that は使えません。教科書では日本語に直す問題です。"),
+q("p.59 ❷1)","それが、私がパーティーに参加しなかった理由です。","That's/ the reason/ {why}/ I didn't/ join/ the party.",["how","which"],"reason とくれば why です。",{alt:["that"]}),
+q("p.59 ❷2)","そのようにして、彼女は4つの言語を身につけました。","That's/ {how}/ she learned/ four languages.",["which","what"],"方法を表すので how。"),
+q("p.59 ❷3)","今日は、私がジェーンと映画に行く日です。","Today/ is/ the day/ {when}/ I will go/ to the movies/ with Jane.",["where","which"],"the day（時）なので when。期末Ⅲ7にも出た文です。",{alt:["that"]}),
+q("p.59 ❷4)","これは、私たちが2日間泊まるホテルです。","This/ is/ the hotel/ {where}/ we will stay/ for two days.",["which","how"],"stay の後に at が残っていないので where です。"),
+q("p.59 ❸1)","私がよく勉強する図書館には、古い本がたくさんあります。","The library/ {at/ which}/ I often study/ has/ a lot of old books.",["to which","on which"],"study at the library なので at which。期末Ⅴ5にも出た文です。",{a:"The library where I often study has a lot of old books.",alt:["in which"]}),
+q("p.59 ❸2)","私が名古屋に来た日を覚えていますか。","Do you/ remember/ the day/ {on/ which}/ I came/ to Nagoya?",["in which","at which"],"on the day なので on which。",{a:"Do you remember the day when I came to Nagoya?"}),
+q("p.59 ❸3)","このようにして、彼らは鹿児島から戻ってきました。","This/ is/ {the/ way}/ they/ came back/ from Kagoshima.",["the how","how way"],"how ＝ the way。",{a:"This is how they came back from Kagoshima."}),
+q("p.59 ❸4)","私たちは正午に沖縄に着きましたが、その時は雨が降っていました。","We/ arrived/ in Okinawa/ at noon/,/ {when/ it}/ was raining.",["where it","which it"],"and … at that time ＝ , when。期末Ⅴ4にも出た文です。",{a:"We arrived in Okinawa at noon, and it was raining at that time."}),
+q("p.59 ❹1)","私には姉が2人いて、彼女たちは音楽が好きです。","I/ have/ two/ sisters/,/ {who/ like}/ music.",["that like","who likes"],"sisters は複数なので like。カンマの後に that は使えません。"),
+q("p.59 ❹2)","アヤが突然シドニーへ行き、そのことが私を驚かせました。","Aya suddenly^/ went/ to/ Sydney/,/ {which/ surprised}| me.",["that surprised","who surprised"],"「そのことが」＝前の文全体を受ける , which。期末Ⅵ4にも出た文です。"),
+q("p.59 ❹3)","私たちは静岡を訪れ、そこで富士山を見ました。","We/ visited/ Shizuoka/,/ {where/ we/ saw}| Mt. Fuji.",["which we saw","that we saw"],"「そこで」＝ , where。")
+]},
+{id:"P8",sec:"2学期の範囲（念のための復習）",name:"Plus 8 関係詞",sub:"whoever・whatever・however など（p.60・61）",
+pts:[["～ever の2つの意味","①「～する人（もの・時・所）なら誰（何・いつ・どこ）でも」 ②「たとえ誰が（何が・いつ・どこで）～しようとも」。"],["どれを使う？","人→whoever、もの→whatever、決まった中から選ぶ→whichever、時→whenever、場所→wherever。"],["however + 形容詞・副詞","「どんなに～でも」。形容詞をすぐ後ろにくっつけます（however difficult the situation is）。"],["no matter で言いかえ","②の意味のときは no matter who／what／which／when／where／how。× no matter whoever"],["whoever の動詞","whoever が主語なら、動詞は単数の形です（whoever needs help）。"]],
+items:[
+q("p.60 例文1","私たちは、助けが必要な人は誰でも助けたいです。","We/ want/ to help/ {whoever/ needs}/ help.",["whoever need","whomever needs"],"needs の主語なので whoever。動詞は単数の形です。"),
+q("p.60 例文1の書きかえ","私たちは、助けが必要な人は誰でも助けたいです。","We/ want/ to help/ {anyone/ who}/ needs/ help.",["anyone whoever","anyone which"],"whoever ＝ anyone who。",{a:"We want to help whoever needs help.",alt:["anybody who"]}),
+q("p.60 例文2","好きなものをどれでも選びなさい。","Choose/ {whichever/ you/ like}.",["whoever you like","whichever like you"],"決まった中から「どれでも」は whichever。"),
+q("p.60 例文3","欲しいものは何でもあげましょう。","I'll/ give you/ {whatever/ you/ want}.",["whatever want you","whoever you want"],"「～するものは何でも」は whatever。"),
+q("p.60 例文4","あなたが誰であろうとも、歓迎します。","You're/ welcome/,/ {whoever/ you/ are}.",["whoever are you","whatever are you"],"疑問文ではないので you are の順です。"),
+q("p.60 例文4の書きかえ","あなたが誰であろうとも、歓迎します。","You're/ welcome/,/ {no/ matter/ who}/ you are.",["no matter whoever","not matter who"],"no matter の後は ever をつけません。",{a:"You're welcome, whoever you are."}),
+q("p.60 例文5","どれを選ぼうとも、あなたは満足するでしょう。","{Whichever/ you/ choose},| you'll be satisfied.",["Whichever choose you","Whoever choose you"],"「どれを～しようとも」は whichever。"),
+q("p.60 例文6","何が起ころうとも、彼はいつも落ち着いています。","He/ is/ always calm/,/ {whatever/ happens}.",["whatever happen","however happens"],"whatever が主語なので happens と s がつきます。"),
+q("p.60 例文6の書きかえ","何が起ころうとも、彼はいつも落ち着いています。","He/ is/ always calm/,/ {no/ matter/ what}/ happens.",["no matter whatever","no matter how"],"whatever ＝ no matter what。",{a:"He is always calm, whatever happens."}),
+q("p.60 例文7","私は東京に行く時はいつでもリサに会います。","I/ see Lisa/ {whenever}/ I go/ to Tokyo.",["whatever","whoever"],"「～する時はいつでも」は whenever。"),
+q("p.60 例文8","どこでもお好きな所にお座りください。","Please/ take a seat/ {wherever}/ you/ like.",["whoever","however"],"場所なので wherever。"),
+q("p.60 例文9","いつ私が彼女を訪ねても、彼女の部屋はきれいです。","{Whenever}/ I visit her,/ her room/ is clean.",["Whatever","Whoever"],"「いつ～しようとも」も whenever。"),
+q("p.60 例文10","どこへ行こうとも、彼にはいつも2人のボディーガードがついています。","{Wherever}/ he goes,/ he/ always has/ two bodyguards.",["Whichever","Whatever"],"「どこへ～しようとも」は wherever。"),
+q("p.60 例文11","状況がどんなに難しくても、彼は決してあきらめません。","He/ never gives up/,/ {however/ difficult}/ the situation/ is.",["whatever difficult","difficult however"],"however のすぐ後ろに形容詞を置きます。"),
+q("p.60 例文11の書きかえ","状況がどんなに難しくても、彼は決してあきらめません。","He/ never gives up/,/ {no/ matter/ how}/ difficult/ the situation/ is.",["no matter however","no matter what"],"however ＝ no matter how。",{a:"He never gives up, however difficult the situation is."}),
+q("p.61 ❶1)","来たい人は誰でも歓迎します。","I/ will welcome/ {whoever}/ wants/ to come.",["whomever","whatever"],"welcome の後ろですが、wants の主語なので whoever です。"),
+q("p.61 ❶2)","興味あるものはどちらでも読んでください。","Read/ {whichever}/ you/ are/ interested in.",["whoever","however"],"「どちらでも」は whichever。"),
+q("p.61 ❶3)","必要な物は何でも知らせてください。","Let me know/ {whatever}/ you/ need.",["whoever","however"],"「何でも」は whatever。"),
+q("p.61 ❶4)","彼らが誰であろうとも、私は彼らと話すつもりはありません。","I/ will not/ talk/ to them/,/ {whoever}/ they/ are.",["wherever","however"],"「誰であろうとも」は whoever。"),
+q("p.61 ❷1)","どんなに背が高くても、あなたはあのりんごに手が届きません。","{However/ tall}/ you are,/ you/ can't reach/ that apple.",["Whatever tall","Tall however"],"however + 形容詞。教科書では日本語に直す問題です。"),
+q("p.61 ❷2)","世界のどこに住んでいようとも、英語は役に立ちます。","{Wherever}/ you live/ in the world,/ English/ is useful.",["Whatever","Whichever"],"教科書では日本語に直す問題です。"),
+q("p.61 ❷3)","マイクは北海道を訪れる時はいつでも、スキーに行きます。","{Whenever}/ Mike visits/ Hokkaido,/ he/ goes skiing.",["Whatever","Whoever"],"教科書では日本語に直す問題です。"),
+q("p.61 ❸1)","何が起ころうとも、私はいつもあなたのそばにいます。","I/ will/ always be/ with you/,/ {whatever}/ happens.",["whoever","however"],"no matter what ＝ whatever。期末Ⅴ6にも出た文です。",{a:"I will always be with you, no matter what happens."}),
+q("p.61 ❸2)","両親は、私が行きたい所ならどこへでも連れて行ってくれます。","My parents/ take me/ {wherever}/ I want/ to go.",["whenever","whatever"],"any place ＝ wherever。期末Ⅴ7にも出た文です。",{a:"My parents take me any place I want to go."}),
+q("p.61 ❸3)","相手が誰であろうとも、人には親切にすべきです。","You/ should/ be kind/ to others/,/ {whoever}/ they/ are.",["wherever","however"],"no matter who ＝ whoever。",{a:"You should be kind to others, no matter who they are."}),
+q("p.61 ❹1)","父は出かける時はいつでも傘を持っていきます。","My father^/ takes/ his umbrella/ {whenever/ he/ goes out}.",["whatever he goes out","whenever goes he out"],"whenever + 主語 + 動詞の順です。"),
+q("p.61 ❹2)","この店で売っているものは何でも新鮮です。","{Whatever/ they/ sell}/ in/ this shop/ is/ fresh.",["Whatever sell they","They whatever sell"],"Whatever … this shop までが主語です。期末Ⅵ5にも出た文です。"),
+q("p.61 ❹3)","どんなにひまでも、私はテレビゲームをしたくありません。","I don't want^/ to/ play/ video games/,/ {however/ free/ I/ am}.",["however I am free","whatever free I am"],"free を however のすぐ後ろに置きます。")
+]},
+{id:"R2",sec:"2学期の範囲（念のための復習）",name:"2学期期末のふり返り",sub:"期末テストから16問（関係詞・分詞ほか）",
+pts:[["with + O + 分詞","「Oが～した状態で」。with the windows closed。leave は文の動詞なので、ここには入りません。"],["have + O + 過去分詞","「Oを～してもらう」。車は「きれいにされる」側なので cleaned。"],["完了形の分詞構文","前からのこと・先に終わったことは Having + 過去分詞。"],["主語が違う分詞構文","文の後半と主語が違うときは、主語を残します（It being …）。"],["where か which か","後ろの文に目的語が抜けていれば which、抜けていなければ where（＝前置詞 + which）。"],["～ever","whatever（何でも）／wherever（どこでも）／whenever（いつでも）。"]],
+items:[
+q("期末Ⅱ1","ホテルに着いたらすぐにメールを送ります。","I'll/ send you/ an email/ as soon as/ I/ {arrive}/ at the hotel.",["will arrive","arrived"],"as soon as ～ の中は、未来のことでも現在形です。"),
+q("期末Ⅱ3","電車に乗り遅れました。家を出る前に時刻表を確かめるべきでした。","I missed the train.^ I/ should/ {have/ checked}/ the timetable/ before/ I left home.",["check","had checked"],"「～すべきだった（のにしなかった）」は should have + 過去分詞。"),
+q("期末Ⅲ3","私はその本が新聞で宣伝されているのを見ました。","I/ saw/ the book/ {advertised}/ in the paper.",["advertising","advertise"],"本は「宣伝される」側なので過去分詞です。"),
+q("期末Ⅲ9","あれは私たちが去年の8月に訪れたホテルです。","That/ is/ the hotel/ {which}/ we visited/ last August.",["where","when"],"visited の目的語が抜けているので which。場所だからいつも where、ではありません。",{alt:["that"]}),
+q("期末Ⅲ10","私は時々メグに電話をします。彼女は北海道に住んでいます。","I/ sometimes call/ Meg,/ {who}/ lives/ in Hokkaido.",["that","which"],"Meg は1人に決まっている名前なので、前にカンマをつけて , who とします。"),
+q("期末Ⅳ1","その女性は車をきれいにしてもらいました。","The lady/ {had}/ her car/ {cleaned}.",["was … cleaned","had … cleaning"],"have + O + 過去分詞。was にすると「女性がきれいにされた」になってしまいます。",{alt:["got cleaned"]}),
+q("期末Ⅳ2","英語で自分の言いたいことを伝えられますか。","Can you/ make/ {yourself/ understood}/ in English?",["yourself understand","you understood"],"make oneself understood で「自分の言いたいことを伝える」。"),
+q("期末Ⅳ5","その情報から判断すると、その歌手は近く来日するでしょう。","{Judging/ from}/ the information,| the singer will come to Japan soon.",["Considering from","Judged from"],"judging from ～「～から判断すると」。considering は from なしで「～を考慮すれば」。",{alt:["Judging by"]}),
+q("期末Ⅳ7","弟は窓を閉めて音楽を聴いていました。","My brother/ was listening/ to music/ {with}/ the windows/ {closed}.",["leave … closed","with … closing"],"with + O + 過去分詞「Oが～された状態で」。",{alt:["with shut"]}),
+q("期末Ⅴ1","休暇の時期だったので、電車は満員でした。","{It/ being}/ the holiday season,| the train was full.",["Being it","It was"],"後半の主語は the train。主語が違うので It を残して being にします。",{a:"Because it was the holiday season, the train was full."}),
+q("期末Ⅴ2","長い間歩いたので、今とても疲れています。","{Having/ walked}/ for a long time,| I'm very tired now.",["Walking been","Having walking"],"歩いたのは「今」より前。時がずれるので Having + 過去分詞です。",{a:"Because I walked for a long time, I'm very tired now."}),
+q("期末Ⅴ3","タクは私がEメールを送った男の子です。","Taku/ is/ the boy/ {to/ whom}/ I sent/ an email.",["to who","to that"],"最後の to を前に出します。前置詞の後は whom で、that は使えません。",{a:"Taku is the boy whom I sent an email to."}),
+q("期末Ⅴ4","私たちは正午に沖縄に着きましたが、その時は雨が降っていました。","We/ arrived/ in Okinawa/ at noon,/ {when/ it}/ was raining.",["where it","which it"],"and … at that time を、, when 1語にまとめます。",{a:"We arrived in Okinawa at noon, and it was raining at that time."}),
+q("期末Ⅴ5","私がよく勉強する図書館には、古い本がたくさんあります。","The library/ {at/ which}/ I often study/ has/ a lot of old books.",["the place","to which"],"where ＝ 前置詞 + which。study at the library なので at which。",{a:"The library where I often study has a lot of old books.",alt:["in which"]}),
+q("期末Ⅴ7","両親は、私が行きたい所ならどこへでも連れて行ってくれます。","My parents/ take me/ {wherever}/ I want/ to go.",["whenever","whatever"],"場所なので wherever。whenever は「いつでも」です。",{a:"My parents take me any place I want to go."}),
+q("期末Ⅵ5","この店で売っているものは何でも新鮮です。","{Whatever/ they/ sell}/ in/ this shop/ is/ fresh.",["Whatever sell they","They whatever sell"],"Whatever they sell in this shop までが主語で、その後に is が来ます。")
+]}
+];
+
+const $=s=>document.querySelector(s),KEY="ronpyo_gakunenmatsu_v1";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={r:{},name:""};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ALL=[];
+const PROPER=/^(“|I|I'll|I'm|Tony|Russia|Brazil|John|Jim|Ted|Bob|Canada|Niseko|Judy|Rumi|Ken|Ken's|Tom|Taku|Picasso|Ms|Mr|Mika|Tokyo|Nick|Jane|Kenta|Mike|Lisa|Jack|Ann|Kei|Paul|Bill|Kate|Kenji|Ben|Rika|Meg|Nancy|Miki|Aya|Kumi|Steve|Richard|Kana|Lucy)/;
+UNITS.forEach(u=>u.items.forEach((it,i)=>{
+  it.id=u.id+"|"+it.src+"|"+u.items.slice(0,i).filter(x=>x.src===it.src).length;it.u=u;
+  let t=it.en,head="",tail="";
+  if(t.includes("^")){[head,t]=t.split("^")}
+  if(t.includes("|")){[t,tail]=t.split("|")}
+  it.head=head.trim();it.tail=tail.trim();
+  it.chips=t.replace(/[{}]/g,"").split("/").map(x=>x.trim()).filter(Boolean).map(x=>x===","?x:x.replace(/[.?]$/,""));
+  if(!it.head&&!PROPER.test(it.chips[0]))it.chips[0]=it.chips[0][0].toLowerCase()+it.chips[0].slice(1);
+  it.txt=it.en.replace(/[\/^|]/g," ").replace(/\{\s+/g,"{").replace(/\s+\}/g,"}").replace(/\s+/g," ").replace(/ ,/g,",").replace(/\} ([.?,;!])/g,"}$1").replace(/“ /g,"“").replace(/ ”/g,"”").replace(/ \?/g,"?").trim();
+  it.full=it.txt.replace(/[{}]/g,"");
+  it.gaps=[...it.txt.matchAll(/\{(.*?)\}/g)].map(x=>x[1]);
+  it.key=it.gaps.join(" … ");it.words=it.gaps.join(" ");
+  ALL.push(it)}));
+const BY={};ALL.forEach(x=>BY[x.id]=x);
+const R=id=>S.r[id]||(S.r[id]={s:0,w:0,l:0});
+const peek=id=>S.r[id]||{s:0,w:0,l:0};
+const day=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const STEP={1:"① えらぶ",2:"② ならべる",3:"③ 書く",4:"聞いて書く"};
+const markEn=it=>esc(it.txt).replace(/\{(.*?)\}/g,'<span class="ans">$1</span>');
+const gapEn=it=>esc(it.txt).replace(/\{(.*?)\}/g,(m,g)=>g.split(" ").map(()=>'(<span class="gap"></span>)').join(" "));
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let backTo=null;
+function page(title,html,back){try{speechSynthesis.cancel()}catch(e){}$("#ttl").textContent=title;$("#m").innerHTML=html;backTo=back||null;$("#back").hidden=!back;scrollTo(0,0)}
+$("#back").onclick=()=>backTo&&backTo();$("#help").onclick=help;
+const on=(s,f)=>document.querySelectorAll(s).forEach(e=>e.onclick=()=>f(e));
+const cnt=(a,n)=>a.filter(x=>peek(x.id).s>=n).length;
+
+function home(){
+  page("論理表現 学年末対策",
+  `<p class="sub">⭕ は「何も見ずに書けた」、◎ は「別の日にも書けた」数です。</p>`+
+  UNITS.map((u,i)=>{const a=cnt(u.items,3),b=cnt(u.items,4),n=u.items.length;return (u.sec&&(i===0||UNITS[i-1].sec!==u.sec)?`<h3>${u.sec}</h3>`:"")+`<button class="row" data-u="${u.id}"><span><b>${u.name}</b><small>${u.sub}</small><div class="bar"><i style="width:${a/n*100}%"></i></div></span><span class="cnt">⭕ ${a}/${n}<br>◎ ${b}</span></button>`}).join("")+
+  `<button class="btn pri" id="all">全部の単元から出す</button>
+  <div class="tools"><button class="btn" id="find">🔍 さがす</button><button class="btn" id="rank">まちがえた問題</button><button class="btn" id="prt">🖨 プリント</button><button class="btn" id="send">先生に送る</button></div>`);
+  on("[data-u]",e=>unit(UNITS.find(u=>u.id===e.dataset.u)));
+  $("#all").onclick=()=>unit({id:"ALL",name:"全部の単元",sub:"",items:ALL});
+  $("#find").onclick=find;$("#rank").onclick=rank;$("#prt").onclick=prt;$("#send").onclick=send}
+
+let C={mode:"auto",f:"all",o:"seq"};
+function unit(u){
+  const seg=(k,o)=>`<div class="seg" data-k="${k}">${o.map(([v,t])=>`<button data-v="${v}" class="${C[k]===v?"on":""}" aria-pressed="${C[k]===v}">${t}</button>`).join("")}</div>`;
+  const pool=()=>u.items.filter(x=>C.f==="all"||(C.f==="yet"?peek(x.id).s<3:peek(x.id).l>0));
+  page(u.name,(u.pts?`<button class="btn" id="pts" style="margin-bottom:14px">📖 ポイントを先に読む</button>`:"")+
+  `<h3>練習のしかた</h3>${seg("mode",[["auto","おまかせ（①→②→③）"],["1","① えらぶ"],["2","② ならべる"],["3","③ 書く"],["4","聞いて書く"]])}
+  <p class="sub" id="md" style="margin-top:-8px"></p>
+  <h3>出す問題</h3>${seg("f",[["all","全部"],["yet","まだ⭕でない"],["miss","まちがえた問題"]])}
+  <h3>順番</h3>${seg("o",[["seq","教科書の順"],["rnd","バラバラ"]])}
+  <button class="btn pri" id="go"></button>`,home);
+  const upd=()=>{const n=pool().length;$("#md").textContent={auto:"5問ずつ、同じ文を「えらぶ→ならべる→書く」と進みます。まだ⭕でない問題が先に出ます。",1:"合うものを選びます。",2:"語句を押して、英文を作ります。",3:"テストと同じように、つづりまで自分で書きます。",4:"英文を聞いて、空いている所を書きます（音が出ます）。"}[C.mode];
+    $("#go").textContent=n?`始める（${C.mode==="auto"?Math.min(5,n):n}問）`:"あてはまる問題がありません";$("#go").disabled=!n};upd();
+  on("[data-v]",e=>{const k=e.parentNode.dataset.k;C[k]=e.dataset.v;e.parentNode.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b===e);b.setAttribute("aria-pressed",b===e)});upd()});
+  if(u.pts)$("#pts").onclick=()=>points(u);
+  $("#go").onclick=()=>{let p=pool();if(C.o==="rnd")p=shuf(p);
+    if(C.mode==="auto"){p=p.filter(x=>peek(x.id).s<3).concat(p.filter(x=>peek(x.id).s>=3)).slice(0,5);run(u,p.map(x=>({it:x,st:1})),true)}
+    else run(u,p.map(x=>({it:x,st:+C.mode})),false)}}
+function points(u){page(u.name+" ポイント",`<div class="card">${u.pts.map(p=>`<div class="pt"><b>${esc(p[0])}</b>${esc(p[1])}</div>`).join("")}</div>
+  <h2>英文の一覧</h2><div class="card">${u.items.map(list).join("")}</div>`,()=>unit(u));bindSay()}
+const list=it=>`<div class="pt"><small class="sub">${it.src}</small><div>${esc(it.ja)}</div><div class="en" style="font-size:17px;line-height:1.6">${markEn(it)} <button class="btn" style="width:auto;min-height:44px;padding:4px 12px;font-size:15px" data-say="${esc(it.full)}" aria-label="英文を聞く">🔊</button></div></div>`;
+const bindSay=()=>on("[data-say]",e=>say(e.dataset.say));
+
+const norm=s=>s.replace(/[’‘´`]/g,"'").replace(/[‐‑–−ー]/g,"-").replace(/\s+/g," ").trim();
+let Q=null;
+function run(u,cards,auto){Q={u,cards,auto,i:0,ok:0,first:0,miss:new Set()};show()}
+function show(){
+  const c=Q.cards[Q.i];if(!c)return fin();
+  const it=c.it,st=c.st;
+  const prompt=st===4?`<button class="btn" id="play" style="margin:8px 0">🔊 もう一度聞く</button>`:
+    (it.a?`<div class="sub" style="margin-top:8px">ほぼ同じ意味の文にする</div><div class="en" style="font-size:18px;line-height:1.6;margin-bottom:8px">(a) ${esc(it.a)}</div>`:`<div class="ja">${esc(it.ja)}</div>`)+(it.h&&st!==2?`<div class="sub">使う語：[ ${it.h} ]</div>`:"");
+  let body="";
+  if(st===1)body=`<div class="en">${gapEn(it)}</div>${shuf([it.key,...it.ng]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}`;
+  if(st===2)body=`${it.head?`<div class="en">${esc(it.head)} …</div>`:""}<div class="chips line" id="ln" aria-label="作った文"></div><div class="chips" id="bk"></div>${it.tail?`<div class="en">… ${esc(it.tail)}</div>`:""}`;
+  if(st>=3)body=`<form id="fm"><div class="en">${esc(it.txt).replace(/\{(.*?)\}/g,(m,g)=>g.split(" ").map(w=>`<input autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" aria-label="答え" style="width:${Math.max(84,Math.min(150,w.length*13+24))}px">`).join(""))}</div><button hidden></button></form>`;
+  page(Q.u.name,`<div class="tag"><b>${STEP[st]}</b><span>${Q.i+1} / ${Q.cards.length}</span></div><div class="bar" style="margin:4px 0 12px"><i style="width:${Q.i/Q.cards.length*100}%"></i></div>
+  <div class="card"><div class="tag"><span>${it.src}</span></div>${prompt}${body}</div>
+  <div class="two" id="act"><button class="btn" id="dk">わからない</button>${st>1?`<button class="btn pri" id="chk">答え合わせ</button>`:""}</div><div id="rs"></div>`,()=>{Q.u.id==="MISS"?rank():unit(Q.u)});
+  $("#dk").onclick=()=>judge(c,false,"");
+  if(st===1)on(".opt",e=>judge(c,e.dataset.o===it.key,e.dataset.o));
+  if(st===2){
+    let b=shuf(it.chips.map((t,i)=>({t,i}))),l=[];const dr=()=>{$("#ln").innerHTML=l.map(x=>`<button data-l="${x.i}">${esc(x.t)}</button>`).join("");$("#bk").innerHTML=b.map(x=>`<button data-b="${x.i}">${esc(x.t)}</button>`).join("");
+      on("[data-b]",e=>{const k=b.findIndex(x=>x.i==e.dataset.b);l.push(b.splice(k,1)[0]);dr()});on("[data-l]",e=>{const k=l.findIndex(x=>x.i==e.dataset.l);b.push(l.splice(k,1)[0]);dr()});$("#chk").disabled=b.length>0;$("#chk").style.opacity=b.length?.45:1};dr();
+    $("#chk").onclick=()=>{const mine=l.map(x=>x.t).join(" ");judge(c,mine===it.chips.join(" "),mine)}}
+  if(st>=3){
+    const ins=[...document.querySelectorAll("#fm input")];
+    ins.forEach((x,i)=>x.addEventListener("input",()=>{if(/[\s　]$/.test(x.value)){x.value=x.value.trim();if(x.value&&ins[i+1])ins[i+1].focus()}}));
+    const go=()=>{const mine=norm(ins.map(x=>x.value).join(" "));if(!mine){ins[0].focus();return}
+      const okk=[it.words,...(it.alt||[])].map(norm);let note="";const ok=okk.includes(mine);
+      if(!ok&&okk.some(a=>a.toLowerCase()===mine.toLowerCase()))note="大文字・小文字が違います。期末テストでは、これも × になります。";
+      judge(c,ok,ins.map(x=>x.value.trim()||"＿").join(" "),note)};
+    $("#chk").onclick=go;$("#fm").onsubmit=e=>{e.preventDefault();go()};
+    if(st===4){$("#play").onclick=()=>say(it.full);say(it.full)}}
+}
+function judge(c,ok,mine,note){
+  const it=c.it,r=R(it.id),st=c.st;
+  if(!c.re){Q.first++;if(ok)Q.ok++}
+  if(ok){
+    if(st<3){r.s=Math.max(r.s,st)}
+    if(st===3){const d=day();if(r.s<3){r.s=3;r.d=d}else if(r.s===3&&r.d!==d)r.s=4}
+    if(!c.re&&st>=r.l)r.l=0;
+    if(Q.auto&&st<3)Q.cards.splice(Math.min(Q.i+5,Q.cards.length),0,{it,st:st+1});
+  }else{r.w++;r.l=Math.max(r.l,Math.min(st,3));if(r.s>=3&&st===3)r.s=2;Q.miss.add(it.id);
+    Q.cards.splice(Math.min(Q.i+4,Q.cards.length),0,{it,st,re:true})}
+  save();
+  document.querySelectorAll(".opt,.chips button,#fm input").forEach(e=>e.disabled=true);$("#act").hidden=true;
+  const why=`<div id="ex"><p style="margin:8px 0">${esc(it.ex)}</p></div>`;
+  const ask=ok&&st===3;
+  $("#rs").innerHTML=`<div class="card res ${ok?"ok":"ng"}" role="status"><h2>${ok?"⭕ 正解":"✕ もう一度あとで出ます"}</h2>
+   ${!ok&&mine?`<div class="sub">あなたの答え：${esc(mine)}</div>`:""}${note?`<p style="margin:4px 0;color:var(--ng);font-weight:700">${note}</p>`:""}
+   <div class="en" style="line-height:1.7">${markEn(it)}</div>${it.a||st===4?`<div>${esc(it.ja)}</div>`:""}${it.alt&&st>=3?`<div class="sub">別の答え：${it.alt.map(esc).join("／")}</div>`:""}
+   ${ask?`<p style="margin:10px 0 6px"><b>なぜこの形になる？</b> 自分の言葉で言ってから、解説を見よう。</p><button class="btn" id="sx">解説を見る</button><div id="hx" hidden>${why}</div>`:why}
+   <div class="two" style="margin-top:10px"><button class="btn" data-say="${esc(it.full)}">🔊 聞く</button><button class="btn pri" id="nx">次へ</button></div></div>`;
+  bindSay();if(ask)$("#sx").onclick=()=>{$("#hx").hidden=false;$("#sx").hidden=true};
+  $("#nx").onclick=()=>{Q.i++;show()};$("#rs").scrollIntoView({block:"nearest"});$("#nx").focus({preventScroll:true})}
+function fin(){const ms=[...Q.miss].map(i=>BY[i]);
+  page("おつかれさま",`<div class="card"><h2>1回目で正解：${Q.ok} / ${Q.first}</h2>${ms.length?`<p>もう一度見ておきたい文</p>${ms.map(list).join("")}`:"<p>全部1回目で正解しました。</p>"}</div>
+  <div class="two"><button class="btn" id="hm">ホーム</button><button class="btn pri" id="ag">続ける</button></div>`,home);bindSay();const u=Q.u;$("#hm").onclick=home;$("#ag").onclick=()=>u.id==="MISS"?rank():unit(u)}
+
+function find(){page("さがす",`<input class="txt" id="qs" placeholder="英語・日本語・ページ（例：than、2倍、p.67）" aria-label="さがす言葉"><p class="sub" id="qn"></p><div class="card" id="ql" hidden></div>`,home);
+  $("#qs").oninput=()=>{const k=$("#qs").value.trim().toLowerCase();const a=k?ALL.filter(x=>(x.full+x.ja+x.src+x.ex+(x.a||"")).toLowerCase().includes(k)):[];$("#qn").textContent=k?a.length+"件":"";$("#ql").hidden=!a.length;$("#ql").innerHTML=a.map(x=>list(x)+`<div class="sub">${hist(x)}</div>`).join("");bindSay()};$("#qs").focus()}
+const hist=x=>{const r=peek(x.id);return `${["まだ","① えらべた","② ならべられた","⭕ 書けた","◎ 別の日にも書けた"][r.s]}${r.w?`・まちがい ${r.w}回`:""}`};
+const missed=()=>ALL.filter(x=>peek(x.id).w>0).sort((a,b)=>peek(b.id).w-peek(a.id).w);
+function rank(){const a=missed();page("まちがえた問題",a.length?`<button class="btn pri" id="re" style="margin-bottom:12px">上から10問を書いて練習</button><div class="card">${a.map(x=>list(x)+`<div class="sub">${hist(x)}</div>`).join("")}</div>`:`<div class="card">まだありません。練習すると、回数の多い順にここへ並びます。</div>`,home);bindSay();
+  if(a.length)$("#re").onclick=()=>run({id:"MISS",name:"まちがえた問題",items:a},a.slice(0,10).map(x=>({it:x,st:3})),false)}
+function prt(){page("プリント",`<h3>単元</h3><div class="seg" id="pu">${UNITS.map((u,i)=>`<button data-p="${u.id}" class="${i<14?"on":""}" aria-pressed="${i<14}">${u.name}</button>`).join("")}</div>
+  <h3>形</h3><div class="seg" id="pf"><button data-f="3" class="on">（　）に書く</button><button data-f="2">並べかえ</button></div><h3>順番</h3><div class="seg" id="po"><button data-f="seq" class="on">教科書の順</button><button data-f="rnd">バラバラ</button></div>
+  <button class="btn pri" id="pg">印刷する（答えは最後のページ）</button><p class="sub">LINEの中で開いていると印刷できないことがあります。Safari や Chrome で開いてください。</p>`,home);
+  on("[data-p]",e=>{e.classList.toggle("on");e.setAttribute("aria-pressed",e.classList.contains("on"))});on("[data-f]",e=>{e.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===e))});
+  $("#pg").onclick=()=>{const ids=[...document.querySelectorAll("#pu .on")].map(e=>e.dataset.p);let a=ALL.filter(x=>ids.includes(x.u.id));if(!a.length)return;if($("#po .on").dataset.f==="rnd")a=shuf(a);const two=$("#pf .on").dataset.f==="2";
+    const blank=x=>esc(x.txt).replace(/\{(.*?)\}/g,(m,g)=>g.split(" ").map(()=>"(　　　　　　)").join(" "));
+    $("#paper").innerHTML=`<h2>論理表現 ${UNITS.filter(u=>ids.includes(u.id)).map(u=>u.name).join("・")}　　名前</h2><ol>${a.map(x=>`<li>${x.a?`<span class="e">(a) ${esc(x.a)}</span>`:esc(x.ja)}${x.h&&!two?` [${x.h}]`:""}<br><span class="e">${two?`${esc(x.head)} ( ${shuf(x.chips).map(esc).join(" / ")} ) ${esc(x.tail)}<br>＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿`:blank(x)}</span></li>`).join("")}</ol><div class="k"><h2>答え</h2><ol>${a.map(x=>`<li class="e">${two?esc(x.full):esc(x.key)}${!two&&x.alt?`（${x.alt.map(esc).join("／")}）`:""}　<small>${x.src}</small></li>`).join("")}</ol></div>`;print()}}
+function send(){const mk=()=>{const n=S.name?`名前：${S.name}\n`:"";const m=missed().slice(0,5);return `【論理表現 練習の記録】\n${n}${new Date().toLocaleDateString("ja-JP")}\n`+UNITS.map(u=>`${u.name}：⭕${cnt(u.items,3)}/${u.items.length}（◎${cnt(u.items,4)}）`).join("\n")+(m.length?"\n\nまちがいの多い文\n"+m.map(x=>`・${x.full}（${peek(x.id).w}回）`).join("\n"):"")};
+  page("先生に送る",`<p>練習の記録を、LINEなどで先生に送れます。自動では送られません。</p><input class="txt" id="nm" placeholder="名前（書かなくてもよい）" aria-label="名前" value="${esc(S.name)}"><p></p><textarea id="tx" readonly aria-label="送る内容"></textarea><p></p><button class="btn pri" id="sh">送る</button><p class="sub" id="sm" role="status"></p>`,home);
+  $("#tx").value=mk();$("#nm").oninput=()=>{S.name=$("#nm").value;save();$("#tx").value=mk()};
+  $("#sh").onclick=async()=>{const t=$("#tx").value;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
+    try{await navigator.clipboard.writeText(t);$("#sm").textContent="コピーしました。LINEを開いて貼り付けてください。"}catch(e){$("#tx").select();$("#sm").textContent="上の文を長押ししてコピーし、LINEに貼り付けてください。"}}}
+function help(){const b=backTo;const p=[["おすすめの進め方","単元を選び、「おまかせ」で始めます。5問の文を「えらぶ→ならべる→書く」と進みます。まちがえた問題は、少しあとでもう一度出ます。"],["⭕ と ◎","⭕ は、何も見ずに書けた印です。別の日にもう一度書けると ◎ になります。テスト前は全部 ◎ を目指しましょう。「書く」でまちがえると、印はいったん外れます。"],["書くときの注意","（　）1つに1語です。スペースを押すと次の（　）へ進みます。期末テストの答案用紙に「大文字・小文字の誤りは×」とあったので、このアプリも同じように採点します。"],["なぜ？と聞かれたら","「書く」で正解すると、理由を聞かれます。声に出して自分の言葉で言ってから、解説を見てください。"],["聞いて書く","英文を聞いて書く練習です。音が出ないときは、音量とマナーモードを確かめ、LINEの中ではなく Safari や Chrome で開いてください。"],["そのほか","「さがす」は英語・日本語・ページで探せます。「まちがえた問題」は回数の多い順です。「プリント」で紙にも出せます。"],["記録について","記録は、このスマホのこのブラウザの中だけに残ります。別のスマホやブラウザで開くと、最初からになります。"]];
+  page("使い方",`<div class="card">${p.map(x=>`<div class="pt"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>`,home)}
+home();
+</script></body></html>
