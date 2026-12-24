@@ -263,7 +263,7 @@
 
 <header>
   <h1>ターゲット1200 フラッシュカード</h1>
-  <div class="build">全17セット・1〜1700（単語＋熟語）・build v2（1900版v21と同じ仕様＋💡今日のアドバイス）</div>
+  <div class="build">全17セット・1〜1700（単語＋熟語）・build v3（報告文に📝4択テストの結果が出ます）</div>
 </header>
 
 <div class="tabs">
@@ -758,6 +758,27 @@ function aggregateDailyStats(startDaysAgo, endDaysAgo){
   return { right, wrong, wordCount: wordSet.size, modes };
 }
 
+// 報告文の「4択テストの結果」（直近7日間）
+function buildChoiceReport(c){
+  const total = c.right + c.wrong;
+  if(total === 0) return '📝 4択テストの結果\n・今週はまだ受けていません\n\n';
+  let t = `📝 4択テストの結果\n・正解：${c.right}／${total}問（${Math.round(c.right / total * 100)}%）\n`;
+  const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - 6);
+  const rounds = (progress.choiceRounds || []).filter(r => r.t >= start.getTime()).slice(-5);
+  rounds.forEach(r => {
+    const d = new Date(r.t);
+    t += `・${d.getMonth()+1}/${d.getDate()} ${r.name}：${r.right}／${r.total}問\n`;
+  });
+  const last = {};
+  for(let n = 6; n >= 0; n--) Object.assign(last, ((progress.dailyStats || {})[dateNDaysAgo(n)] || {}).choiceLast || {});
+  const ng = Object.keys(last).map(Number).filter(no => last[no] === 0).sort((a,b) => a - b).map(dataByNo).filter(Boolean);
+  if(ng.length > 0){
+    t += `・もう一度見たい単語（${ng.length}語）\n` + ng.slice(0,15).map(w => `　No.${w.no} ${w.w}`).join('\n') + '\n';
+    if(ng.length > 15) t += `　ほか${ng.length - 15}語\n`;
+  } else if(Object.keys(last).length > 0) t += '・まちがえた単語は、すべて正解に直せました！\n';
+  return t + '\n';
+}
+
 function buildWeeklyReportText(){
   const thisWeek = aggregateDailyStats(6, 0);
   const lastWeek = aggregateDailyStats(13, 7);
@@ -790,6 +811,7 @@ function buildWeeklyReportText(){
     + `・「わかった」率：${totalAnswered > 0 ? correctRate + '%' : '-'}\n`
     + modeText
     + `・現在の苦手単語：${weakCount}語\n\n`
+    + buildChoiceReport(thisWeek.modes.choice)
     + `💬 ${comment}\n\n💡 アプリのアドバイス\n` + adviceList().map(x=>'・'+x).join('\n');
 }
 
@@ -1402,7 +1424,8 @@ function stopChoiceTimers(){
   if(choiceTimerRaf){ cancelAnimationFrame(choiceTimerRaf); choiceTimerRaf = null; }
   if(choiceNextTimeout){ clearTimeout(choiceNextTimeout); choiceNextTimeout = null; }
 }
-function startChoiceRound(nos){
+let choiceRoundName = '';
+function startChoiceRound(nos, name){
   stopChoiceTimers();
   let list = shuffleArr(nos);
   if(choiceLen > 0) list = list.slice(0, choiceLen);
@@ -1411,6 +1434,7 @@ function startChoiceRound(nos){
   choiceScore = 0;
   choiceRight = 0;
   choiceWrongNos = [];
+  choiceRoundName = name || (reviewMode ? '苦手単語' : currentSet ? `セット${currentSet}` : `No.${rangeFrom}〜${rangeTo}`);
   renderChoice();
 }
 function resetChoice(){
@@ -1485,6 +1509,8 @@ function recordChoiceStat(no, correct){
   if(!ds.modes.choice) ds.modes.choice = {right:0,wrong:0};
   if(correct){ ds.right++; ds.modes.choice.right++; }
   else { ds.wrong++; ds.modes.choice.wrong++; }
+  if(!ds.choiceLast) ds.choiceLast = {};   // その日の4択で、最後に正解(1)／まちがい(0)
+  ds.choiceLast[no] = correct ? 1 : 0;
   ds.words[no] = true;
   if(!progress.modeStats) progress.modeStats = { card:{right:0,wrong:0}, spell:{right:0,wrong:0} };
   if(!progress.modeStats.choice) progress.modeStats.choice = {right:0,wrong:0};
@@ -1536,6 +1562,11 @@ function showChoiceResult(){
   choiceResult.style.display = 'block';
   const total = choiceOrder.length;
   const rate = Math.round(choiceRight / total * 100);
+  // 最後まで解いた回の成績を残す（報告文用・最大30回）
+  if(!Array.isArray(progress.choiceRounds)) progress.choiceRounds = [];
+  progress.choiceRounds.push({ t: Date.now(), name: choiceRoundName, right: choiceRight, total });
+  progress.choiceRounds = progress.choiceRounds.slice(-30);
+  saveProgress();
   const msg = rate === 100 ? 'パーフェクト！🎉' : rate >= 80 ? 'よくできました！' : rate >= 50 ? 'あと少し！間違えた単語を見直そう' : '間違えた単語をもう一度やってみよう';
   let html = `<div class="small">結果</div>
     <div class="big">${choiceRight} / ${total} 問正解</div>
@@ -1561,7 +1592,7 @@ function showChoiceResult(){
     retry.addEventListener('click', () => {
       const saveLen = choiceLen;
       choiceLen = 0;                // 間違えた単語は全部出す
-      startChoiceRound(wrongs);
+      startChoiceRound(wrongs, '間違えた単語だけ');
       choiceLen = saveLen;
     });
   }
