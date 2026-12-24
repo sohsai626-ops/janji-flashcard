@@ -319,7 +319,7 @@
 
 <header>
   <h1>必携英単語LEAP 改訂版 フラッシュカード</h1>
-  <div class="build">全23セット・1〜2300語・v1.1</div>
+  <div class="build">全23セット・1〜2300語・v1.2（報告文に📝4択テストの結果が出ます）</div>
 </header>
 
 <div class="tabs">
@@ -578,7 +578,7 @@ const PARTS = {1:[1,2,3,4], 2:[5,6,7,8,9,10], 3:[11,12,13,14], 4:[15,16,17,18,19
 const PART_NAMES = {1:'Part1', 2:'Part2', 3:'Part3', 4:'Part4', 5:'＋α'};
 
 /* ===== LEAP 追加分：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'v1.1';
+const BUILD = 'v1.2';
 const K_HIST = 'leap_hist_v1';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'leap_note_v1';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'leap_prog_v1';   // 途中再開
@@ -866,6 +866,7 @@ function buildReport(short){
     const c = k => ms[k] ? (ms[k].right + ms[k].wrong) : 0;
     L.push('方法：カード' + c('card') + '回／文字並べ' + c('spell') + '回／4択' + c('choice') + '回');
   }
+  L.push(''); L.push(buildChoiceReport(tw.modes.choice, short).trimEnd());
   const rk = rankAll().filter(e => isWeak(e.no)).slice(0, short ? 5 : 10);
   if(rk.length){
     L.push(''); L.push('■苦手（多い順）');
@@ -1240,6 +1241,28 @@ function aggregateDailyStats(startDaysAgo, endDaysAgo){
   return { right, wrong, wordCount: wordSet.size, modes };
 }
 
+// 報告文の「4択テストの結果」（直近7日間）
+function buildChoiceReport(c, short){
+  const total = c.right + c.wrong;
+  if(total === 0) return '📝 4択テストの結果\n・今週はまだ受けていません\n\n';
+  let t = `📝 4択テストの結果\n・正解：${c.right}／${total}問（${Math.round(c.right / total * 100)}%）\n`;
+  const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - 6);
+  const rounds = (progress.choiceRounds || []).filter(r => r.t >= start.getTime()).slice(short ? -2 : -5);
+  rounds.forEach(r => {
+    const d = new Date(r.t);
+    t += `・${d.getMonth()+1}/${d.getDate()} ${r.name}：${r.right}／${r.total}問\n`;
+  });
+  const lim = short ? 3 : 15;
+  const last = {};
+  for(let n = 6; n >= 0; n--) Object.assign(last, ((progress.dailyStats || {})[dateNDaysAgo(n)] || {}).choiceLast || {});
+  const ng = Object.keys(last).map(Number).filter(no => last[no] === 0).sort((a,b) => a - b).map(dataByNo).filter(Boolean);
+  if(ng.length > 0){
+    t += `・もう一度見たい単語（${ng.length}語）\n` + ng.slice(0,lim).map(w => `　No.${w.no} ${w.w}`).join('\n') + '\n';
+    if(ng.length > lim) t += `　ほか${ng.length - lim}語\n`;
+  } else if(Object.keys(last).length > 0) t += '・まちがえた単語は、すべて正解に直せました！\n';
+  return t + '\n';
+}
+
 function buildWeeklyReportText(){
   const thisWeek = aggregateDailyStats(6, 0);
   const lastWeek = aggregateDailyStats(13, 7);
@@ -1272,6 +1295,7 @@ function buildWeeklyReportText(){
     + `・「わかった」率：${totalAnswered > 0 ? correctRate + '%' : '-'}\n`
     + modeText
     + `・現在の苦手単語：${weakCount}語\n\n`
+    + buildChoiceReport(thisWeek.modes.choice)
     + `💬 ${comment}`;
 }
 
@@ -1854,7 +1878,8 @@ function stopChoiceTimers(){
   if(choiceTimerRaf){ cancelAnimationFrame(choiceTimerRaf); choiceTimerRaf = null; }
   if(choiceNextTimeout){ clearTimeout(choiceNextTimeout); choiceNextTimeout = null; }
 }
-function startChoiceRound(nos){
+let choiceRoundName = '';
+function startChoiceRound(nos, name){
   stopChoiceTimers();
   let list = shuffleArr(nos);
   if(choiceLen > 0) list = list.slice(0, choiceLen);
@@ -1863,6 +1888,7 @@ function startChoiceRound(nos){
   choiceScore = 0;
   choiceRight = 0;
   choiceWrongNos = [];
+  choiceRoundName = name || (reviewMode ? '苦手単語' : currentSet ? `セット${currentSet}` : `No.${rangeFrom}〜${rangeTo}`);
   renderChoice();
 }
 function resetChoice(){
@@ -1938,6 +1964,8 @@ function recordChoiceStat(no, correct, chosen){
   if(!ds.modes.choice) ds.modes.choice = {right:0,wrong:0};
   if(correct){ ds.right++; ds.modes.choice.right++; }
   else { ds.wrong++; ds.modes.choice.wrong++; }
+  if(!ds.choiceLast) ds.choiceLast = {};   // その日の4択で、最後に正解(1)／まちがい(0)
+  ds.choiceLast[no] = correct ? 1 : 0;
   ds.words[no] = true;
   if(!progress.modeStats) progress.modeStats = { card:{right:0,wrong:0}, spell:{right:0,wrong:0} };
   if(!progress.modeStats.choice) progress.modeStats.choice = {right:0,wrong:0};
@@ -1991,6 +2019,11 @@ function showChoiceResult(){
   choiceResult.style.display = 'block';
   const total = choiceOrder.length;
   const rate = Math.round(choiceRight / total * 100);
+  // 最後まで解いた回の成績を残す（報告文用・最大30回）
+  if(!Array.isArray(progress.choiceRounds)) progress.choiceRounds = [];
+  progress.choiceRounds.push({ t: Date.now(), name: choiceRoundName || (reviewMode ? '苦手単語' : currentSet ? `セット${currentSet}` : `No.${rangeFrom}〜${rangeTo}`), right: choiceRight, total });
+  progress.choiceRounds = progress.choiceRounds.slice(-30);
+  saveProgress();
   const msg = rate === 100 ? 'パーフェクト！🎉' : rate >= 80 ? 'よくできました！' : rate >= 50 ? 'あと少し！間違えた単語を見直そう' : '間違えた単語をもう一度やってみよう';
   let html = `<div class="small">結果</div>
     <div class="big">${choiceRight} / ${total} 問正解</div>
@@ -2016,7 +2049,7 @@ function showChoiceResult(){
     retry.addEventListener('click', () => {
       const saveLen = choiceLen;
       choiceLen = 0;                // 間違えた単語は全部出す
-      startChoiceRound(wrongs);
+      startChoiceRound(wrongs, '間違えた単語だけ');
       choiceLen = saveLen;
     });
   }
