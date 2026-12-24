@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>地理総合アプリ</title>
+<style>
+:root{--pu:#17594a;--pu2:#2f8068;--lp:#e6f2ee;--sh:#c2571a;--bg:#f5f7f2;--ink:#2b2233;--ok:#2b8a3e;--ng:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Zen Kaku Gothic New","Noto Sans JP","Yu Gothic",sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.serif,h1,h2,.honbun,.w{font-family:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif}
+header{background:var(--pu);color:#fff;padding:10px 12px 0;position:sticky;top:0;z-index:20}
+.hrow{display:flex;align-items:center;gap:8px}
+.hrow h1{font-size:18px;margin:0;flex:1}
+.ver{background:#fff;color:var(--pu);font-weight:bold;font-size:12px;border-radius:9px;padding:1px 8px}
+.qbtn{background:var(--sh);color:#fff;border:0;border-radius:14px;padding:4px 10px;font-size:14px;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px}
+nav button{background:none;border:0;color:#cfe5dc;font-size:11px;padding:6px 0 8px;border-bottom:3px solid transparent;line-height:1.2}
+nav button span{display:block;font-size:19px}
+nav button.on{color:#fff;border-bottom-color:var(--sh);font-weight:bold}
+main{max-width:640px;margin:0 auto;padding:12px 12px 80px}
+.scr{display:none}.scr.show{display:block}
+.card{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(60,30,90,.12)}
+h2{font-size:17px;color:var(--pu);margin:4px 0 8px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:bold;background:var(--pu);color:#fff;margin:3px 2px}
+.btn.sub{background:#dcebe5;color:var(--pu)}.btn.ok{background:var(--ok)}.btn.ng{background:var(--ng)}.btn.sh{background:var(--sh)}
+.btn.w100{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.unit{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;background:#fff;margin:7px 0;box-shadow:0 1px 3px rgba(60,30,90,.12);cursor:pointer}
+.unit .no{width:34px;height:34px;border-radius:50%;background:var(--pu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.unit .nm{flex:1;line-height:1.3}.unit .nm small{display:block;color:#7a6a88;font-size:12px}
+.unit .sc{font-weight:bold;color:var(--ok);white-space:nowrap;font-size:14px}
+.unit.all .no{background:var(--sh)}
+.resume{background:#fff4e6;border:2px solid #ffa94d;border-radius:12px;padding:10px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d6c8e4;border-radius:11px;padding:10px 12px;margin:7px 0;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt.cor{border-color:var(--ok);background:#ebfbee}.opt.wr{border-color:var(--ng);background:#fff5f5}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:#7a6a88}
+.qtext{white-space:pre-line;font-size:17px;font-weight:bold;margin:6px 0 10px;line-height:1.6}
+.src{background:var(--lp);border-left:4px solid var(--pu2);padding:6px 10px;border-radius:6px;font-size:14px;margin:6px 0}
+.exp{background:#fffbe6;border-radius:10px;padding:10px;margin-top:8px;font-size:14.5px}
+.res-ok{color:var(--ok);font-weight:bold;font-size:18px}.res-ng{color:var(--ng);font-weight:bold;font-size:18px}
+.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1;border:2px solid var(--pu);background:#fff;color:var(--pu);border-radius:10px;padding:8px 4px;font-weight:bold;font-size:14px}
+.seg button.on{background:var(--pu);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:15px}
+.chk input{width:22px;height:22px}
+.honbun{font-size:17px;line-height:2}
+.para{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px rgba(60,30,90,.12)}
+.para h3{font-size:14px;color:var(--sh);margin:0 0 6px;font-family:inherit}
+.para .yaku{display:none;background:var(--lp);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:15px;line-height:1.8}
+.para.open .yaku{display:block}
+.bou{text-decoration:underline;text-decoration-color:var(--sh);text-decoration-thickness:2px;text-underline-offset:4px}
+.nami{text-decoration:underline wavy var(--pu2);text-underline-offset:5px}
+.chubtn{cursor:pointer;background:#fde2e4;border:1px solid #f4a3ab;border-radius:6px;padding:1px 4px;margin:0 1px;font-weight:bold;-webkit-tap-highlight-color:transparent}#chuPop{position:fixed;left:10px;right:10px;bottom:-200px;z-index:60;background:#fff;border:2px solid var(--sh);border-radius:12px;padding:12px 40px 12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15.5px;line-height:1.7;transition:bottom .2s}#chuPop.show{bottom:14px}#chuPop .cx{position:absolute;right:6px;top:6px;border:0;background:#eee;border-radius:50%;width:28px;height:28px;font-size:14px}@media print{.chubtn{background:none;border:0;padding:0}#chuPop{display:none}}
+.chuno{color:var(--sh);font-size:12px}
+.okr{font-size:.55em;color:#555;vertical-align:.6em;margin-left:1px}.kt{font-size:.55em;color:var(--sh);vertical-align:-.3em;font-weight:bold;margin:0 2px 0 1px;background:#ffe6df;border:1px solid #f3b7a8;border-radius:3px;padding:0 2px;line-height:1.3}.box{border:1.5px solid var(--ink);padding:0 5px;margin:0 2px;font-weight:bold}.kanbun{font-size:21px;line-height:2.4;letter-spacing:.04em}.kanbun rt{font-size:.45em}
+.pbox{background:#fffaf0;border:2px solid #f0d9a8;border-radius:10px;padding:6px 10px;margin:8px 0}.pbox summary{font-weight:bold;color:var(--sh);font-size:14px;cursor:pointer}.pbox .honbun{font-size:16px;line-height:1.9;margin:6px 0}.pbox .kanbun{font-size:19px;line-height:2.3}.pbox mark{background:#ffe066;padding:0 1px}.pyaku{display:none;background:var(--lp);border-radius:8px;padding:8px;font-size:14.5px;margin-top:6px}.pyaku.show{display:block}
+.dbl{border-bottom:4px double var(--pu2);padding-bottom:1px}
+.wsw{display:flex;gap:6px;margin:0 0 10px}.wsw{flex-wrap:wrap}.wsw button{flex:1 1 45%;border:2px solid var(--pu);background:#fff;color:var(--pu);border-radius:10px;padding:6px 4px;font-weight:bold;font-size:13px;line-height:1.25}.wsw button.on{background:var(--pu);color:#fff}.wsw small{font-weight:normal;font-size:11px}
+.unit.work .nm{font-size:17px;font-weight:bold}.unit.work .nm small{font-weight:normal}
+.mini{font-size:13px;color:#7a6a88}
+.tag{display:inline-block;font-size:12px;border-radius:8px;padding:0 7px;background:var(--lp);color:var(--pu);margin-right:4px}
+input[type=text],input[type=search],textarea{font-size:16px;padding:8px;border:2px solid #cbbcd9;border-radius:9px;width:100%}
+.hit{padding:9px 4px;border-bottom:1px solid #eee;cursor:pointer}
+.bar{height:9px;background:#eee;border-radius:5px}.bar>div{height:9px;border-radius:5px}
+.overlay{position:fixed;inset:0;background:rgba(30,15,45,.55);z-index:50;display:none;overflow:auto;padding:16px}
+.overlay.show{display:block}
+.overlay .card{max-width:600px;margin:10px auto}
+.rec{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* 図解 */
+.zk{background:#fff;border-radius:14px;padding:0 0 10px;overflow:hidden;box-shadow:0 1px 4px rgba(60,30,90,.15)}
+.zk-top{background:var(--pu);color:#fff;padding:6px 14px;font-size:13px}
+.zk-title{text-align:center;padding:12px 10px 4px}
+.zk-title h1{color:var(--pu);font-size:26px;margin:0}
+.zk-sub{color:var(--sh);font-weight:bold}
+.zk-lead{margin:6px 14px 10px;padding:10px;background:var(--lp);border-radius:8px;font-size:14.5px}
+.zk h2{display:flex;align-items:center;gap:8px;background:var(--pu);color:#fff;margin:16px 0 8px;padding:6px 12px;font-size:16px}
+.zk h2 b{background:var(--sh);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.zk-box,.zk-scene,.zk-waka,.zk-sen,.zk-g,.zk-qa{margin:7px 12px;border:1.5px solid #d8cbe6;border-radius:9px;padding:8px 10px;font-size:14.5px}
+.zk-box.main{border-color:var(--sh);background:#fff7f4}
+.zk h3{margin:0 0 3px;font-size:15px;color:var(--pu)}
+.zk p{margin:2px 0}
+.zk-flow{margin:6px 12px;text-align:center;font-size:14.5px}
+.zk-flow div{border:1.5px solid #d8cbe6;border-radius:9px;padding:7px}
+.zk-flow div.hl{background:#fff7f4;border-color:var(--sh)}
+.zk-flow i{display:block;color:var(--sh);font-style:normal;font-weight:bold;font-size:13px;margin:2px 0}
+.zk-waka .w{word-break:keep-all;font-size:17px;color:var(--pu);margin-bottom:4px}
+.zk-waka .pt,.zk-note{background:var(--lp);border-radius:6px;padding:5px 8px;font-size:13.5px;margin-top:4px}
+.zk-note{margin:6px 12px}
+.zk-t{border-collapse:collapse;margin:6px 12px;width:calc(100% - 24px);font-size:13.5px}
+.zk-t th,.zk-t td{border:1px solid #d8cbe6;padding:5px}.zk-t th{background:var(--lp)}
+.zk-sen b,.zk-qa b{color:var(--pu)}
+.zk u{text-decoration-color:var(--sh);text-decoration-thickness:2px}
+.zk-words{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 12px}
+.zk-words div{border:1.5px solid #d8cbe6;border-radius:8px;padding:5px 7px;font-size:13.5px}
+.zk-words b{display:block;color:var(--pu)}
+.zk-foot{text-align:center;color:var(--pu);font-weight:bold;margin-top:14px;letter-spacing:.3em}
+/* 成績カード */
+.rc{background:linear-gradient(135deg,#17594a,#2f8068);color:#fff;border-radius:14px;padding:14px}
+.rc h2{color:#fff;margin:0 0 4px}.rc .sub{font-size:12px;opacity:.85}
+.rc .kpi{display:flex;gap:8px;margin:10px 0}.rc .kpi div{flex:1;background:rgba(255,255,255,.15);border-radius:10px;padding:8px;text-align:center;font-size:12px}.rc .kpi b{display:block;font-size:22px}
+.mk{display:flex;align-items:flex-end;gap:6px;height:110px;margin:18px 0 8px;padding:0 4px;border-bottom:1px solid #ccc}.mk div{flex:1;background:var(--sh);border-radius:4px 4px 0 0;position:relative;min-width:14px}.mk span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:bold}
+.days{display:flex;gap:4px}.days div{flex:1;text-align:center;font-size:10px}.days i{display:block;height:24px;border-radius:4px;margin-bottom:2px;font-style:normal;font-size:12px;line-height:24px;font-weight:bold}
+#printArea{display:none}
+@media print{
+ body{background:#fff}
+ header,main,.overlay{display:none!important}
+ #printArea{display:block}
+ .pg{page-break-after:always}
+ .zk{box-shadow:none}
+ .pq{margin:0 0 10px;font-size:12.5pt;page-break-inside:avoid}
+ .pq ol{margin:3px 0 0;padding-left:1.6em}
+}
+#printArea{font-size:12pt}
+.ph{display:flex;justify-content:space-between;border-bottom:2px solid #4a2a6b;margin-bottom:8px}
+.chubtn.go{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}
+.honbun ruby rt{font-size:.5em}
+.pbox.nr rt{visibility:hidden}
+.fig{background:#fff;border:1.5px solid #c9d8d2;border-radius:10px;padding:8px;margin:8px 0}.fig svg{width:100%;max-width:460px;display:block;margin:0 auto;font-family:inherit}.fnote{font-size:11.5px;color:#666;text-align:right}
+.tst{display:inline-block;background:#fff0c9;color:#7a4a00;font-weight:bold;font-size:12px;border-radius:8px;padding:2px 9px;margin-top:6px}
+.zk-title h1{font-size:22px}.wsw button{flex:1 1 30%}
+@media print{.fig{border:0;max-width:300px;page-break-inside:avoid}.zk,.zk *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.zk-t,.zk-flow{page-break-inside:avoid}}
+</style></head>
+<body>
+<header>
+ <div class="hrow"><h1 class="serif">地理総合<small id="wname" style="font-size:12px;font-weight:normal;margin-left:8px;opacity:.85"></small></h1><span class="ver" id="ver"></span><button class="qbtn" onclick="showHelp()">❓使い方</button></div>
+ <nav id="nav">
+  <button data-t="home" class="on"><span>🏠</span>ホーム</button>
+  <button data-t="zukai"><span>📖</span>まとめ</button>
+  <button data-t="weak"><span>⭐</span>苦手</button>
+  <button data-t="search"><span>🔍</span>検索</button>
+  <button data-t="card"><span>📋</span>成績</button>
+ </nav>
+</header>
+<main>
+ <section class="scr show" id="s-home"></section>
+ <section class="scr" id="s-zukai"></section>
+ <section class="scr" id="s-weak"></section>
+ <section class="scr" id="s-search"></section>
+ <section class="scr" id="s-card"></section>
+ <section class="scr" id="s-quiz"></section>
+ <section class="scr" id="s-expl"></section>
+</main>
+<div class="overlay" id="ov"><div class="card" id="ovc"></div></div>
+<div id="printArea"></div>
+<script>
+// qrcode-generator (c) Kazuhiko Arase, MIT License
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+const WORKS=[{"id":"a","num":"①","title":"気候・言語・宗教","sub":"教科書 p73・84〜89","kind":"","UNITS":[{"id":"a1","no":"1","name":"高山気候と気温の計算","sub":"教 p73"},{"id":"a2","no":"2","name":"人種・民族と言語","sub":"教 p84〜85"},{"id":"a3","no":"3","name":"世界の宗教","sub":"教 p86〜89"}],"Q":[{"id":"a1_1","u":"a1","q":"標高が高くなるにつれて、気温が一定の割合で下がることを、気温の何というか。","a":"逓減率","o":["年較差","日較差","平年値"],"x":"読みは「ていげんりつ」。「逓減」は、だんだん減るという意味。","t":1},{"id":"a1_2","u":"a1","q":"標高が100m高くなると、気温は約何℃下がるか。","a":"約0.65℃","o":["約0.2℃","約1.5℃","約6.5℃"],"x":"100mで0.65℃。だから1000mなら10倍の6.5℃下がる。","t":1},{"id":"a1_3","u":"a1","q":"気温の計算で、いちばん最初にすることはどれか。","a":"2つの地点の標高の差を出す","o":["2つの地点の気温を平均する","高いほうの標高を100でわる","元の気温に0.65をかける"],"x":"手順はいつも同じ。①標高の差 → ②100でわる → ③0.65をかける → ④元の気温から引く。"},{"id":"a1_4","u":"a1","q":"標高200mの地点が25.0℃のとき、標高1200mの地点は何℃か。","a":"18.5℃","o":["24.4℃","31.5℃","17.2℃"],"x":"①差は1000m ②1000÷100＝10 ③0.65×10＝6.5 ④25.0−6.5＝18.5℃。"},{"id":"a1_5","u":"a1","q":"標高500mの地点が22.0℃のとき、標高2500mの地点は何℃か。","a":"9.0℃","o":["5.8℃","35.0℃","20.7℃"],"x":"①差は2000m ②20 ③0.65×20＝13 ④22.0−13＝9.0℃。2500mをそのまま使うとまちがえる。"},{"id":"a1_6","u":"a1","q":"標高100mの地点が28.0℃のとき、標高1900mの地点は何℃か。","a":"16.3℃","o":["15.7℃","39.7℃","26.8℃"],"x":"①差は1800m ②18 ③0.65×18＝11.7 ④28.0−11.7＝16.3℃。"},{"id":"a1_7","u":"a1","q":"高山気候を表す記号はどれか。","a":"H","o":["E","D","C"],"x":"Hは、ケッペンのもとの区分にはなく、あとの研究者が加えた。Eは寒帯。"},{"id":"a1_8","u":"a1","q":"ラパス（標高約3600m）のような、低緯度の高山都市の気温の特徴はどれか。","a":"年較差が小さく、日較差が大きい","o":["年較差が大きく、日較差が小さい","年較差も日較差も大きい","年較差も日較差も小さい"],"x":"1年じゅう春のような気温（常春）だが、昼と夜の差は大きい。"},{"id":"a1_9","u":"a1","q":"アンデス山脈の高地で、寒さを防ぐ衣服に毛が使われる家畜はどれか。","a":"アルパカ","o":["ヤク","トナカイ","ラクダ"],"x":"ヤクはチベット高原、トナカイは北極のまわり、ラクダは乾燥した地域の家畜。"},{"id":"a1_10","u":"a1","q":"アンデス山脈で、標高3000m近い高い所でも作られる作物はどれか。","a":"じゃがいも","o":["カカオ","バナナ","綿花"],"x":"低い所はカカオ・バナナ・綿花、中ほどはとうもろこし、高い所はじゃがいも・麦類。"},{"id":"a2_1","u":"a2","q":"同じ言語や慣習、歴史などを共有し、仲間だという意識（帰属意識）をもつ集団を何というか。","a":"民族","o":["人種","国籍","語族"],"x":"民族＝文化で分ける。人種＝体の特徴で分ける。"},{"id":"a2_2","u":"a2","q":"人類を、肌の色・目の色・毛髪などの体の特徴で分けたものを何というか。","a":"人種","o":["民族","国民","語族"],"x":"体で分ければ人種、言葉や宗教で分ければ民族。","t":1},{"id":"a2_3","u":"a2","q":"黒海とカスピ海にはさまれた、コーカサス地方の名がついた人種を何というか。","a":"コーカソイド","o":["モンゴロイド","ネグロイド","オーストラロイド"],"x":"コーカサス → コーカソイド。地名とセットで覚える。","t":1},{"id":"a2_4","u":"a2","q":"ブラジルやドミニカ共和国に多い、白人と黒人の混血を何というか。","a":"ムラート","o":["メスティソ","サンボ","クレオール"],"x":"白人＋黒人＝ムラート、白人＋先住民＝メスティソ、黒人＋先住民＝サンボ。","t":1},{"id":"a2_5","u":"a2","q":"その国で公に使うことを、国が定めている言語を何というか。","a":"公用語","o":["母語","方言","共通語"],"x":"1つの国に、公用語が2つ以上あることも多い。"},{"id":"a2_6","u":"a2","q":"スイスの公用語に入っていないものはどれか。","a":"英語","o":["ドイツ語","イタリア語","ロマンシュ語"],"x":"スイスの公用語は、ドイツ語・フランス語・イタリア語・ロマンシュ語の4つ。"},{"id":"a2_7","u":"a2","q":"スペイン北部に住み、独自の言語や文化をもつ人々が話す言語はどれか。","a":"バスク語","o":["カタルーニャ語","ガリシア語","カスティリャ語"],"x":"北部でフランスとの国境近くがバスク。東部でバルセロナのある地方がカタルーニャ。"},{"id":"a2_8","u":"a2","q":"西ヨーロッパのほか、アフリカ西部の多くの国で公用語になっている言語はどれか。","a":"フランス語","o":["ドイツ語","イタリア語","スワヒリ語"],"x":"アフリカ西部には、フランスの植民地だった国が多い。スワヒリ語はアフリカ東部。","t":1},{"id":"a2_9","u":"a2","q":"ブラジルの公用語はどれか。","a":"ポルトガル語","o":["スペイン語","フランス語","イタリア語"],"x":"南アメリカの多くの国はスペイン語、ブラジルだけはポルトガル語、と覚える。","t":1},{"id":"a2_10","u":"a2","q":"英語・スペイン語・フランス語が、世界の多くの国で公用語になった主な理由はどれか。","a":"ヨーロッパの国々が植民地を広げたから","o":["世界で最も人口の多い国の言語だから","国際連合が使うように決めたから","ほかの言語より文字が少ないから"],"x":"植民地を支配した国の言語が、独立したあとも残った。"},{"id":"a2_11","u":"a2","q":"母語として話す人が、世界で最も多い言語はどれか。","a":"中国語","o":["英語","スペイン語","アラビア語"],"x":"英語は「第二の言語として使う人」まで入れると多くなる。表の注に気をつけよう。"},{"id":"a2_12","u":"a2","q":"イランの公用語はどれか。","a":"ペルシア語","o":["アラビア語","トルコ語","ヘブライ語"],"x":"イスラームの国でも、イランはペルシア語、トルコはトルコ語。アラビア語とは限らない。"},{"id":"a3_1","u":"a3","q":"民族や言語のまとまりをこえて、広い地域で信仰される「世界宗教」の組み合わせはどれか。","a":"キリスト教・イスラーム・仏教","o":["キリスト教・ユダヤ教・仏教","イスラーム・ヒンドゥー教・仏教","ユダヤ教・ヒンドゥー教・道教"],"x":"世界宗教はこの3つ。ヒンドゥー教とユダヤ教は民族宗教。"},{"id":"a3_2","u":"a3","q":"特定の民族や地域と結びついた「民族宗教」はどれか。","a":"ヒンドゥー教","o":["仏教","キリスト教","イスラーム"],"x":"信者の数は多くても、ほとんどがインドの人々なので民族宗教。"},{"id":"a3_3","u":"a3","q":"イスラームの聖典はどれか。","a":"コーラン（クルアーン）","o":["聖書","ヴェーダ","経典（お経）"],"x":"アラビア語で書かれている。だからイスラームではアラビア語が大切にされる。"},{"id":"a3_4","u":"a3","q":"ムスリムが1日5回の礼拝で向く、聖地のある都市はどれか。","a":"メッカ","o":["エルサレム","メディナ","イスタンブール"],"x":"メッカはサウジアラビアにあり、カーバ神殿がある。"},{"id":"a3_5","u":"a3","q":"イスラーム暦の9月で、日中の飲食をしない月を何というか。","a":"ラマダーン","o":["ハラール","モスク","ヒジャブ"],"x":"ハラール＝許されたもの、モスク＝礼拝堂、ヒジャブ＝頭をおおうスカーフ。"},{"id":"a3_6","u":"a3","q":"イスラームで認められた方法で調理された食品を何というか。","a":"ハラールフード","o":["ベジタリアンフード","オーガニックフード","ファストフード"],"x":"ムスリムは、豚肉を食べることと酒を飲むことが禁じられている。"},{"id":"a3_7","u":"a3","q":"ヒンドゥー教で聖なる動物とされ、信者がその肉を食べない動物はどれか。","a":"牛","o":["豚","羊","鶏"],"x":"ヒンドゥー教＝牛、イスラーム＝豚。入れかえて出されやすい。"},{"id":"a3_8","u":"a3","q":"ムスリムが口にすることを禁じられているものの組み合わせはどれか。","a":"豚肉と酒","o":["牛肉と酒","羊肉と茶","鶏肉と魚"],"x":"牛・羊・鶏は、決められた方法で処理したものなら食べられる。"},{"id":"a3_9","u":"a3","q":"モスク（イスラームの礼拝堂）の説明として正しいものはどれか。","a":"人や神の像を置かない","o":["多くの人物像がかざられる","釈迦の遺骨が納められる","十字架が屋根にかかげられる"],"x":"イスラームは偶像崇拝（像をおがむこと）を禁じている。遺骨は仏教の仏塔、十字架はキリスト教。","t":1},{"id":"a3_10","u":"a3","q":"仏教がおこった地域はどこか。","a":"南アジア（インド）","o":["東アジア（中国）","西アジア（アラビア半島）","東南アジア（タイ）"],"x":"仏教はインドでおこり、東アジアや東南アジアへ広がった。","t":1},{"id":"a3_11","u":"a3","q":"イスラームの分布の説明として正しいものはどれか。","a":"北アフリカから東南アジアまで広い","o":["アラビア半島の国だけに限られる","南北アメリカで最も信者が多い","南アジアにはほとんどいない"],"x":"信者の数が最も多い国の一つは、東南アジアのインドネシア。「中東だけ」と書かれていたら誤り。","t":1},{"id":"a3_12","u":"a3","q":"キリスト教が、南北アメリカやオセアニアに広まった理由はどれか。","a":"ヨーロッパからの移民や布教","o":["アジアとの海上の貿易","アフリカからの遊牧民の移動","国際連合の活動"],"x":"中東でおこり、ヨーロッパで広まり、移民・布教・植民で世界へ広がった。","t":1},{"id":"a3_13","u":"a3","q":"イランで多くの女性が外出のときに着る、1枚の黒い布で髪と全身をおおう衣服はどれか。","a":"チャドル","o":["ヒジャブ","サリー","チマ"],"x":"ヒジャブは頭と首をおおうスカーフ。サウジアラビアなどの黒い長い衣服はアバヤ。サリーはインド。"}],"EXPL":[{"id":"x1","q":"「民族」と「人種」のちがいを説明しよう。","kw":["言語・慣習・歴史","帰属意識","体の特徴","肌の色・毛髪"],"m":"民族は、同じ言語や慣習、歴史などを共有し、仲間だという帰属意識をもつ集団のこと。人種は、肌の色や毛髪などの体の特徴で人類を分けたもの。"},{"id":"x2","q":"標高300mで26.7℃のとき、標高3200mの気温の求め方を、順番に説明しよう。","kw":["標高の差","100でわる","0.65をかける","元の気温から引く"],"m":"まず標高の差を出すと2900m。100でわると29。100mごとに0.65℃下がるので、0.65×29＝18.85℃下がる。26.7−18.85＝7.85で、四捨五入して7.9℃。"}]},{"id":"b","num":"②","title":"農業・工業・グローバル化","sub":"教科書 p110〜115","kind":"","UNITS":[{"id":"b1","no":"1","name":"農業と牧畜","sub":"教 p110〜111"},{"id":"b2","no":"2","name":"工業の発展と立地","sub":"教 p112〜113"},{"id":"b3","no":"3","name":"産業のグローバル化","sub":"教 p114〜115"}],"Q":[{"id":"b1_1","u":"b1","q":"主に自分の家で食べるために、農産物を作る農業を何というか。","a":"自給的農業","o":["商業的農業","企業的農業","園芸農業"],"x":"自給＝自分で作って自分で使う。販売が目的なら商業的農業。","t":1},{"id":"b1_2","u":"b1","q":"産業革命のあとヨーロッパで発達した、農産物の販売を目的とする農業を何というか。","a":"商業的農業","o":["自給的農業","伝統的農業","焼畑農業"],"x":"混合農業・酪農・園芸農業・地中海式農業が、ここに入る。"},{"id":"b1_3","u":"b1","q":"大きな資本と最新の技術を使い、大量に生産して利益を求める農業を何というか。","a":"企業的農業","o":["自給的農業","集約的農業","伝統的農業"],"x":"大型機械を使うので、働く人1人あたりの生産量（労働生産性）が高い。"},{"id":"b1_4","u":"b1","q":"一定の面積の土地から、どれだけ生産できるかを表すものを何というか。","a":"土地生産性","o":["労働生産性","栽培限界","食料自給率"],"x":"「土地あたり」なら土地生産性、「人（労働）あたり」なら労働生産性。","t":1},{"id":"b1_5","u":"b1","q":"働く人1人（または労働時間）あたり、どれだけ生産できるかを表すものを何というか。","a":"労働生産性","o":["土地生産性","合計生産量","付加価値"],"x":"機械化が進むと高くなる。","t":1},{"id":"b1_6","u":"b1","q":"牧畜の生産性の特徴はどれか。","a":"土地生産性は低く、労働生産性は高い","o":["土地生産性は高く、労働生産性は低い","土地生産性も労働生産性も高い","土地生産性も労働生産性も低い"],"x":"広い土地を使うので「土地あたり」は低い。少ない人手でできるので「労働あたり」は高い。","t":1},{"id":"b1_7","u":"b1","q":"栄養価の高い飼料を与えて、肉牛を短い期間で太らせる施設を何というか。","a":"フィードロット","o":["プランテーション","センターピボット","オアシス"],"x":"feed（えさを与える）＋lot（区画）。後ろまで正確に「フィードロット」と書けるようにしよう。","t":1},{"id":"b1_8","u":"b1","q":"高温で乾燥した夏に、オリーブやぶどうなど乾燥に強い作物を作る農業を何というか。","a":"地中海式農業","o":["混合農業","園芸農業","焼畑農業"],"x":"夏＝乾燥に強い果樹、冬＝雨を利用して小麦。イタリアやスペインなど。","t":1},{"id":"b1_9","u":"b1","q":"穀物・飼料作物の栽培と、家畜の飼育を組み合わせた農業を何というか。","a":"混合農業","o":["酪農","遊牧","園芸農業"],"x":"「混合」＝作物と家畜をまぜて行う。ドイツやフランスなど。"},{"id":"b1_10","u":"b1","q":"飼料作物を作って乳牛を飼い、牛乳やバター・チーズを売る農業を何というか。","a":"酪農","o":["遊牧","混合農業","企業的牧畜"],"x":"デンマークなど、すずしくて土地のやせた地域で発達した。","t":1},{"id":"b1_11","u":"b1","q":"酪農が発達したのは、どんな自然条件の地域か。","a":"冷涼で、やせた土壌の地域","o":["温暖で、肥えた土壌の地域","高温で、雨の多い地域","一年中乾燥した地域"],"x":"穀物が育ちにくいので、牧草を育てて牛を飼った。期末では「温暖で肥沃」と書かれていて誤りだった。","t":1},{"id":"b1_12","u":"b1","q":"都市へ売るために、野菜・果物・花などを、手間をかけて作る農業を何というか。","a":"園芸農業","o":["混合農業","焼畑農業","地中海式農業"],"x":"オランダや、アメリカのフロリダ半島など。","t":1},{"id":"b1_13","u":"b1","q":"木を切って焼き、その灰を肥料にして作物を作る農業を何というか。","a":"焼畑農業","o":["園芸農業","混合農業","地中海式農業"],"x":"主に熱帯で行われる。土地がやせると別の場所へ移る。"},{"id":"b1_14","u":"b1","q":"小麦の原産地（栽培が始まった地域）はどこか。","a":"西アジア","o":["東南アジア","南アメリカ","オセアニア"],"x":"小麦＝西アジア。じゃがいも＝南アメリカのアンデス地方。","t":1},{"id":"b1_15","u":"b1","q":"稲（米）の栽培に必要な気候の条件はどれか。","a":"高温で雨が多いこと","o":["高温で乾燥していること","すずしく乾燥していること","寒く日照時間が短いこと"],"x":"だから、季節風（モンスーン）が雨をもたらすアジアで広く作られる。","t":1},{"id":"b1_16","u":"b1","q":"栽培に必要な水を、川や地下水などから農地に引くことを何というか。","a":"灌漑","o":["客土","輪作","品種改良"],"x":"読みは「かんがい」。雨だけでは足りない地域で行う。"},{"id":"b1_17","u":"b1","q":"土地を改良するために、適した土をほかの地域から持ち込むことを何というか。","a":"客土","o":["灌漑","輪作","堆肥"],"x":"「客」＝よそから来た土、と考える。"},{"id":"b1_18","u":"b1","q":"地力が落ちるのを防ぐため、種類のちがう作物を、決まった順番で作ることを何というか。","a":"輪作","o":["連作","単作","二毛作"],"x":"「輪」のように順番に回す。同じ作物を続けて作るのは連作。"},{"id":"b1_19","u":"b1","q":"寒さや乾燥のために、その作物が栽培できなくなる境目を何というか。","a":"栽培限界","o":["森林限界","限界集落","国境"],"x":"寒冷限界・乾燥限界などがある。"},{"id":"b1_20","u":"b1","q":"米や小麦の高収量品種を開発し、発展途上国に広めたことを何というか。","a":"緑の革命","o":["産業革命","農地改革","エネルギー革命"],"x":"食料は増えたが、農薬や肥料による環境への負担などの問題もおきた。"},{"id":"b2_1","u":"b2","q":"18世紀後半のイギリスで始まり、機械を使った生産が広まったできごとを何というか。","a":"産業革命","o":["緑の革命","市民革命","エネルギー革命"],"x":"蒸気機関の実用化や、石炭産業の発達が支えた。","t":1},{"id":"b2_2","u":"b2","q":"工場に労働者を集め、機械を使って大量生産を行う工業のしくみを何というか。","a":"工場制機械工業","o":["工場制手工業","問屋制家内工業","家内制手工業"],"x":"「機械の導入が進み」とあれば機械工業。手作業を工場でするのが手工業（マニュファクチュア）。","t":1},{"id":"b2_3","u":"b2","q":"製品の生産額から、原材料や燃料などの費用を引いた、新しく生まれた価値を何というか。","a":"付加価値","o":["国民総所得","利子","関税"],"x":"先端技術産業は高く、軽工業は低い。"},{"id":"b2_4","u":"b2","q":"食料品・衣類・日用雑貨など、生活で使うものを何というか。","a":"消費財","o":["生産財","公共財","中間財"],"x":"消費財を作るのが軽工業。鉄鋼や工業用機械のように、生産に使うものは生産財。"},{"id":"b2_5","u":"b2","q":"工業が発達してきた順番として正しいものはどれか。","a":"軽工業→重化学工業→先端技術産業","o":["重化学工業→軽工業→先端技術産業","先端技術産業→軽工業→重化学工業","軽工業→先端技術産業→重化学工業"],"x":"あとになるほど、付加価値も高くなる。"},{"id":"b2_6","u":"b2","q":"IC（集積回路）などの半導体やコンピュータを作る産業を、カタカナで何というか。","a":"エレクトロニクス","o":["バイオテクノロジー","アパレル","コンテンツ"],"x":"バイオテクノロジーは生物の技術、アパレルは衣服。","t":1},{"id":"b2_7","u":"b2","q":"新しい技術や知識によって、高い付加価値を生み出す工業の型を何というか。","a":"知識集約型","o":["労働集約型","原料指向型","市場指向型"],"x":"労働集約型は、人手を多く使う工業（衣類の縫製など）。","t":1},{"id":"b2_8","u":"b2","q":"原料のほうが製品より重い工業は、どこに工場を建てると有利か。","a":"原料の産地の近く","o":["消費地の近く","空港の近く","大学の近く"],"x":"重い原料を遠くまで運ぶとお金がかかる。産地で加工して軽くしてから運ぶ（原料指向型）。","t":1},{"id":"b2_9","u":"b2","q":"原料指向型の工業の例はどれか。","a":"セメント工業","o":["出版・印刷業","ビール工業","衣類の縫製"],"x":"石灰石は重く、加工すると軽くなる。日本では石灰石の産地の近くに工場がある。","t":1},{"id":"b2_10","u":"b2","q":"多くの部品や、ほかの会社との協力が必要な工業が、一か所に集まる型を何というか。","a":"集積指向型","o":["原料指向型","市場指向型","労働力指向型"],"x":"自動車工業など。関連する工場が近くに集まると、部品を運びやすい。","t":1},{"id":"b2_11","u":"b2","q":"出版・印刷業のように、情報や消費者の集まる大都市に立地する型を何というか。","a":"市場指向型","o":["原料指向型","集積指向型","交通指向型"],"x":"市場＝売る場所（消費地）。"},{"id":"b2_12","u":"b2","q":"衣類の縫製のように、安くて豊富な人手を求めて立地する型を何というか。","a":"労働力指向型","o":["原料指向型","市場指向型","集積指向型"],"x":"賃金の安い国へ工場が移りやすい。"},{"id":"b2_13","u":"b2","q":"国民や企業が一定期間に受け取った所得の合計を何というか。","a":"国民総所得（GNI）","o":["国内総生産（GDP）","付加価値額","貿易収支"],"x":"GDP＝国内で生まれた付加価値の合計。GDPに、国外からの純所得を加えたものがGNI。"},{"id":"b2_14","u":"b2","q":"中国の工業と所得の説明として正しいものはどれか。","a":"国全体の工業生産は大きいが、1人あたりは先進国より低い","o":["国全体の工業生産は小さいが、1人あたりは先進国より高い","国全体も1人あたりも、世界で最も高い","国全体も1人あたりも、世界で最も低い"],"x":"人口が約14億人と多いので「1人あたり」にすると小さくなる。「全体」か「1人あたり」かを必ず見る。"},{"id":"b2_15","u":"b2","q":"1970年代の石油危機のあと、日本の工業で中心になったものはどれか。","a":"機械などの加工組立型の工業","o":["鉄鋼などの素材型の工業","綿糸などの繊維工業","石炭などの鉱業"],"x":"素材型（鉄鋼・石油化学など）は石油をたくさん使うので、のびなやんだ。","t":1},{"id":"b3_1","u":"b3","q":"複数の国に、生産や販売の拠点をもつ企業を何というか。","a":"多国籍企業","o":["中小企業","国有企業","ベンチャー企業"],"x":"本社は、アメリカ・日本・EUなどの先進国に多い。"},{"id":"b3_2","u":"b3","q":"自社の工場をもたず、企画・開発や販売に集中する企業を何というか。","a":"ファブレス企業","o":["ファウンドリ","国有企業","下請け企業"],"x":"fab（工場）＋less（ない）。作るのは、ほかの会社に頼む。"},{"id":"b3_3","u":"b3","q":"半導体産業で、ほかの企業から頼まれて生産を専門に行う企業を何というか。","a":"ファウンドリ","o":["ファブレス企業","ベンチャー企業","シンクタンク"],"x":"ファブレス＝頼む側、ファウンドリ＝作る側。"},{"id":"b3_4","u":"b3","q":"関税や法人税を安くするなどして、輸出向けの外国企業を呼びこむ地区を何というか。","a":"輸出加工区","o":["中心業務地区","自由貿易協定","工業団地組合"],"x":"「製品の輸出を条件に、税を安く」が目印。東南アジアなどで設けられた。","t":1},{"id":"b3_5","u":"b3","q":"輸入にたよっていた製品を、国内で作れるようにする工業化を何というか。","a":"輸入代替型","o":["輸出指向型","知識集約型","原料指向型"],"x":"代替＝かわり。輸入のかわりに国内で作る。次の段階が輸出指向型。","t":1},{"id":"b3_6","u":"b3","q":"外国の企業を呼びこみ、外国へ売る製品を作って成長する工業化を何というか。","a":"輸出指向型","o":["輸入代替型","市場指向型","自給自足型"],"x":"東南アジアは、輸入代替型から輸出指向型へ変わった。","t":1},{"id":"b3_7","u":"b3","q":"企業が工場を海外に移し、国内の工業がおとろえることを何というか。","a":"産業の空洞化","o":["産業の国有化","産業の集積","産業の情報化"],"x":"日本では、貿易摩擦・円高・人件費の高さなどが理由。","t":1},{"id":"b3_8","u":"b3","q":"衣類の縫製が、バングラデシュなどで行われる主な理由はどれか。","a":"賃金が安いから","o":["綿花の消費が多いから","先端技術が進んでいるから","日本に最も近いから"],"x":"ダッカの賃金は、東京を100とすると約5。"},{"id":"b3_9","u":"b3","q":"新しい知識や技術によって、高い利益を生み出す産業を何というか。","a":"知識産業","o":["軽工業","第一次産業","基幹産業"],"x":"先進国の中心は、知識産業へ移りつつある。"},{"id":"b3_10","u":"b3","q":"外国に特許や技術を提供して、使用料を受け取ることを何というか。","a":"技術輸出","o":["技術輸入","直接投資","政府開発援助"],"x":"受け取る側が技術輸出、支払う側が技術輸入。"},{"id":"b3_11","u":"b3","q":"映画・音楽・アニメ・ゲームなどを作り、売る産業を何というか。","a":"コンテンツ産業","o":["アパレル産業","基幹産業","観光産業"],"x":"日本のアニメやゲームは、海外でも人気が高い。"},{"id":"b3_12","u":"b3","q":"産業の中心が、工業からサービス業・情報などの第3次産業へ移った社会を何というか。","a":"脱工業化社会","o":["高齢社会","車社会","農業社会"],"x":"GDPに占める第3次産業の割合が高い。アメリカは70％以上。"},{"id":"b3_13","u":"b3","q":"バブル経済が終わったあとの、日本の企業の動きとして正しいものはどれか。","a":"派遣などの非正規雇用を増やした","o":["派遣などの非正規雇用をなくした","工場をすべて国内へもどした","外国人労働者をまったく雇わなくなった"],"x":"人件費をおさえるために非正規が増えた。期末では「縮小した」と書かれていて誤りだった。","t":1}],"EXPL":[{"id":"x1","q":"「土地生産性」と「労働生産性」のちがいを、牧畜を例に説明しよう。","kw":["面積あたり","働く人あたり","広い土地","少ない人手"],"m":"土地生産性は面積あたり、労働生産性は働く人あたりの生産量。牧畜は広い土地を使うので土地生産性は低いが、少ない人手でできるので労働生産性は高い。"},{"id":"x2","q":"セメント工場が、石灰石の産地の近くに建てられるのはなぜ？","kw":["原料が重い","製品のほうが軽い","運ぶ費用","原料指向型"],"m":"石灰石は重く、加工してセメントにすると軽くなる。重い原料を遠くへ運ぶより、産地で加工して軽くしてから運ぶほうが、運ぶ費用が安いから。これを原料指向型という。"}]},{"id":"c","num":"③","title":"人口問題","sub":"教科書 p158〜164","kind":"","UNITS":[{"id":"c1","no":"1","name":"世界の人口","sub":"教 p158〜159"},{"id":"c2","no":"2","name":"発展途上国の人口問題","sub":"教 p160〜161"},{"id":"c3","no":"3","name":"先進国と日本の人口問題","sub":"教 p162〜164"}],"Q":[{"id":"c1_1","u":"c1","q":"人間がいつも住んでいる地域を何というか。","a":"エクメーネ","o":["アネクメーネ","メガロポリス","コナーベーション"],"x":"「ア（an）」がつくと「ない」という意味。アネクメーネ＝住んでいない地域。"},{"id":"c1_2","u":"c1","q":"砂漠や極地など、人間が住んでいない地域を何というか。","a":"アネクメーネ","o":["エクメーネ","スラム","限界集落"],"x":"アネクメーネの「ア」は否定。"},{"id":"c1_3","u":"c1","q":"20世紀後半に、アジアやアフリカ、ラテンアメリカでおきた、急激な人口増加を何というか。","a":"人口爆発","o":["人口転換","ベビーブーム","都心回帰"],"x":"医療や衛生がよくなって死亡率が下がったのに、出生率は高いままだったから。"},{"id":"c1_4","u":"c1","q":"国や地域の人口を、男女・年齢別に表したグラフを何というか。","a":"人口ピラミッド","o":["雨温図","人口転換モデル","散布図"],"x":"左が男、右が女、下が子ども、上が高齢者。"},{"id":"c1_5","u":"c1","q":"若い年齢ほど人口が多く、発展途上国に多い人口ピラミッドの型はどれか。","a":"富士山型","o":["釣鐘型","つぼ型","星型"],"x":"すそが広い＝子どもが多い。エチオピア・ニジェールなど。"},{"id":"c1_6","u":"c1","q":"人口増加率が0に近く、年齢による差が小さい人口ピラミッドの型はどれか。","a":"釣鐘型","o":["富士山型","つぼ型","星型"],"x":"イギリス・フランスなど。"},{"id":"c1_7","u":"c1","q":"子どもが少なく、人口が減っていく国に多い人口ピラミッドの型はどれか。","a":"つぼ型","o":["釣鐘型","富士山型","星型"],"x":"下がすぼまる＝子どもが少ない。日本・イタリアなど。"},{"id":"c1_8","u":"c1","q":"出生率も死亡率も高い状態から、どちらも低い状態へ変わることを何というか。","a":"人口転換","o":["人口爆発","人口移動","都市化"],"x":"多産多死 → 多産少死 → 少産少死 の順。"},{"id":"c1_9","u":"c1","q":"人口が最も急に増えるのは、どの段階か。","a":"多産少死","o":["多産多死","少産少死","少産多死"],"x":"生まれる数は多いまま、亡くなる数だけが減るから。"},{"id":"c1_10","u":"c1","q":"「老年人口」は何歳以上の人口か。","a":"65歳以上","o":["60歳以上","70歳以上","75歳以上"],"x":"年少人口＝14歳以下、生産年齢人口＝15〜64歳、老年人口＝65歳以上。"},{"id":"c1_11","u":"c1","q":"人口密度の高い地域の説明として正しいものはどれか。","a":"稲作のさかんなモンスーンアジア","o":["乾燥したサハラ砂漠","寒さのきびしい極地","標高のとても高い山地"],"x":"稲作は、多くの人口を養える。"},{"id":"c2_1","u":"c2","q":"1人の女性が、一生の間に産む子どもの数の平均を何というか。","a":"合計特殊出生率","o":["出生率","識字率","人口増加率"],"x":"出生率は「人口1000人あたり、1年間に生まれた数」。"},{"id":"c2_2","u":"c2","q":"先進国で人口を保つために必要な、合計特殊出生率の水準はどれか。","a":"約2.1","o":["約1.0","約3.5","約5.0"],"x":"親2人のあとに約2.1人。これを下回ると人口が減っていく。"},{"id":"c2_3","u":"c2","q":"発展途上国で子どもが多く望まれる背景として正しいものはどれか。","a":"子どもが大切な労働力と考えられる","o":["子どもの教育費がとても高い","高齢者のための施設が多い","女性の就業率がとても高い"],"x":"医療が足りず、乳幼児の死亡率が高いことも関係している。"},{"id":"c2_4","u":"c2","q":"15歳以上のうち、簡単な読み書きができる人の割合を何というか。","a":"識字率","o":["就業率","進学率","普及率"],"x":"教育の水準を知る目安。インドでは、女性の識字率が高い州ほど出生率が低い。"},{"id":"c2_5","u":"c2","q":"家族の生活を安定させるため、産む時期や子どもの数を計画的に決めることを何というか。","a":"家族計画","o":["家族政策","社会保障","人口転換"],"x":"インドは1960年代から広めた。フランスの「家族政策」は、子育てを支える政策で別のもの。"},{"id":"c2_6","u":"c2","q":"2023年に、人口が世界第1位になった国はどこか。","a":"インド","o":["中国","アメリカ合衆国","インドネシア"],"x":"どちらも約14億人。これからインドは増え、中国は減ると予想されている。"},{"id":"c2_7","u":"c2","q":"ほかの地域や国へ、一時的に働きに出る人々を何というか。","a":"出稼ぎ労働者","o":["難民","観光客","技術者"],"x":"収入の一部を、ふるさとの家族に送金する。"},{"id":"c2_8","u":"c2","q":"人口増加率が特に高い地域はどこか。","a":"アフリカ","o":["ヨーロッパ","東アジア","北アメリカ"],"x":"出生率が高いまま、死亡率が下がっている国が多い。"},{"id":"c3_1","u":"c3","q":"子どもの数が減り、高齢者の割合が増えることを何というか。","a":"少子高齢化","o":["人口爆発","過密化","都市化"],"x":"日本では、ほぼすべての地域で進んでいる。"},{"id":"c3_2","u":"c3","q":"老年人口の割合が50％をこえ、共同生活が難しくなった集落を何というか。","a":"限界集落","o":["散村","集村","衛星都市"],"x":"山間部や離島に多い。"},{"id":"c3_3","u":"c3","q":"紛争や人権侵害などで命の危険があり、他国へのがれた人々を何というか。","a":"難民","o":["移民","出稼ぎ労働者","遊牧民"],"x":"「命の危険からのがれた」が難民の目印。"},{"id":"c3_4","u":"c3","q":"多くの先進国が移民を受け入れている主な理由はどれか。","a":"足りない労働力をおぎなうため","o":["増えすぎた人口を減らすため","農地を増やすため","識字率を下げるため"],"x":"高齢化で働き手が不足している。"},{"id":"c3_5","u":"c3","q":"フランスで、日本より高い出生率が保たれてきた理由はどれか。","a":"子育てを支える家族政策が整っている","o":["老年人口の割合がとても低い","子どもの数を法律で決めている","外国からの移民を受け入れていない"],"x":"現金の給付、税の優遇、保育所や保育ママの制度など。移民も長く受け入れてきた。"},{"id":"c3_6","u":"c3","q":"日本の高齢化の特徴はどれか。","a":"短い年数で急速に進んだ","o":["とても長い年数をかけて進んだ","まだほとんど進んでいない","大都市だけで進んだ"],"x":"老年人口が7％→14％になるのに、日本は24年、フランスは127年。"},{"id":"c3_7","u":"c3","q":"年金・医療・介護などで、国が人々の生活を支えるしくみを何というか。","a":"社会保障","o":["家族計画","地方自治","義務教育"],"x":"高齢者が増え、支える若い世代が減ると、しくみを保つのが難しくなる。"}],"EXPL":[{"id":"x1","q":"発展途上国で人口が急に増えるのはなぜ？「出生率」「死亡率」を使って説明しよう。","kw":["出生率は高いまま","死亡率が下がる","医療・衛生","多産少死"],"m":"医療や衛生がよくなって死亡率が下がったのに、子どもが労働力として望まれることなどから、出生率は高いままだから。この状態を多産少死という。"},{"id":"x2","q":"日本の高齢化の特徴と、おきている問題を説明しよう。","kw":["急速に","労働力不足","社会保障","少子化"],"m":"日本の高齢化は、24年という短い期間で急速に進んだ。少子化も進んだため、労働力が不足し、年金や医療などの社会保障を支えるのが難しくなっている。"}]},{"id":"d","num":"④","title":"都市・居住問題","sub":"教科書 p172〜177","kind":"","UNITS":[{"id":"d1","no":"1","name":"都市の発達とつくり","sub":"教 p172〜173"},{"id":"d2","no":"2","name":"発展途上国の都市問題","sub":"教 p174〜175"},{"id":"d3","no":"3","name":"先進国の都市問題とまちづくり","sub":"教 p176〜177"}],"Q":[{"id":"d1_1","u":"d1","q":"国内のほかの都市より、人口がとびぬけて多い都市を何というか。","a":"プライメートシティ","o":["メガロポリス","コンパクトシティ","ニュータウン"],"x":"日本語では「首位都市」。バンコク、メキシコシティなど。","t":1},{"id":"d1_2","u":"d1","q":"となり合う別々の都市の市街地が広がって、1つにつながった都市域を何というか。","a":"コナーベーション","o":["メガロポリス","メトロポリス","スプロール"],"x":"コナーベーション＝市街地がくっつく。メガロポリス＝いくつもの大都市が帯のようにつながる。","t":1},{"id":"d1_3","u":"d1","q":"大都市（メトロポリス）が鉄道や道路で結ばれ、帯のように連なった地域を何というか。","a":"メガロポリス","o":["コナーベーション","プライメートシティ","グリーンベルト"],"x":"アメリカ北東部（ボストン〜ワシントンD.C.）など。"},{"id":"d1_4","u":"d1","q":"都心にあり、大企業の本社や行政機関が集まる地区を何というか。","a":"中心業務地区（CBD）","o":["インナーシティ","ニュータウン","輸出加工区"],"x":"東京の丸の内、ロンドンのシティ、シカゴのループなど。"},{"id":"d1_5","u":"d1","q":"中心業務地区（CBD）の人口の特徴はどれか。","a":"昼間人口が多く、夜間人口が少ない","o":["昼間人口が少なく、夜間人口が多い","昼間人口も夜間人口も多い","昼間人口も夜間人口も少ない"],"x":"昼は通勤してくる人でふえ、夜は住んでいる人が少ない。"},{"id":"d1_6","u":"d1","q":"大都市のまわりにあり、大都市と強く結びついた中小の都市を何というか。","a":"衛星都市","o":["首位都市","学術都市","宗教都市"],"x":"地球のまわりを回る衛星のイメージ。"},{"id":"d1_7","u":"d1","q":"農村の余った労働力が、仕事を求めて都市へ押し出される人口移動を何というか。","a":"PUSH型","o":["PULL型","Uターン型","Jターン型"],"x":"PUSH＝押す（農村から押し出す）、PULL＝引く（都市が引きよせる）。","t":1},{"id":"d1_8","u":"d1","q":"都市に多くの仕事や魅力があり、人々が引きよせられる人口移動を何というか。","a":"PULL型","o":["PUSH型","Uターン型","Iターン型"],"x":"先進国の都市化で多くみられた。"},{"id":"d1_9","u":"d1","q":"都市のはたらきのうち「学術都市」の例はどれか。","a":"オックスフォード・つくば","o":["デトロイト・豊田","メッカ・エルサレム","ニューヨーク・上海"],"x":"大学や研究所が集まる。ハイデルベルク、ボストンも仲間。","t":1},{"id":"d1_10","u":"d1","q":"都市のはたらきのうち「工業都市」の例はどれか。","a":"デトロイト・豊田","o":["オックスフォード・つくば","ラサ・メッカ","ロンドン・大阪"],"x":"自動車の町として有名。武漢、マンチェスターも工業都市。","t":1},{"id":"d1_11","u":"d1","q":"都市のはたらきのうち「宗教都市」の例はどれか。","a":"エルサレム・ラサ","o":["つくば・ボストン","武漢・マンチェスター","大阪・上海"],"x":"エルサレムは3つの宗教の聖地、ラサはチベット仏教の中心。"},{"id":"d1_12","u":"d1","q":"家が1軒ずつ、はなれて散らばっている村を何というか。","a":"散村","o":["集村","限界集落","衛星都市"],"x":"集村は、家が集まっている村。"},{"id":"d2_1","u":"d2","q":"都市で、貧しい人々が住み着いてできた、居住環境の悪い地区を何というか。","a":"スラム","o":["ニュータウン","グリーンベルト","CBD"],"x":"水道や電気、下水の設備が整っていないことが多い。"},{"id":"d2_2","u":"d2","q":"発展途上国では、スラムはどんな場所にできることが多いか。","a":"都市の外側の、条件の悪い土地","o":["都心の、地価の高いオフィス街","計画的に作られたニュータウン","農村の、広い農地の中"],"x":"傾斜地・空き地・線路沿いなど。先進国のインナーシティ（都心の周辺）とのちがいに注意。","t":1},{"id":"d2_3","u":"d2","q":"道路・電気・ガス・上下水道など、生活や産業の土台になる設備を何というか。","a":"インフラ","o":["スモッグ","インナーシティ","コンテンツ"],"x":"インフラストラクチャーの略。人口の増え方に整備が追いつかない。"},{"id":"d2_4","u":"d2","q":"公的な許可をとらずに行う、露天商や行商などの仕事を何というか。","a":"インフォーマルセクター","o":["フォーマルセクター","ファブレス","コールセンター"],"x":"in（〜でない）＋formal（正式な）。収入が不安定。"},{"id":"d2_5","u":"d2","q":"メキシコシティで、スモッグが発生しやすい理由はどれか。","a":"盆地で、汚れた空気がたまりやすい","o":["海に近く、しめった風がふく","一年中、気温がとても低い","人口が少なく、工場がない"],"x":"標高が高くて空気がうすく、エンジンが不完全燃焼をおこしやすいことも理由。"},{"id":"d2_6","u":"d2","q":"発展途上国の大都市に、人口が集中する主な理由はどれか。","a":"農村から仕事を求めて人が来る","o":["都市の出生率だけがとても高い","農村の土地が値上がりした","都市の家賃がとても安い"],"x":"道路や水道の整備が追いつかず、渋滞やスラムなどの問題がおきる。"},{"id":"d3_1","u":"d3","q":"都心の居住人口が減り、郊外の居住人口が増える現象を何というか。","a":"ドーナツ化現象","o":["スプロール現象","都心回帰","一極集中"],"x":"真ん中があいたドーナツの形。","t":1},{"id":"d3_2","u":"d3","q":"郊外の農地などに、住宅や工場が無秩序に広がっていく現象を何というか。","a":"スプロール現象","o":["ドーナツ化現象","ヒートアイランド現象","都心回帰"],"x":"sprawl＝だらしなく広がる。計画なしに広がるのが問題。"},{"id":"d3_3","u":"d3","q":"都心のまわりで建物が古くなり、低所得者や高齢者が取り残される問題を何というか。","a":"インナーシティ問題","o":["ニュータウン問題","スプロール現象","過疎化"],"x":"inner（内側の）＋city。治安の悪化や失業も増える。","t":1},{"id":"d3_4","u":"d3","q":"おとろえた地区が再開発され、比較的豊かな人々が流れこむ現象を何というか。","a":"ジェントリフィケーション","o":["モータリゼーション","グローバリゼーション","ドーナツ化現象"],"x":"gentry＝上流の人々。ニューヨークなどでみられる。","t":1},{"id":"d3_5","u":"d3","q":"ジェントリフィケーションでおきる問題はどれか。","a":"家賃が上がり、元の住民が住めなくなる","o":["緑地がなくなり、農業ができなくなる","昼間人口がまったくいなくなる","工場が増え、大気汚染がひどくなる"],"x":"「豊かな人が入ってくる」→「地価や家賃が上がる」→「元の人が出ていく」とつなげる。","t":1},{"id":"d3_6","u":"d3","q":"ロンドンで、市街地が無秩序に広がるのを防ぐために、周囲に設けられたものはどれか。","a":"緑地帯（グリーンベルト）","o":["高速道路","輸出加工区","大きな運河"],"x":"その外側に、ニュータウンが建設された。"},{"id":"d3_7","u":"d3","q":"ロンドンで、使われなくなった港や造船所のあとを再開発した地区はどこか。","a":"ドックランズ","o":["シティ","ループ","丸の内"],"x":"dock＝船を造ったり修理したりする所。"},{"id":"d3_8","u":"d3","q":"自宅から車で行き、途中で電車やバスに乗りかえる方式を何というか。","a":"パークアンドライド","o":["モータリゼーション","カーシェアリング","バリアフリー"],"x":"park（車をとめる）and ride（乗る）。中心部の渋滞や大気汚染を減らせる。"},{"id":"d3_9","u":"d3","q":"路面電車を改良した、乗り降りしやすく環境にやさしい交通機関を何というか。","a":"LRT","o":["CBD","ICT","GNI"],"x":"フランスのストラスブールや、日本の富山市・宇都宮市など。"},{"id":"d3_10","u":"d3","q":"住宅・商業施設・公共施設などを、都市の中心部に集めた都市を何というか。","a":"コンパクトシティ","o":["プライメートシティ","インナーシティ","衛星都市"],"x":"人口が減る地方都市が、生活に必要な機能を保つために目指している。","t":1},{"id":"d3_11","u":"d3","q":"近年の東京や大阪で、都心の人口がふたたび増えていることを何というか。","a":"都心回帰","o":["ドーナツ化現象","スプロール現象","過疎化"],"x":"臨海部や鉄道沿線に、高層住宅が建てられている。"},{"id":"d3_12","u":"d3","q":"多摩ニュータウンなど、古いニュータウンの課題はどれか。","a":"住民の高齢化と建物の老朽化","o":["子どもの急増と学校の不足","工場の集中と大気汚染","農地の広がりと人手不足"],"x":"同じ時期に同じ年代の人が入居したため、いっせいに高齢化した。"}],"EXPL":[{"id":"x1","q":"ドーナツ化現象から、ジェントリフィケーションまでの流れを説明しよう。","kw":["郊外へ人口が流出","インナーシティ問題","再開発","家賃が上がる"],"m":"都心の環境が悪くなって人口が郊外へ流出し（ドーナツ化）、残された都心周辺部がおとろえてインナーシティ問題がおきた。その後、再開発で豊かな人々が流れこんだ（ジェントリフィケーション）。しかし家賃が上がり、元の住民が住めなくなる問題も生じた。"},{"id":"x2","q":"「スラム」のできる場所は、発展途上国と先進国でどうちがう？","kw":["都市の外側","条件の悪い土地","都心の周辺","インナーシティ"],"m":"発展途上国では、農村から来た人々が、都市の外側の傾斜地や空き地など条件の悪い土地に住み着いてできることが多い。先進国では、人口が郊外へ流出したあとの都心の周辺部（インナーシティ）がおとろえることが多い。"}]},{"id":"e","num":"⑤","title":"似た言葉の見分け","sub":"まちがえやすい言葉を、決め手で見分ける","kind":"","UNITS":[{"id":"e1","no":"1","name":"人・文化の言葉","sub":"決め手をつかむ"},{"id":"e2","no":"2","name":"農業・工業の言葉","sub":"決め手をつかむ"},{"id":"e3","no":"3","name":"人口・都市の言葉","sub":"決め手をつかむ"}],"Q":[{"id":"e1_1","u":"e1","q":"【決め手】「白人と先住民の混血」はどれか。","a":"メスティソ","o":["ムラート","サンボ","コーカソイド"],"x":"相手が先住民ならメスティソ、黒人ならムラート。メキシコなどに多い。"},{"id":"e1_2","u":"e1","q":"【決め手】「日本人・中国人・モンゴル人」などが入る人種はどれか。","a":"モンゴロイド","o":["コーカソイド","ネグロイド","オーストラロイド"],"x":"モンゴル → モンゴロイド、コーカサス → コーカソイド。地名で見分ける。"},{"id":"e1_3","u":"e1","q":"【決め手】生まれて最初に、自然に身につけた言語はどれか。","a":"母語","o":["公用語","国語","共通語"],"x":"母語＝自分が身につけた言語。公用語＝国が決めた言語。"},{"id":"e1_4","u":"e1","q":"【決め手】「1年でいちばん暑い月と寒い月の平均気温の差」はどれか。","a":"年較差","o":["日較差","逓減率","平年差"],"x":"年＝1年の中の差、日＝1日の中（昼と夜）の差、逓減率＝高さによる下がり方。"},{"id":"e1_5","u":"e1","q":"【決め手】「イスラームの礼拝堂」はどれか。","a":"モスク","o":["コーラン","ハラール","メッカ"],"x":"モスク＝建物、コーラン＝本、ハラール＝許されたもの、メッカ＝都市。"},{"id":"e1_6","u":"e1","q":"【決め手】「牛を食べない」「多くの神々」とあれば、どの宗教か。","a":"ヒンドゥー教","o":["イスラーム","ユダヤ教","キリスト教"],"x":"「豚・酒を禁止」「アッラーだけ」ならイスラーム。"},{"id":"e2_1","u":"e2","q":"【決め手】「同じ面積から、2倍とれるようになった」。高くなったのはどれか。","a":"土地生産性","o":["労働生産性","付加価値","食料自給率"],"x":"「同じ面積から」＝土地。「同じ人数で」なら労働。"},{"id":"e2_2","u":"e2","q":"【決め手】「同じ人数で、2倍の面積を耕せるようになった」。高くなったのはどれか。","a":"労働生産性","o":["土地生産性","栽培限界","合計特殊出生率"],"x":"「同じ人数で」＝労働。"},{"id":"e2_3","u":"e2","q":"【決め手】「工場に集まって、手作業で分担して作る」はどれか。","a":"工場制手工業","o":["工場制機械工業","問屋制家内工業","知識集約型工業"],"x":"まず「手作業か、機械か」を見る。機械なら工場制機械工業。"},{"id":"e2_4","u":"e2","q":"【決め手】「作物の栽培と家畜の飼育の両方」とあれば、どの農業か。","a":"混合農業","o":["酪農","園芸農業","遊牧"],"x":"「乳牛・乳製品」とあれば酪農。「草と水を求めて移動」とあれば遊牧。"},{"id":"e2_5","u":"e2","q":"【決め手】「熱帯で、輸出用の作物を大規模に作る農園」はどれか。","a":"プランテーション","o":["フィードロット","オアシス農業","園芸農業"],"x":"作物の農園＝プランテーション、肉牛を太らせる施設＝フィードロット。"},{"id":"e2_6","u":"e2","q":"【決め手】「輸入していた製品を、自分の国で作る」はどれか。","a":"輸入代替型","o":["輸出指向型","輸出加工区","産業の空洞化"],"x":"代替＝かわり。「外国へ売るために作る」なら輸出指向型。"},{"id":"e2_7","u":"e2","q":"【決め手】「製品より原料が重い」とあれば、どの型か。","a":"原料指向型","o":["市場指向型","集積指向型","労働力指向型"],"x":"「部品・関連工場」＝集積、「消費地・大都市」＝市場、「安い人手」＝労働力。"},{"id":"e2_8","u":"e2","q":"【決め手】「国内で生まれた付加価値の合計」はどれか。","a":"GDP","o":["GNI","ICT","CBD"],"x":"GDPのDはDomestic（国内）、GNIのNはNational（国民）。"},{"id":"e2_9","u":"e2","q":"【決め手】「工場をもたない」会社はどちら側か。","a":"ファブレス企業","o":["ファウンドリ","輸出加工区","多国籍企業"],"x":"less＝ない。作るのを引き受けるのがファウンドリ。"},{"id":"e3_1","u":"e3","q":"【決め手】「市街地どうしがくっついて1つになった」はどれか。","a":"コナーベーション","o":["メガロポリス","プライメートシティ","スプロール現象"],"x":"「帯のように連なる大都市群」ならメガロポリス。「とびぬけて大きい1つの都市」ならプライメートシティ。"},{"id":"e3_2","u":"e3","q":"【決め手】「周囲に大きな影響をあたえる、中心となる大都市」はどれか。","a":"メトロポリス","o":["メガロポリス","コナーベーション","アネクメーネ"],"x":"メトロポリス＝1つの大都市。メガロポリス＝大都市がいくつも連なったもの。"},{"id":"e3_3","u":"e3","q":"【決め手】「無秩序に、虫食いのように広がる」はどれか。","a":"スプロール現象","o":["ドーナツ化現象","都心回帰","ジェントリフィケーション"],"x":"「都心が減って郊外が増える」ならドーナツ化現象。広がり方の話ならスプロール。"},{"id":"e3_4","u":"e3","q":"【決め手】「都心の周辺」が荒れている。先進国に多いのはどれか。","a":"インナーシティ問題","o":["郊外のスラム","限界集落","ニュータウン"],"x":"先進国＝都心の周辺（インナーシティ）、発展途上国＝都市の外側（スラム）。"},{"id":"e3_5","u":"e3","q":"【決め手】「豊かな人が流れこんで、街が生まれ変わる」はどれか。","a":"ジェントリフィケーション","o":["インナーシティ問題","ドーナツ化現象","人口爆発"],"x":"荒れた状態がインナーシティ、そこに豊かな人が入ってくるのがジェントリフィケーション。"},{"id":"e3_6","u":"e3","q":"【決め手】「農村で仕事がないから、しかたなく出ていく」はどれか。","a":"PUSH型","o":["PULL型","都心回帰","人口転換"],"x":"原因が農村の側＝PUSH（押し出す）、都市の側＝PULL（引きよせる）。"},{"id":"e3_7","u":"e3","q":"【決め手】「死亡率が先に下がり、出生率は高いまま」はどれか。","a":"多産少死","o":["多産多死","少産少死","少産多死"],"x":"「産」は生まれる数、「死」は亡くなる数。そのまま読めばよい。"},{"id":"e3_8","u":"e3","q":"【決め手】「子どもの数を減らすよう国がすすめる」のはどれか。","a":"家族計画（インド）","o":["家族政策（フランス）","社会保障（日本）","人口転換（世界）"],"x":"家族計画＝産む数を調整、家族政策＝子育てを支える。"},{"id":"e3_9","u":"e3","q":"【決め手】「1000人あたり1年間に生まれた子の数」はどれか。","a":"出生率","o":["合計特殊出生率","人口増加率","乳幼児死亡率"],"x":"「1人の女性が一生に」とあれば合計特殊出生率。"}],"EXPL":[{"id":"x1","q":"「コナーベーション」と「メガロポリス」のちがいを説明しよう。","kw":["となり合う都市","市街地がつながる","いくつもの大都市","帯のように連なる"],"m":"コナーベーションは、となり合う別々の都市の市街地が広がって、1つにつながった都市域。メガロポリスは、いくつもの大都市が鉄道や道路で強く結ばれ、帯のように連なった地域。"},{"id":"x2","q":"「工場制手工業」と「工場制機械工業」のちがいを説明しよう。","kw":["工場に集まる","手作業","機械","産業革命"],"m":"どちらも工場に労働者を集めて作るしくみ。工場制手工業は手作業で分担して作り、工場制機械工業は産業革命のあと、機械を使って大量生産する。"}]},{"id":"f","num":"⑥","title":"グラフ・統計の読み方","sub":"決め手をさがして、消していく","kind":"","UNITS":[{"id":"f1","no":"1","name":"人口のグラフ","sub":"まず軸と単位を見る"},{"id":"f2","no":"2","name":"都市・地域のグラフ","sub":"変化の大きさを見る"},{"id":"f3","no":"3","name":"産業・文化のグラフ","sub":"「全体」か「1人あたり」か"}],"Q":[{"id":"f1_1","u":"f1","q":"図は、3つの国の年齢別人口の割合です。エチオピアはどれか。","a":"A","o":["B","C","この図だけでは決められない"],"x":"決め手は子ども（14歳以下）の割合。発展途上国は子どもが多い → A。","f":"age"},{"id":"f1_2","u":"f1","q":"図の中で、最も高齢化が進んでいる国はどれか。","a":"C","o":["A","B","どれも同じ"],"x":"65歳以上の割合を見る。Cは24.0％で最も高い（イタリア）。","f":"age"},{"id":"f1_3","u":"f1","q":"図は人口ピラミッドの模式図です。発展途上国に多い型はどれか。","a":"ア","o":["イ","ウ","アとウの両方"],"x":"すそが広い＝子どもが多い。アは富士山型。","f":"pyr"},{"id":"f1_4","u":"f1","q":"図の中で、日本やイタリアに近い型はどれか。","a":"ウ","o":["ア","イ","イとウの両方"],"x":"下がすぼまる＝子どもが少ない。ウはつぼ型。イは釣鐘型。","f":"pyr"},{"id":"f1_5","u":"f1","q":"図は、2023年と2050年（予想）の人口です。中国はどれか。","a":"B","o":["A","C","D"],"x":"A・Bはどちらも約14億人。これから減るほうが中国、増えるほうがインド。","f":"pop"},{"id":"f1_6","u":"f1","q":"図の中で、ナイジェリアはどれか。","a":"C","o":["A","B","D"],"x":"2050年までの増え方が大きい → アフリカの国。Dは減るので日本。","f":"pop"},{"id":"f1_7","u":"f1","q":"図は、老年人口が7％から14％になるまでにかかった年数です。グラフから言えることはどれか。","a":"棒が短い国ほど、急速に高齢化した","o":["棒が長い国ほど、急速に高齢化した","棒が短い国ほど、老年人口の割合が低い","棒が長い国ほど、人口が多い"],"x":"「かかった年数」のグラフ。短い＝あっという間に進んだ。","f":"aging"},{"id":"f1_8","u":"f1","q":"図の中で、フランスはどれか。","a":"A","o":["B","C","D"],"x":"フランスは127年と、とても長い時間をかけて高齢化した。Cは日本（24年）、Dは韓国（18年）。","f":"aging"},{"id":"f1_9","u":"f1","q":"図は人口転換モデルの模式図です。人口が最も急に増える時期はどれか。","a":"イ","o":["ア","ウ","アとウの両方"],"x":"出生率と死亡率の「すき間」が大きいほど、人口が増える。イは多産少死。","f":"trans"},{"id":"f1_10","u":"f1","q":"図のウの時期の説明として正しいものはどれか。","a":"出生率も死亡率も低い（少産少死）","o":["出生率も死亡率も高い（多産多死）","出生率だけが高い（多産少死）","死亡率だけが高い（少産多死）"],"x":"2本の線が、どちらも下のほうにある。先進国の状態。","f":"trans"},{"id":"f1_11","u":"f1","q":"図は、国ごとの合計特殊出生率です。人口を保てる水準（約2.1）を上回っている国の組み合わせはどれか。","a":"ニジェールとナイジェリア","o":["日本と韓国","中国と日本","韓国とナイジェリア"],"x":"点線が2.1。点線より右に出ているのは、アフリカの2か国だけ。","f":"tfr"},{"id":"f1_12","u":"f1","q":"図は、2つの国の1950年から2020年ごろの「65歳以上の割合」の模式図です。日本はどちらか。","a":"急に上がって、いちばん高くなる線（あ）","o":["ゆるやかに上がる線（い）","どちらも日本ではない","この図だけでは決められない"],"x":"日本は、低いところから急に上がって追いぬく線をさがす。","f":"old"},{"id":"f2_1","u":"f2","q":"図は、1970年と2023年の都市人口率です。韓国はどれか。","a":"A","o":["B","C","この図だけでは決められない"],"x":"韓国は、41％から81％へ急に都市化した。はじめから高いCは日本、2023年でも5割ほどのBはナイジェリア。","f":"urban"},{"id":"f2_2","u":"f2","q":"図の中で、日本はどれか。","a":"C","o":["A","B","どれでもない"],"x":"1970年からすでに高い → 早くから都市化していた先進国。","f":"urban"},{"id":"f2_3","u":"f2","q":"図は、人口の多い5都市を並べた模式図です。プライメートシティ（首位都市）がある国はどれか。","a":"ア","o":["イ","アとイの両方","どちらでもない"],"x":"1位だけがとびぬけている → ア。イは2位以下との差が小さい。","f":"rank"},{"id":"f2_4","u":"f2","q":"期末(10)のように「都市人口率」と「上位5都市」を組み合わせる問題。エチオピアの決め手はどれか。","a":"都市人口率が低く、1位の都市だけが突出","o":["都市人口率が高く、都市の差が小さい","都市人口率が急に上がり、1000万人近い都市がある","都市人口率が、ずっと下がり続ける"],"x":"エチオピア＝低い都市人口率＋アディスアベバの一極集中。急に上がるのは韓国、早くから高いのはスペイン。","t":1},{"id":"f2_5","u":"f2","q":"図は、世界の地域別の人口と面積の割合です。人口密度が最も高い地域はどれか。","a":"アジア","o":["アフリカ","ヨーロッパ","オセアニア"],"x":"人口の割合÷面積の割合で考える。アジアは人口59.0％に対して面積23.9％。","f":"area"},{"id":"f2_6","u":"f2","q":"図の中で、人口密度が最も低い地域はどれか。","a":"オセアニア","o":["ヨーロッパ","アフリカ","アジア"],"x":"人口0.6％に対して面積6.5％。面積のわりに人口がとても少ない。","f":"area"},{"id":"f2_7","u":"f2","q":"図は、都市人口に占めるスラム人口の割合です。読み取れることとして正しいものはどれか。","a":"コンゴ民主共和国では、都市人口の4分の3以上がスラムに住む","o":["ブラジルでは、都市人口の半分以上がスラムに住む","インドの割合は、メキシコより低い","フィリピンの割合は、ナイジェリアより高い"],"x":"78.4％は4分の3（75％）より大きい。文を1つずつグラフと見くらべて消していく。","f":"slum"},{"id":"f3_1","u":"f3","q":"図は、工業の付加価値の内訳です。ケニアはどれか。","a":"B","o":["A","C","この図だけでは決められない"],"x":"決め手は食品（軽工業）の割合。工業化が進んでいない国ほど、軽工業の割合が高い。","f":"ind"},{"id":"f3_2","u":"f3","q":"図の中で、日本はどれか。","a":"A","o":["B","C","どれでもない"],"x":"決め手は機械。日本は自動車などの機械が42.7％と高い。","f":"ind"},{"id":"f3_3","u":"f3","q":"図は、東京を100としたときの賃金の水準です。衣類の縫製工場が最も多く移りやすいのはどれか。","a":"ダッカ","o":["ソウル","シンガポール","東京"],"x":"縫製は人手がたくさんいるので、賃金の安い所が有利（労働力指向型）。","f":"wage"},{"id":"f3_4","u":"f3","q":"図は、世界の宗教別人口の割合です。Bにあてはまる宗教はどれか。","a":"イスラーム","o":["仏教","ヒンドゥー教","キリスト教"],"x":"多い順に、キリスト教・イスラーム・ヒンドゥー教・仏教。","f":"rel"},{"id":"f3_5","u":"f3","q":"図のCにあてはまる宗教はどれか。","a":"ヒンドゥー教","o":["仏教","イスラーム","ユダヤ教"],"x":"民族宗教だが、インドの人口が多いので、仏教より割合が高い。","f":"rel"},{"id":"f3_6","u":"f3","q":"図は、母語として話す人の数です。Aにあてはまる言語はどれか。","a":"中国語","o":["英語","スペイン語","ヒンディー語"],"x":"とびぬけて多い → 中国語。英語は、母語にしぼると4億人ほど。","f":"lang"},{"id":"f3_7","u":"f3","q":"図は、コーヒーと茶の1人あたり消費量の模式図です。イギリスはどれか。","a":"ア","o":["イ","ウ","エ"],"x":"イギリス＝茶が多く、コーヒーもある程度飲む。中国＝茶は飲むが、コーヒーはほとんど飲まない（イ）。イタリア＝コーヒー中心（エ）。","t":1,"f":"tea"},{"id":"f3_8","u":"f3","q":"図の中で、中国はどれか。","a":"イ","o":["ア","ウ","エ"],"x":"コーヒーの軸でほぼ0の所にある。インドネシアは、どちらも少ない（ウ）。","t":1,"f":"tea"},{"id":"f3_9","u":"f3","q":"鉄鉱石の「輸出量」の地図を見分ける決め手はどれか。","a":"オーストラリアとブラジルが大きい","o":["中国がとびぬけて大きい","日本と韓国が大きい","中国・インドにも大きな円がある"],"x":"輸出＝オーストラリア・ブラジルの2か国が中心。輸入＝中国がとびぬける。","t":1},{"id":"f3_10","u":"f3","q":"鉄鉱石の「産出量」の地図を見分ける決め手はどれか。","a":"オーストラリア・ブラジルに加え、中国・インドにも円がある","o":["オーストラリアとブラジルにしか円がない","中国に、とびぬけて大きな円がある","日本に、最も大きな円がある"],"x":"中国は、たくさん掘っているが自分で使うので輸出しない。だから「輸出」には出ず「産出」には出る。","t":1},{"id":"f3_11","u":"f3","q":"図は、製造業の模式図（横＝人口1人あたりの付加価値、縦＝GDPに占める割合）です。ドイツはどれか。","a":"ウ","o":["ア","イ","エ"],"x":"1人あたりが大きい＝先進国はウとエ。そのうち割合が高いまま＝工業のさかんなドイツ。割合が下がったエはイギリス。","t":1,"f":"mfg"},{"id":"f3_12","u":"f3","q":"図の中で、中国はどれか。","a":"イ","o":["ア","ウ","エ"],"x":"1人あたりはまだ小さいが、割合がとても高い＝「世界の工場」。アはベトナム。","t":1,"f":"mfg"},{"id":"f3_13","u":"f3","q":"牛の頭数が、1970年から2020年にかけて大きく増えた国の説明はどれか。","a":"放牧地を広げるため、森林破壊が問題になっている","o":["山岳地域で、チーズなどの乳製品が作られている","国土の中央で、昔から大規模な肥育が行われている","宗教の理由で、牛をまったく飼っていない"],"x":"大きく増えたのはブラジル。アマゾンの森林が切り開かれた。頭数の少ないのがフランス、昔から多いのがアメリカ。","t":1},{"id":"f3_14","u":"f3","q":"羊と豚の地域別の割合を見分けます。「豚」の決め手はどれか。","a":"アフリカやイスラームの多い地域で少ない","o":["オセアニアの割合がとても高い","アフリカの割合が最も高い","アジアの割合がとても低い"],"x":"イスラームでは豚を食べない。羊は、乾燥に強いのでアフリカやオセアニアにも多い。","t":1},{"id":"f3_15","u":"f3","q":"「原料指数が1より大きい」工業は、どこに立地するか。","a":"原料の産地の近く","o":["消費地の近く","どこでもよい","空港の近く"],"x":"原料指数＝原料の重さ÷製品の重さ。1より大きい＝原料のほうが重い（例：ワイン。ぶどうの産地の近く）。","t":1}],"EXPL":[{"id":"x1","q":"鉄鉱石の「産出量」「輸出量」「輸入量」の3枚の地図を、どう見分ける？","kw":["オーストラリア・ブラジル","中国","自分の国で使う","いちばん分かりやすいものから"],"m":"中国がとびぬけて大きい地図が輸入量。オーストラリアとブラジルだけが大きい地図が輸出量。その2か国に加えて中国やインドにも円があるのが産出量。中国は掘っても自分で使うので、輸出には出てこない。"},{"id":"x2","q":"グラフの問題を解くとき、いつも同じ順番で見るとしたら？","kw":["タイトルと単位","いちばん特徴のあるもの","1つ決めて選択肢を消す","残りで確かめる"],"m":"①グラフのタイトル・軸・単位を読む。②いちばん特徴のある国（とびぬけて高い・急に変わったなど）を1つ決める。③その組み合わせでない選択肢を消す。④残った選択肢を、2つ目の国で決める。"}]},{"id":"g","num":"⑦","title":"テスト形式で力だめし","sub":"2学期期末の出し方にそろえた、新しい問題","kind":"","UNITS":[{"id":"h","no":"模","name":"本番形式 20問","sub":"4択で通すと成績カードに点数がのこります"}],"Q":[{"id":"h_1","u":"h","q":"標高400mの地点の気温が24.6℃のとき、標高3000mの地点の気温は何度か。小数第2位は四捨五入しなさい。","a":"7.7℃","o":["5.1℃","19.4℃","41.5℃"],"x":"差2600m → 26 → 0.65×26＝16.9 → 24.6−16.9＝7.7℃。"},{"id":"h_2","u":"h","q":"次の文の正誤の組み合わせはどれか。\n①園芸農業は、都市への出荷を目的に、野菜や花などを集約的に作る。\n②混合農業は、草と水を求めて、家畜とともに移動しながら行う。","a":"①正 ②誤","o":["①正 ②正","①誤 ②正","①誤 ②誤"],"x":"②は遊牧の説明。混合農業は、作物の栽培と家畜の飼育を組み合わせる。"},{"id":"h_3","u":"h","q":"次の文の正誤の組み合わせはどれか。\n①企業的牧畜は、新大陸を中心に、多額の資本と高い技術で行われる。\n②遊牧は、乾燥した地域や寒い地域で、伝統的に行われる。","a":"①正 ②正","o":["①正 ②誤","①誤 ②正","①誤 ②誤"],"x":"どちらも正しい。「正しい文が2つ」のこともある。1文ずつ判定しよう。"},{"id":"h_4","u":"h","q":"次の文の正誤の組み合わせはどれか。\n①酪農は、冷涼でやせた土壌の地域で発達した。\n②地中海式農業では、夏に、多くの雨を利用して稲を作る。","a":"①正 ②誤","o":["①正 ②正","①誤 ②正","①誤 ②誤"],"x":"地中海性気候の夏は乾燥する。夏はオリーブやぶどうなど、乾燥に強い作物。"},{"id":"h_5","u":"h","q":"牧畜は一般に（A）生産性が低い一方で、（B）生産性が高い。A・Bの組み合わせはどれか。","a":"A土地　B労働","o":["A労働　B土地","A土地　B資本","A資本　B土地"],"x":"広い土地を、少ない人手で使う。"},{"id":"h_6","u":"h","q":"世界の宗教についての文として、最も適切なものはどれか。","a":"仏教はインドでおこり、東アジアや東南アジアへ広がった","o":["イスラームは、アラビア半島の国々だけで信仰されている","ヒンドゥー教は、世界各地に広がる世界宗教である","キリスト教は、東アジアでおこりヨーロッパへ伝わった"],"x":"「だけ」「すべて」「まったくない」のような強い言い方は、誤りのことが多い。"},{"id":"h_7","u":"h","q":"18世紀後半のイギリスで（Ⅰ）が始まり、機械で大量生産を行う（Ⅱ）が広まった。組み合わせはどれか。","a":"Ⅰ産業革命　Ⅱ工場制機械工業","o":["Ⅰ産業革命　Ⅱ工場制手工業","Ⅰ緑の革命　Ⅱ工場制機械工業","Ⅰ市民革命　Ⅱ問屋制家内工業"],"x":"「機械で」とあるので、手工業ではない。"},{"id":"h_8","u":"h","q":"東南アジアの国々は、税を安くして外国企業を呼ぶ（Ⅳ）を設け、（Ⅴ）型の工業へ転換した。組み合わせはどれか。","a":"Ⅳ輸出加工区　Ⅴ輸出指向","o":["Ⅳ輸出加工区　Ⅴ輸入代替","Ⅳ中心業務地区　Ⅴ輸出指向","Ⅳ緑地帯　Ⅴ原料指向"],"x":"輸入代替型 → 輸出指向型 の順。"},{"id":"h_9","u":"h","q":"日本の工業の説明として、適切でないものはどれか。","a":"バブル経済の終わりのあと、非正規雇用は縮小した","o":["高度経済成長期に、素材型工業や機械工業がのびた","石油危機のあと、加工組立型の工業が成長を引っぱった","貿易摩擦や円高のため、海外での現地生産が進んだ"],"x":"「適切でないもの」を選ぶ問題。問題文に線を引いて、うっかりを防ごう。非正規雇用は増えた。"},{"id":"h_10","u":"h","q":"工業の立地で「製品より原料が重い」のは（d）、「多くの部品や他社との協力が必要」なのは（e）。組み合わせはどれか。","a":"d原料指向型　e集積指向型","o":["d市場指向型　e集積指向型","d原料指向型　e市場指向型","d集積指向型　e原料指向型"],"x":"dの例はセメント、eの例は自動車。"},{"id":"h_11","u":"h","q":"都心周辺部の人口が減り、郊外の人口が増える（ⅰ）現象のあと、おとろえた都心周辺部で（ⅱ）問題が深刻になった。組み合わせはどれか。","a":"ⅰドーナツ化　ⅱインナーシティ","o":["ⅰスプロール　ⅱインナーシティ","ⅰドーナツ化　ⅱニュータウン","ⅰ都心回帰　ⅱスラム"],"x":"人が郊外へ出ていく → 都心の周辺が取り残される、という流れ。"},{"id":"h_12","u":"h","q":"発生の異なる、となり合った2つ以上の都市の市街地がつながった都市域を何というか。","a":"コナーベーション","o":["メガロポリス","メトロポリス","プライメートシティ"],"x":"「市街地がつながる」がカギ。期末では「メガロ」「メトロ」と迷いやすかった。"},{"id":"h_13","u":"h","q":"バンコクやメキシコシティのように、国内のほかの都市より人口が突出して多い都市を何というか。","a":"プライメートシティ","o":["コンパクトシティ","インナーシティ","コナーベーション"],"x":"首位都市ともいう。"},{"id":"h_14","u":"h","q":"農村の人口増加で生まれた余剰労働力が、仕事を求めて都市へ移る人口移動は何型か。","a":"PUSH型","o":["PULL型","輸出指向型","集積指向型"],"x":"「農村で余った」→ 押し出される → PUSH。"},{"id":"h_15","u":"h","q":"次の都市群と都市機能の組み合わせで、正しいものはどれか。","a":"つくば・ハイデルベルク ― 学術都市","o":["メッカ・ラサ ― 工業都市","デトロイト・豊田 ― 宗教都市","エルサレム・武漢 ― 商業都市"],"x":"メッカ・ラサ・エルサレムは宗教都市、デトロイト・豊田・武漢は工業都市。"},{"id":"h_16","u":"h","q":"西ヨーロッパとアフリカ西部で使われる言語（C）と、ブラジルで使われる言語（D）の組み合わせはどれか。","a":"Cフランス語　Dポルトガル語","o":["Cフランス語　Dスペイン語","Cドイツ語　Dポルトガル語","Cスワヒリ語　Dスペイン語"],"x":"植民地だった国を思い出す。"},{"id":"h_17","u":"h","q":"図のA・Bは、年齢別人口の割合です。Aの国の人口ピラミッドの型と、Bの国の型の組み合わせはどれか。","a":"A富士山型　B釣鐘型","o":["A釣鐘型　B富士山型","Aつぼ型　B釣鐘型","A富士山型　Bつぼ型"],"x":"子どもの割合を見る。36.8％と多いAは富士山型。Bは17.2％で釣鐘型（イギリス）。Cがつぼ型。","f":"age"},{"id":"h_18","u":"h","q":"図は、1970年と2023年の都市人口率です。A〜Cと国の組み合わせはどれか。","a":"A韓国　Bナイジェリア　C日本","o":["A日本　Bナイジェリア　C韓国","Aナイジェリア　B韓国　C日本","A韓国　B日本　Cナイジェリア"],"x":"変化が大きい＝韓国、いまも低め＝ナイジェリア、昔から高い＝日本。1つ決まったら選択肢を消していこう。","f":"urban"},{"id":"h_19","u":"h","q":"図は、工業の付加価値の内訳です。A〜Cと国の組み合わせはどれか。","a":"A日本　Bケニア　Cブラジル","o":["A日本　Bブラジル　Cケニア","Aケニア　B日本　Cブラジル","Aブラジル　Bケニア　C日本"],"x":"機械が多いA＝日本、食品が多いB＝ケニア。2つ決まれば、残りは自動的に決まる。","f":"ind"},{"id":"h_20","u":"h","q":"発展途上国のスラムは（タ）にできやすく、先進国の再開発地区では（チ）という問題がおきている。組み合わせはどれか。","a":"タ都市の外縁部　チ元の住民が出ていく","o":["タ都市の外縁部　チ緑地が失われる","タ都心の近く　チ元の住民が出ていく","タ都心の近く　チ緑地が失われる"],"x":"チはジェントリフィケーションの問題。家賃が上がり、元の住民が住めなくなる。"}],"EXPL":[{"id":"x1","q":"「正誤の組み合わせ」の問題を、まちがえずに解くコツを説明しよう。","kw":["1文ずつ","国名・気候・理由","強い言い方","線を引く"],"m":"2つの文をまとめて考えず、1文ずつ○×をつける。国名・気候・理由が正しいかに線を引いて確かめる。「だけ」「すべて」のような強い言い方は、誤りのことが多い。"}]}];
+const FIG={"age": "<svg viewBox=\"0 0 340 154\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">年齢別の人口の割合（％）<\/text><text x=\"24\" y=\"47\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"30.0\" y=\"28\" width=\"111.9\" height=\"28\" fill=\"#1f6f8b\" stroke=\"#fff\"/><text x=\"86\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">36.8<\/text><rect x=\"141.9\" y=\"28\" width=\"182.1\" height=\"28\" fill=\"#e07a1f\" stroke=\"#fff\"/><text x=\"233\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">59.9<\/text><rect x=\"324.0\" y=\"28\" width=\"10.0\" height=\"28\" fill=\"#5b8c2a\" stroke=\"#fff\"/><text x=\"24\" y=\"83\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"30.0\" y=\"64\" width=\"52.3\" height=\"28\" fill=\"#1f6f8b\" stroke=\"#fff\"/><text x=\"56\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">17.2<\/text><rect x=\"82.3\" y=\"64\" width=\"194.6\" height=\"28\" fill=\"#e07a1f\" stroke=\"#fff\"/><text x=\"180\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">64.0<\/text><rect x=\"276.8\" y=\"64\" width=\"57.2\" height=\"28\" fill=\"#5b8c2a\" stroke=\"#fff\"/><text x=\"305\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">18.8<\/text><text x=\"24\" y=\"119\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">C<\/text><rect x=\"30.0\" y=\"100\" width=\"38.0\" height=\"28\" fill=\"#1f6f8b\" stroke=\"#fff\"/><text x=\"49\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">12.5<\/text><rect x=\"68.0\" y=\"100\" width=\"193.0\" height=\"28\" fill=\"#e07a1f\" stroke=\"#fff\"/><text x=\"165\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">63.5<\/text><rect x=\"261.0\" y=\"100\" width=\"73.0\" height=\"28\" fill=\"#5b8c2a\" stroke=\"#fff\"/><text x=\"298\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">24.0<\/text><rect x=\"10\" y=\"136\" width=\"12\" height=\"12\" fill=\"#1f6f8b\"/><text x=\"26\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">14歳以下<\/text><rect x=\"98\" y=\"136\" width=\"12\" height=\"12\" fill=\"#e07a1f\"/><text x=\"114\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">15〜64歳<\/text><rect x=\"200\" y=\"136\" width=\"12\" height=\"12\" fill=\"#5b8c2a\"/><text x=\"216\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">65歳以上<\/text><\/svg><div class=\"fnote\">2022・2023年。教科書p159の数値より作成<\/div>", "pyr": "<svg viewBox=\"0 0 340 176\" role=\"img\"><rect x=\"17.4\" y=\"140\" width=\"89.3\" height=\"9.4\" fill=\"#7fae5a\"/><rect x=\"23.1\" y=\"130\" width=\"77.8\" height=\"9.4\" fill=\"#7fae5a\"/><rect x=\"28.2\" y=\"120\" width=\"67.7\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"33.2\" y=\"110\" width=\"57.6\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"37.5\" y=\"100\" width=\"49.0\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"41.8\" y=\"90\" width=\"40.3\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"46.2\" y=\"80\" width=\"31.7\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"49.8\" y=\"70\" width=\"24.5\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"53.4\" y=\"60\" width=\"17.3\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"56.2\" y=\"50\" width=\"11.5\" height=\"9.4\" fill=\"#c98bb5\"/><rect x=\"59.1\" y=\"40\" width=\"5.8\" height=\"9.4\" fill=\"#c98bb5\"/><rect x=\"60.6\" y=\"30\" width=\"2.9\" height=\"9.4\" fill=\"#c98bb5\"/><line x1=\"62\" y1=\"28\" x2=\"62\" y2=\"150\" stroke=\"#fff\"/><text x=\"62\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア<\/text><rect x=\"145.5\" y=\"140\" width=\"49.0\" height=\"9.4\" fill=\"#7fae5a\"/><rect x=\"145.5\" y=\"130\" width=\"49.0\" height=\"9.4\" fill=\"#7fae5a\"/><rect x=\"144.8\" y=\"120\" width=\"50.4\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"144.8\" y=\"110\" width=\"50.4\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"144.1\" y=\"100\" width=\"51.8\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"143.4\" y=\"90\" width=\"53.3\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"143.4\" y=\"80\" width=\"53.3\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"144.8\" y=\"70\" width=\"50.4\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"147.7\" y=\"60\" width=\"44.6\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"152.0\" y=\"50\" width=\"36.0\" height=\"9.4\" fill=\"#c98bb5\"/><rect x=\"157.8\" y=\"40\" width=\"24.5\" height=\"9.4\" fill=\"#c98bb5\"/><rect x=\"164.2\" y=\"30\" width=\"11.5\" height=\"9.4\" fill=\"#c98bb5\"/><line x1=\"170\" y1=\"28\" x2=\"170\" y2=\"150\" stroke=\"#fff\"/><text x=\"170\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">イ<\/text><rect x=\"262.2\" y=\"140\" width=\"31.7\" height=\"9.4\" fill=\"#7fae5a\"/><rect x=\"260.7\" y=\"130\" width=\"34.6\" height=\"9.4\" fill=\"#7fae5a\"/><rect x=\"258.6\" y=\"120\" width=\"38.9\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"256.4\" y=\"110\" width=\"43.2\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"254.2\" y=\"100\" width=\"47.5\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"252.1\" y=\"90\" width=\"51.8\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"247.8\" y=\"80\" width=\"60.5\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"248.5\" y=\"70\" width=\"59.0\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"252.1\" y=\"60\" width=\"51.8\" height=\"9.4\" fill=\"#e2b84a\"/><rect x=\"255.0\" y=\"50\" width=\"46.1\" height=\"9.4\" fill=\"#c98bb5\"/><rect x=\"260.0\" y=\"40\" width=\"36.0\" height=\"9.4\" fill=\"#c98bb5\"/><rect x=\"268.6\" y=\"30\" width=\"18.7\" height=\"9.4\" fill=\"#c98bb5\"/><line x1=\"278\" y1=\"28\" x2=\"278\" y2=\"150\" stroke=\"#fff\"/><text x=\"278\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ウ<\/text><text x=\"170\" y=\"168\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#222\">緑＝年少人口　黄＝生産年齢人口　紫＝老年人口<\/text><\/svg><div class=\"fnote\">人口ピラミッドの模式図（形だけを表したもの）<\/div>", "pop": "<svg viewBox=\"0 0 340 208\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">人口（億人）<\/text><line x1=\"24\" y1=\"160\" x2=\"334\" y2=\"160\" stroke=\"#444\"/><rect x=\"40\" y=\"65\" width=\"25\" height=\"95.2\" fill=\"#9bb8c4\"/><text x=\"52\" y=\"61\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">14.2<\/text><rect x=\"66\" y=\"48\" width=\"25\" height=\"112.0\" fill=\"#1f6f8b\"/><text x=\"79\" y=\"44\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">16.7<\/text><text x=\"66\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"114\" y=\"65\" width=\"25\" height=\"95.2\" fill=\"#9bb8c4\"/><text x=\"127\" y=\"61\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">14.2<\/text><rect x=\"142\" y=\"72\" width=\"25\" height=\"87.8\" fill=\"#1f6f8b\"/><text x=\"154\" y=\"68\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">13.1<\/text><text x=\"140\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"190\" y=\"145\" width=\"25\" height=\"14.8\" fill=\"#9bb8c4\"/><text x=\"202\" y=\"141\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">2.2<\/text><rect x=\"216\" y=\"135\" width=\"25\" height=\"24.8\" fill=\"#1f6f8b\"/><text x=\"229\" y=\"131\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">3.7<\/text><text x=\"216\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">C<\/text><rect x=\"264\" y=\"152\" width=\"25\" height=\"8.0\" fill=\"#9bb8c4\"/><text x=\"277\" y=\"148\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1.2<\/text><rect x=\"292\" y=\"153\" width=\"25\" height=\"6.7\" fill=\"#1f6f8b\"/><text x=\"304\" y=\"149\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">1.0<\/text><text x=\"290\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">D<\/text><rect x=\"70\" y=\"190\" width=\"12\" height=\"12\" fill=\"#9bb8c4\"/><text x=\"86\" y=\"201\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">2023年<\/text><rect x=\"180\" y=\"190\" width=\"12\" height=\"12\" fill=\"#1f6f8b\"/><text x=\"196\" y=\"201\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">2050年（予想）<\/text><\/svg><div class=\"fnote\">教科書p161の数値より作成<\/div>", "aging": "<svg viewBox=\"0 0 340 146\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">老年人口が7％から14％になるまでの年数<\/text><text x=\"32\" y=\"45\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"40\" y=\"30\" width=\"244.0\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"289\" y=\"45\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">127年<\/text><text x=\"32\" y=\"73\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"40\" y=\"58\" width=\"138.3\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"183\" y=\"73\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">72年<\/text><text x=\"32\" y=\"101\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">C<\/text><rect x=\"40\" y=\"86\" width=\"46.1\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"91\" y=\"101\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">24年<\/text><text x=\"32\" y=\"129\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">D<\/text><rect x=\"40\" y=\"114\" width=\"34.6\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"80\" y=\"129\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">18年<\/text><\/svg><div class=\"fnote\">教科書p164の数値より作成<\/div>", "trans": "<svg viewBox=\"0 0 340 178\" role=\"img\"><path d=\"M36 18V150H330\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.5\"/><line x1=\"116\" y1=\"20\" x2=\"116\" y2=\"150\" stroke=\"#bbb\" stroke-dasharray=\"3 3\"/><line x1=\"232\" y1=\"20\" x2=\"232\" y2=\"150\" stroke=\"#bbb\" stroke-dasharray=\"3 3\"/><path d=\"M38 40C110 38 150 42 176 60C205 85 222 118 240 122L328 128\" fill=\"none\" stroke=\"#1f6f8b\" stroke-width=\"3.5\"/><path d=\"M38 46C90 46 100 60 126 92C146 114 180 122 210 124L328 122\" fill=\"none\" stroke=\"#c92a2a\" stroke-width=\"3.5\" stroke-dasharray=\"7 5\"/><text x=\"76\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア<\/text><text x=\"174\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">イ<\/text><text x=\"281\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ウ<\/text><text x=\"182\" y=\"44\" font-size=\"13\" text-anchor=\"start\" fill=\"#1f6f8b\" font-weight=\"bold\">出生率<\/text><text x=\"62\" y=\"96\" font-size=\"13\" text-anchor=\"start\" fill=\"#c92a2a\" font-weight=\"bold\">死亡率<\/text><\/svg><div class=\"fnote\">人口転換モデルの模式図（横は時間の流れ）<\/div>", "tfr": "<svg viewBox=\"0 0 340 192\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">合計特殊出生率（2023年）<\/text><text x=\"88\" y=\"45\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ニジェール<\/text><rect x=\"96\" y=\"30\" width=\"186.8\" height=\"20\" fill=\"#b03a48\"/><text x=\"288\" y=\"45\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">6.06<\/text><text x=\"88\" y=\"73\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ナイジェリア<\/text><rect x=\"96\" y=\"58\" width=\"138.1\" height=\"20\" fill=\"#b03a48\"/><text x=\"239\" y=\"73\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">4.48<\/text><text x=\"88\" y=\"101\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">日本<\/text><rect x=\"96\" y=\"86\" width=\"37.0\" height=\"20\" fill=\"#b03a48\"/><text x=\"138\" y=\"101\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">1.2<\/text><text x=\"88\" y=\"129\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">中国<\/text><rect x=\"96\" y=\"114\" width=\"30.8\" height=\"20\" fill=\"#b03a48\"/><text x=\"132\" y=\"129\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">1.0<\/text><text x=\"88\" y=\"157\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">韓国<\/text><rect x=\"96\" y=\"142\" width=\"22.2\" height=\"20\" fill=\"#b03a48\"/><text x=\"123\" y=\"157\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">0.72<\/text><line x1=\"161\" y1=\"26\" x2=\"161\" y2=\"170\" stroke=\"#c92a2a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"161\" y=\"184\" font-size=\"12\" text-anchor=\"middle\" fill=\"#c92a2a\" font-weight=\"bold\">2.1<\/text><\/svg><div class=\"fnote\">点線＝人口を保てる水準。教科書p160の数値より作成<\/div>", "old": "<svg viewBox=\"0 0 340 176\" role=\"img\"><path d=\"M36 18V150H330\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.5\"/><path d=\"M38 128C120 130 170 120 215 92C255 64 285 34 326 26\" fill=\"none\" stroke=\"#c92a2a\" stroke-width=\"3.5\"/><path d=\"M38 104C130 100 220 86 326 62\" fill=\"none\" stroke=\"#1f6f8b\" stroke-width=\"3.5\" stroke-dasharray=\"7 5\"/><text x=\"300\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#c92a2a\" font-weight=\"bold\">あ<\/text><text x=\"312\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1f6f8b\" font-weight=\"bold\">い<\/text><text x=\"38\" y=\"168\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">1950年<\/text><text x=\"326\" y=\"168\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\">2020年<\/text><text x=\"10\" y=\"14\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">高い<\/text><\/svg><div class=\"fnote\">65歳以上の割合の変化の模式図<\/div>", "urban": "<svg viewBox=\"0 0 340 208\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">都市人口率（％）<\/text><line x1=\"24\" y1=\"160\" x2=\"334\" y2=\"160\" stroke=\"#444\"/><rect x=\"52\" y=\"113\" width=\"25\" height=\"46.7\" fill=\"#9bb8c4\"/><text x=\"64\" y=\"109\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">41<\/text><rect x=\"79\" y=\"68\" width=\"25\" height=\"92.3\" fill=\"#1f6f8b\"/><text x=\"92\" y=\"64\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">81<\/text><text x=\"78\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"152\" y=\"139\" width=\"25\" height=\"20.5\" fill=\"#9bb8c4\"/><text x=\"164\" y=\"135\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">18<\/text><rect x=\"179\" y=\"98\" width=\"25\" height=\"61.6\" fill=\"#1f6f8b\"/><text x=\"192\" y=\"94\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">54<\/text><text x=\"178\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"252\" y=\"78\" width=\"25\" height=\"82.1\" fill=\"#9bb8c4\"/><text x=\"264\" y=\"74\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">72<\/text><rect x=\"279\" y=\"55\" width=\"25\" height=\"104.9\" fill=\"#1f6f8b\"/><text x=\"292\" y=\"51\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">92<\/text><text x=\"278\" y=\"178\" font-size=\"15\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">C<\/text><rect x=\"70\" y=\"190\" width=\"12\" height=\"12\" fill=\"#9bb8c4\"/><text x=\"86\" y=\"201\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">1970年<\/text><rect x=\"180\" y=\"190\" width=\"12\" height=\"12\" fill=\"#1f6f8b\"/><text x=\"196\" y=\"201\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">2023年<\/text><\/svg><div class=\"fnote\">教科書p172の数値より作成<\/div>", "rank": "<svg viewBox=\"0 0 340 172\" role=\"img\"><path d=\"M24 24V136H170\" fill=\"none\" stroke=\"#444\"/><text x=\"97\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ア<\/text><rect x=\"32\" y=\"36\" width=\"21\" height=\"100\" fill=\"#1f6f8b\"/><text x=\"42\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">1<\/text><rect x=\"59\" y=\"122\" width=\"21\" height=\"14\" fill=\"#1f6f8b\"/><text x=\"69\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">2<\/text><rect x=\"86\" y=\"124\" width=\"21\" height=\"12\" fill=\"#1f6f8b\"/><text x=\"96\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">3<\/text><rect x=\"113\" y=\"125\" width=\"21\" height=\"11\" fill=\"#1f6f8b\"/><text x=\"123\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">4<\/text><rect x=\"140\" y=\"127\" width=\"21\" height=\"9\" fill=\"#1f6f8b\"/><text x=\"150\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">5<\/text><text x=\"97\" y=\"166\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#222\">人口の順位（位）<\/text><path d=\"M188 24V136H334\" fill=\"none\" stroke=\"#444\"/><text x=\"261\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">イ<\/text><rect x=\"196\" y=\"66\" width=\"21\" height=\"70\" fill=\"#1f6f8b\"/><text x=\"206\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">1<\/text><rect x=\"223\" y=\"84\" width=\"21\" height=\"52\" fill=\"#1f6f8b\"/><text x=\"233\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">2<\/text><rect x=\"250\" y=\"96\" width=\"21\" height=\"40\" fill=\"#1f6f8b\"/><text x=\"260\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">3<\/text><rect x=\"277\" y=\"103\" width=\"21\" height=\"33\" fill=\"#1f6f8b\"/><text x=\"287\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">4<\/text><rect x=\"304\" y=\"108\" width=\"21\" height=\"28\" fill=\"#1f6f8b\"/><text x=\"314\" y=\"150\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\">5<\/text><text x=\"261\" y=\"166\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#222\">人口の順位（位）<\/text><\/svg><div class=\"fnote\">人口の多い5都市の模式図<\/div>", "area": "<svg viewBox=\"0 0 340 208\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">世界の人口と面積に占める割合（％）<\/text><line x1=\"24\" y1=\"160\" x2=\"334\" y2=\"160\" stroke=\"#444\"/><rect x=\"40\" y=\"48\" width=\"25\" height=\"112.1\" fill=\"#9bb8c4\"/><text x=\"52\" y=\"44\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">59.0<\/text><rect x=\"66\" y=\"115\" width=\"25\" height=\"45.4\" fill=\"#1f6f8b\"/><text x=\"79\" y=\"111\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">23.9<\/text><text x=\"66\" y=\"178\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">アジア<\/text><rect x=\"114\" y=\"125\" width=\"25\" height=\"34.8\" fill=\"#9bb8c4\"/><text x=\"127\" y=\"121\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">18.3<\/text><rect x=\"142\" y=\"117\" width=\"25\" height=\"43.3\" fill=\"#1f6f8b\"/><text x=\"154\" y=\"113\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">22.8<\/text><text x=\"140\" y=\"178\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">アフリカ<\/text><rect x=\"190\" y=\"143\" width=\"25\" height=\"17.5\" fill=\"#9bb8c4\"/><text x=\"202\" y=\"139\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">9.2<\/text><rect x=\"216\" y=\"128\" width=\"25\" height=\"32.3\" fill=\"#1f6f8b\"/><text x=\"229\" y=\"124\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">17.0<\/text><text x=\"216\" y=\"178\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">ヨーロッパ<\/text><rect x=\"264\" y=\"159\" width=\"25\" height=\"1.1\" fill=\"#9bb8c4\"/><text x=\"277\" y=\"155\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">0.6<\/text><rect x=\"292\" y=\"148\" width=\"25\" height=\"12.3\" fill=\"#1f6f8b\"/><text x=\"304\" y=\"144\" font-size=\"12\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">6.5<\/text><text x=\"290\" y=\"178\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">オセアニア<\/text><rect x=\"70\" y=\"190\" width=\"12\" height=\"12\" fill=\"#9bb8c4\"/><text x=\"86\" y=\"201\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">人口<\/text><rect x=\"180\" y=\"190\" width=\"12\" height=\"12\" fill=\"#1f6f8b\"/><text x=\"196\" y=\"201\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">面積<\/text><\/svg><div class=\"fnote\">2023年。北・南アメリカは省略。教科書p158の数値より作成<\/div>", "slum": "<svg viewBox=\"0 0 340 202\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">都市人口に占めるスラム人口の割合<\/text><text x=\"88\" y=\"45\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">コンゴ民主<\/text><rect x=\"96\" y=\"30\" width=\"184.2\" height=\"20\" fill=\"#e07a1f\"/><text x=\"285\" y=\"45\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">78.4%<\/text><text x=\"88\" y=\"73\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">インド<\/text><rect x=\"96\" y=\"58\" width=\"115.2\" height=\"20\" fill=\"#e07a1f\"/><text x=\"216\" y=\"73\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">49.0%<\/text><text x=\"88\" y=\"101\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ナイジェリア<\/text><rect x=\"96\" y=\"86\" width=\"115.2\" height=\"20\" fill=\"#e07a1f\"/><text x=\"216\" y=\"101\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">49.0%<\/text><text x=\"88\" y=\"129\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">フィリピン<\/text><rect x=\"96\" y=\"114\" width=\"86.0\" height=\"20\" fill=\"#e07a1f\"/><text x=\"187\" y=\"129\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">36.6%<\/text><text x=\"88\" y=\"157\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">メキシコ<\/text><rect x=\"96\" y=\"142\" width=\"41.4\" height=\"20\" fill=\"#e07a1f\"/><text x=\"142\" y=\"157\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">17.6%<\/text><text x=\"88\" y=\"185\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ブラジル<\/text><rect x=\"96\" y=\"170\" width=\"35.0\" height=\"20\" fill=\"#e07a1f\"/><text x=\"136\" y=\"185\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">14.9%<\/text><\/svg><div class=\"fnote\">主に2020年。教科書p174の数値より作成<\/div>", "ind": "<svg viewBox=\"0 0 340 172\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">工業の付加価値の内訳（％）<\/text><text x=\"24\" y=\"47\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"30.0\" y=\"28\" width=\"41.0\" height=\"28\" fill=\"#1f6f8b\" stroke=\"#fff\"/><text x=\"51\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">13.5<\/text><rect x=\"71.0\" y=\"28\" width=\"4.3\" height=\"28\" fill=\"#e07a1f\" stroke=\"#fff\"/><rect x=\"75.3\" y=\"28\" width=\"59.9\" height=\"28\" fill=\"#5b8c2a\" stroke=\"#fff\"/><text x=\"105\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">19.7<\/text><rect x=\"135.2\" y=\"28\" width=\"44.4\" height=\"28\" fill=\"#8a4fa3\" stroke=\"#fff\"/><text x=\"157\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">14.6<\/text><rect x=\"179.6\" y=\"28\" width=\"129.8\" height=\"28\" fill=\"#b03a48\" stroke=\"#fff\"/><text x=\"244\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">42.7<\/text><rect x=\"309.4\" y=\"28\" width=\"24.6\" height=\"28\" fill=\"#6b7280\" stroke=\"#fff\"/><text x=\"322\" y=\"47\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">8.1<\/text><text x=\"24\" y=\"83\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"30.0\" y=\"64\" width=\"164.8\" height=\"28\" fill=\"#1f6f8b\" stroke=\"#fff\"/><text x=\"112\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">54.2<\/text><rect x=\"194.8\" y=\"64\" width=\"19.2\" height=\"28\" fill=\"#e07a1f\" stroke=\"#fff\"/><rect x=\"213.9\" y=\"64\" width=\"37.1\" height=\"28\" fill=\"#5b8c2a\" stroke=\"#fff\"/><text x=\"232\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">12.2<\/text><rect x=\"251.0\" y=\"64\" width=\"24.6\" height=\"28\" fill=\"#8a4fa3\" stroke=\"#fff\"/><text x=\"263\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">8.1<\/text><rect x=\"275.6\" y=\"64\" width=\"15.8\" height=\"28\" fill=\"#b03a48\" stroke=\"#fff\"/><rect x=\"291.4\" y=\"64\" width=\"42.6\" height=\"28\" fill=\"#6b7280\" stroke=\"#fff\"/><text x=\"313\" y=\"83\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">14.0<\/text><text x=\"24\" y=\"119\" font-size=\"15\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">C<\/text><rect x=\"30.0\" y=\"100\" width=\"52.3\" height=\"28\" fill=\"#1f6f8b\" stroke=\"#fff\"/><text x=\"56\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">17.2<\/text><rect x=\"82.3\" y=\"100\" width=\"10.3\" height=\"28\" fill=\"#e07a1f\" stroke=\"#fff\"/><rect x=\"92.6\" y=\"100\" width=\"114.0\" height=\"28\" fill=\"#5b8c2a\" stroke=\"#fff\"/><text x=\"150\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">37.5<\/text><rect x=\"206.6\" y=\"100\" width=\"50.8\" height=\"28\" fill=\"#8a4fa3\" stroke=\"#fff\"/><text x=\"232\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">16.7<\/text><rect x=\"257.4\" y=\"100\" width=\"52.0\" height=\"28\" fill=\"#b03a48\" stroke=\"#fff\"/><text x=\"283\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">17.1<\/text><rect x=\"309.4\" y=\"100\" width=\"24.6\" height=\"28\" fill=\"#6b7280\" stroke=\"#fff\"/><text x=\"322\" y=\"119\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">8.1<\/text><rect x=\"10\" y=\"136\" width=\"12\" height=\"12\" fill=\"#1f6f8b\"/><text x=\"26\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">食品<\/text><rect x=\"61\" y=\"136\" width=\"12\" height=\"12\" fill=\"#e07a1f\"/><text x=\"77\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">繊維・衣類<\/text><rect x=\"150\" y=\"136\" width=\"12\" height=\"12\" fill=\"#5b8c2a\"/><text x=\"166\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">化学<\/text><rect x=\"200\" y=\"136\" width=\"12\" height=\"12\" fill=\"#8a4fa3\"/><text x=\"216\" y=\"147\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">鉄鋼・金属<\/text><rect x=\"10\" y=\"154\" width=\"12\" height=\"12\" fill=\"#b03a48\"/><text x=\"26\" y=\"165\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">機械<\/text><rect x=\"61\" y=\"154\" width=\"12\" height=\"12\" fill=\"#6b7280\"/><text x=\"77\" y=\"165\" font-size=\"12\" text-anchor=\"start\" fill=\"#222\">その他<\/text><\/svg><div class=\"fnote\">2022年。教科書p113の数値より作成<\/div>", "wage": "<svg viewBox=\"0 0 340 202\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">賃金の水準（東京＝100）<\/text><text x=\"88\" y=\"45\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ソウル<\/text><rect x=\"96\" y=\"30\" width=\"187.8\" height=\"20\" fill=\"#5b8c2a\"/><text x=\"289\" y=\"45\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">119.9<\/text><text x=\"88\" y=\"73\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">シンガポール<\/text><rect x=\"96\" y=\"58\" width=\"169.8\" height=\"20\" fill=\"#5b8c2a\"/><text x=\"271\" y=\"73\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">108.4<\/text><text x=\"88\" y=\"101\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">東京<\/text><rect x=\"96\" y=\"86\" width=\"156.7\" height=\"20\" fill=\"#5b8c2a\"/><text x=\"258\" y=\"101\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">100.0<\/text><text x=\"88\" y=\"129\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ペキン<\/text><rect x=\"96\" y=\"114\" width=\"75.0\" height=\"20\" fill=\"#5b8c2a\"/><text x=\"176\" y=\"129\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">47.9<\/text><text x=\"88\" y=\"157\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">バンコク<\/text><rect x=\"96\" y=\"142\" width=\"33.8\" height=\"20\" fill=\"#5b8c2a\"/><text x=\"135\" y=\"157\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">21.6<\/text><text x=\"88\" y=\"185\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ダッカ<\/text><rect x=\"96\" y=\"170\" width=\"7.4\" height=\"20\" fill=\"#5b8c2a\"/><text x=\"108\" y=\"185\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">4.7<\/text><\/svg><div class=\"fnote\">主に2024年。教科書p114の数値より作成<\/div>", "rel": "<svg viewBox=\"0 0 340 146\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">世界の宗教別人口の割合（主なもの）<\/text><text x=\"32\" y=\"45\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"40\" y=\"30\" width=\"238.8\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"284\" y=\"45\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">32.3%<\/text><text x=\"32\" y=\"73\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"40\" y=\"58\" width=\"186.3\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"231\" y=\"73\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">25.2%<\/text><text x=\"32\" y=\"101\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">C<\/text><rect x=\"40\" y=\"86\" width=\"102.0\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"147\" y=\"101\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">13.8%<\/text><text x=\"32\" y=\"129\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">D<\/text><rect x=\"40\" y=\"114\" width=\"48.8\" height=\"20\" fill=\"#8a4fa3\"/><text x=\"94\" y=\"129\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">6.6%<\/text><\/svg><div class=\"fnote\">2024年。教科書p87の数値より作成<\/div>", "lang": "<svg viewBox=\"0 0 340 174\" role=\"img\"><text x=\"170\" y=\"16\" font-size=\"13.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">母語として話す人の数（億人）<\/text><text x=\"88\" y=\"45\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">A<\/text><rect x=\"96\" y=\"30\" width=\"188.0\" height=\"20\" fill=\"#1f6f8b\"/><text x=\"289\" y=\"45\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">13.4<\/text><text x=\"88\" y=\"73\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">B<\/text><rect x=\"96\" y=\"58\" width=\"67.3\" height=\"20\" fill=\"#1f6f8b\"/><text x=\"168\" y=\"73\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">4.8<\/text><text x=\"88\" y=\"101\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">アラビア語<\/text><rect x=\"96\" y=\"86\" width=\"53.3\" height=\"20\" fill=\"#1f6f8b\"/><text x=\"154\" y=\"101\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">3.8<\/text><text x=\"88\" y=\"129\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">英語<\/text><rect x=\"96\" y=\"114\" width=\"53.3\" height=\"20\" fill=\"#1f6f8b\"/><text x=\"154\" y=\"129\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">3.8<\/text><text x=\"88\" y=\"157\" font-size=\"13\" text-anchor=\"end\" fill=\"#222\" font-weight=\"bold\">ヒンディー語<\/text><rect x=\"96\" y=\"142\" width=\"47.7\" height=\"20\" fill=\"#1f6f8b\"/><text x=\"149\" y=\"157\" font-size=\"13\" text-anchor=\"start\" fill=\"#222\">3.4<\/text><\/svg><div class=\"fnote\">2024年。教科書p85の数値より作成<\/div>", "tea": "<svg viewBox=\"0 0 340 204\" role=\"img\"><path d=\"M44 14V176H330\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.5\"/><text x=\"187\" y=\"198\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">コーヒーの1人あたり消費量<\/text><text x=\"14\" y=\"95\" font-size=\"12.5\" font-weight=\"bold\" text-anchor=\"middle\" transform=\"rotate(-90 14 95)\">茶の1人あたり消費量<\/text><text x=\"330\" y=\"190\" font-size=\"11\" text-anchor=\"end\" fill=\"#222\">多い→<\/text><text x=\"48\" y=\"20\" font-size=\"11\" text-anchor=\"start\" fill=\"#222\">↑多い<\/text><circle cx=\"196\" cy=\"34\" r=\"7\" fill=\"#1f6f8b\"/><text x=\"208\" y=\"28\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">ア<\/text><circle cx=\"52\" cy=\"64\" r=\"7\" fill=\"#1f6f8b\"/><text x=\"64\" y=\"58\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">イ<\/text><circle cx=\"66\" cy=\"146\" r=\"7\" fill=\"#1f6f8b\"/><text x=\"78\" y=\"140\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">ウ<\/text><circle cx=\"286\" cy=\"166\" r=\"7\" fill=\"#1f6f8b\"/><text x=\"298\" y=\"160\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">エ<\/text><\/svg><div class=\"fnote\">位置の関係だけを表した模式図<\/div>", "mfg": "<svg viewBox=\"0 0 340 204\" role=\"img\"><path d=\"M44 14V176H330\" fill=\"none\" stroke=\"#444\" stroke-width=\"1.5\"/><text x=\"187\" y=\"198\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"#222\" font-weight=\"bold\">人口1人あたりの製造業の付加価値<\/text><text x=\"14\" y=\"95\" font-size=\"12.5\" font-weight=\"bold\" text-anchor=\"middle\" transform=\"rotate(-90 14 95)\">GDPに占める割合<\/text><text x=\"330\" y=\"190\" font-size=\"11\" text-anchor=\"end\" fill=\"#222\">大きい→<\/text><text x=\"48\" y=\"20\" font-size=\"11\" text-anchor=\"start\" fill=\"#222\">↑高い<\/text><line x1=\"50\" y1=\"136\" x2=\"60\" y2=\"92\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"136\" r=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"92\" r=\"7\" fill=\"#333\"/><text x=\"71\" y=\"87\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">ア<\/text><line x1=\"54\" y1=\"64\" x2=\"132\" y2=\"26\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"64\" r=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"132\" cy=\"26\" r=\"7\" fill=\"#333\"/><text x=\"143\" y=\"21\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">イ<\/text><line x1=\"232\" y1=\"58\" x2=\"300\" y2=\"64\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"232\" cy=\"58\" r=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"64\" r=\"7\" fill=\"#333\"/><text x=\"311\" y=\"59\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">ウ<\/text><line x1=\"178\" y1=\"98\" x2=\"166\" y2=\"132\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"178\" cy=\"98\" r=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"166\" cy=\"132\" r=\"7\" fill=\"#333\"/><text x=\"177\" y=\"127\" font-size=\"16\" text-anchor=\"start\" fill=\"#222\" font-weight=\"bold\">エ<\/text><\/svg><div class=\"fnote\">○＝1990年　●＝2018年（位置の関係だけの模式図）<\/div>"};
+</script>
+<script id="zk_a" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>気候・言語・宗教</h1><div class="zk-sub">教科書 p73・84〜89</div></div><div class="zk-lead">「分け方の目印」をつかむと、似た言葉でも迷いません。</div><h2><b>1</b>気温の計算は、いつもこの4手順</h2><div class="zk-flow"><div class="">① 標高の差を出す（3200−300＝2900m）</div><i>▼</i><div class="">② 100でわる（29）</div><i>▼</i><div class="">③ 0.65をかける（18.85）</div><i>▼</i><div class="hl">④ 元の気温から引く（26.7−18.85＝7.85 → <b>7.9℃</b>）</div></div><h2><b>2</b>人種と民族</h2><table class="zk-t"><tr><th>言葉</th><th>何で分ける？</th><th>例</th></tr><tr><td><b>人種</b></td><td>体の特徴</td><td>コーカソイド・モンゴロイド・ネグロイド</td></tr><tr><td><b>民族</b></td><td>言語・慣習・帰属意識</td><td>バスク人・アラブ人</td></tr><tr><td><b>混血</b></td><td>親の組み合わせ</td><td>白人＋黒人＝ムラート<br>白人＋先住民＝メスティソ</td></tr></table><h2><b>3</b>世界の宗教</h2><table class="zk-t"><tr><th>宗教</th><th>おこった所</th><th>目印</th></tr><tr><td><b>キリスト教</b></td><td>西アジア</td><td>聖書・教会・十字架</td></tr><tr><td><b>イスラーム</b></td><td>アラビア半島</td><td>コーラン・モスク・豚と酒を禁止</td></tr><tr><td><b>仏教</b></td><td>インド</td><td>仏塔・托鉢</td></tr><tr><td><b>ヒンドゥー教</b></td><td>インド</td><td>牛は聖なる動物（民族宗教）</td></tr><tr><td><b>ユダヤ教</b></td><td>西アジア</td><td>イスラエルに多い（民族宗教）</td></tr></table></div></script>
+<script id="zk_b" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>農業・工業・グローバル化</h1><div class="zk-sub">教科書 p110〜115</div></div><div class="zk-lead">農業は「だれのために作る？」、工業は「どこに建てる？」で整理します。</div><h2><b>1</b>農業の3つのグループ</h2><table class="zk-t"><tr><th>グループ</th><th>目的</th><th>例</th></tr><tr><td><b>自給的農業</b></td><td>自分の家で食べる</td><td>焼畑・遊牧・アジアの稲作</td></tr><tr><td><b>商業的農業</b></td><td>売る</td><td>混合農業・酪農・園芸・地中海式</td></tr><tr><td><b>企業的農業</b></td><td>大規模に作って利益</td><td>企業的牧畜（フィードロット）</td></tr></table><h2><b>2</b>2つの生産性</h2><table class="zk-t"><tr><th>言葉</th><th>どれだけとれる？</th><th>牧畜は</th></tr><tr><td><b>土地生産性</b></td><td>同じ<b>面積</b>から</td><td>低い（広い土地）</td></tr><tr><td><b>労働生産性</b></td><td>同じ<b>人数</b>で</td><td>高い（少ない人手）</td></tr></table><h2><b>3</b>工場はどこに建てる？</h2><table class="zk-t"><tr><th>型</th><th>決め手</th><th>例</th></tr><tr><td><b>原料指向型</b></td><td>原料のほうが重い</td><td>セメント</td></tr><tr><td><b>市場指向型</b></td><td>消費地・情報の近く</td><td>出版・印刷、ビール</td></tr><tr><td><b>労働力指向型</b></td><td>安い人手</td><td>衣類の縫製</td></tr><tr><td><b>集積指向型</b></td><td>部品・他社との協力</td><td>自動車</td></tr></table><h2><b>4</b>工業化の流れ</h2><div class="zk-flow"><div class="">家で手作業（手工業）</div><i>▼</i><div class="">18世紀後半 産業革命 → <b>工場制機械工業</b></div><i>▼</i><div class="">軽工業 → 重化学工業</div><i>▼</i><div class="hl"><b>知識集約型</b>・先端技術産業（エレクトロニクスなど）</div></div><div class="zk-note">東南アジア：<b>輸入代替型</b> →（輸出加工区を設ける）→ <b>輸出指向型</b></div></div></script>
+<script id="zk_c" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>人口問題</h1><div class="zk-sub">教科書 p158〜164</div></div><div class="zk-lead">「出生率」と「死亡率」のすき間が、人口の増え方です。</div><h2><b>1</b>人口転換</h2><div class="zk-flow"><div class="">多産多死（富士山型）</div><i>▼</i><div class=""><b>多産少死</b>＝人口が急に増える（富士山型）</div><i>▼</i><div class="hl">少産少死（釣鐘型 → つぼ型）</div></div><h2><b>2</b>人口ピラミッド</h2><table class="zk-t"><tr><th>型</th><th>形の目印</th><th>国の例</th></tr><tr><td><b>富士山型</b></td><td>下が広い</td><td>エチオピア・ニジェール</td></tr><tr><td><b>釣鐘型</b></td><td>上下の差が小さい</td><td>イギリス・フランス</td></tr><tr><td><b>つぼ型</b></td><td>下がすぼまる</td><td>日本・イタリア</td></tr></table><h2><b>3</b>まぎらわしい言葉</h2><table class="zk-t"><tr><th>言葉</th><th>意味</th></tr><tr><td><b>出生率</b></td><td>1000人あたり、1年に生まれた数</td></tr><tr><td><b>合計特殊出生率</b></td><td>1人の女性が一生に産む数（約2.1で人口を保つ）</td></tr><tr><td><b>家族計画</b></td><td>産む数を調整（インドなど）</td></tr><tr><td><b>家族政策</b></td><td>子育てを支える（フランスなど）</td></tr><tr><td><b>難民</b></td><td>命の危険から他国へのがれた人</td></tr></table></div></script>
+<script id="zk_d" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>都市・居住問題</h1><div class="zk-sub">教科書 p172〜177</div></div><div class="zk-lead">先進国は「都心の周辺」、発展途上国は「都市の外側」に注目します。</div><h2><b>1</b>先進国の都市の流れ</h2><div class="zk-flow"><div class="">都心に人と工場が集まる</div><i>▼</i><div class=""><b>ドーナツ化</b>：人が郊外へ（無秩序に広がると<b>スプロール</b>）</div><i>▼</i><div class=""><b>インナーシティ問題</b>：都心の周辺がおとろえる</div><i>▼</i><div class="hl">再開発 → <b>ジェントリフィケーション</b>：家賃が上がり、元の住民が出ていく</div></div><h2><b>2</b>都市の言葉</h2><table class="zk-t"><tr><th>言葉</th><th>決め手</th></tr><tr><td><b>プライメートシティ</b></td><td>1つだけ、とびぬけて大きい</td></tr><tr><td><b>コナーベーション</b></td><td>市街地がくっついて1つに</td></tr><tr><td><b>メガロポリス</b></td><td>大都市が帯のように連なる</td></tr><tr><td><b>CBD</b></td><td>昼は多く、夜は少ない</td></tr><tr><td><b>コンパクトシティ</b></td><td>機能を中心部に集める</td></tr></table><h2><b>3</b>人が都市へ来る理由</h2><table class="zk-t"><tr><th>型</th><th>原因</th></tr><tr><td><b>PUSH型</b></td><td>農村で人が余る → 押し出される（発展途上国）</td></tr><tr><td><b>PULL型</b></td><td>都市の仕事や魅力に引きよせられる</td></tr></table><h2><b>4</b>都市のはたらき</h2><table class="zk-t"><tr><th>種類</th><th>例</th></tr><tr><td><b>宗教都市</b></td><td>エルサレム・メッカ・ラサ</td></tr><tr><td><b>工業都市</b></td><td>デトロイト・豊田・武漢・マンチェスター</td></tr><tr><td><b>学術都市</b></td><td>つくば・オックスフォード・ハイデルベルク</td></tr><tr><td><b>商業都市</b></td><td>大阪・上海・ニューヨーク・ロンドン</td></tr></table></div></script>
+<script id="zk_e" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>似た言葉の見分け表</h1><div class="zk-sub">迷ったら「決め手」を見る</div></div><div class="zk-lead">左の言葉と右の決め手を、声に出して読んでみよう。</div><h2><b>1</b>人・文化</h2><table class="zk-t"><tr><th>言葉</th><th>決め手</th></tr><tr><td><b>ムラート</b></td><td>白人＋<b>黒人</b></td></tr><tr><td><b>メスティソ</b></td><td>白人＋<b>先住民</b></td></tr><tr><td><b>母語 ／ 公用語</b></td><td>自分が身につけた ／ 国が決めた</td></tr><tr><td><b>年較差 ／ 日較差</b></td><td>1年の差 ／ 1日の差</td></tr><tr><td><b>モスク ／ コーラン</b></td><td>建物 ／ 本</td></tr></table><h2><b>2</b>農業・工業</h2><table class="zk-t"><tr><th>言葉</th><th>決め手</th></tr><tr><td><b>工場制<b>手</b>工業</b></td><td>手作業</td></tr><tr><td><b>工場制<b>機械</b>工業</b></td><td>機械（産業革命のあと）</td></tr><tr><td><b>混合農業 ／ 酪農</b></td><td>作物＋家畜 ／ 乳牛・乳製品</td></tr><tr><td><b>フィードロット</b></td><td>肉牛を太らせる施設</td></tr><tr><td><b>プランテーション</b></td><td>輸出用作物の大農園</td></tr><tr><td><b>輸入代替 ／ 輸出指向</b></td><td>国内で作る ／ 外国へ売る</td></tr><tr><td><b>GDP ／ GNI</b></td><td>国内 ／ 国民</td></tr></table><h2><b>3</b>人口・都市</h2><table class="zk-t"><tr><th>言葉</th><th>決め手</th></tr><tr><td><b>コナーベーション</b></td><td>市街地がくっつく</td></tr><tr><td><b>メガロポリス</b></td><td>大都市が帯のように連なる</td></tr><tr><td><b>メトロポリス</b></td><td>1つの大都市</td></tr><tr><td><b>ドーナツ化 ／ スプロール</b></td><td>都心が減る ／ 無秩序に広がる</td></tr><tr><td><b>PUSH ／ PULL</b></td><td>押し出す ／ 引きよせる</td></tr></table></div></script>
+<script id="zk_f" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>グラフ・統計の読み方</h1><div class="zk-sub">いつも同じ順番で見る</div></div><div class="zk-lead">全部の国を知らなくても、1つ決まれば選択肢は消せます。</div><h2><b>1</b>解き方の4手順</h2><div class="zk-flow"><div class="">① タイトル・軸・単位を読む（「全体」？「1人あたり」？）</div><i>▼</i><div class="">② いちばん特徴のあるものを1つ決める</div><i>▼</i><div class="">③ 合わない選択肢を消す</div><i>▼</i><div class="hl">④ 残りを、2つ目の特徴で決める</div></div><h2><b>2</b>期末で出た統計の決め手</h2><table class="zk-t"><tr><th>テーマ</th><th>決め手</th></tr><tr><td><b>茶とコーヒー</b></td><td>イギリス＝茶が多く、コーヒーも飲む<br>中国＝茶だけ　イタリア＝コーヒー</td></tr><tr><td><b>羊と豚</b></td><td>豚はイスラームの多い地域で少ない<br>羊はアフリカ・オセアニアにも多い</td></tr><tr><td><b>牛の頭数</b></td><td>急に増えた＝ブラジル</td></tr><tr><td><b>鉄鉱石</b></td><td>輸出＝オーストラリア・ブラジル<br>輸入＝中国　産出＝両方に円</td></tr><tr><td><b>製造業</b></td><td>1人あたりが大きく割合も高い＝ドイツ<br>割合が下がった＝イギリス</td></tr><tr><td><b>65歳以上の割合</b></td><td>急に上がって1位＝日本</td></tr><tr><td><b>都市人口率</b></td><td>急に上がった＝韓国　低い＝エチオピア</td></tr></table></div></script>
+<script id="zk_g" type="text/template"><div class="zk"><div class="zk-top">地理総合　要点まとめ</div><div class="zk-title"><h1>テストの出し方と作戦</h1><div class="zk-sub">2学期期末テストの分析より</div></div><div class="zk-lead">どんな形で聞かれるかを知っておくと、あわてません。</div><h2><b>1</b>よく出る形</h2><table class="zk-t"><tr><th>形</th><th>作戦</th></tr><tr><td><b>言葉を書く</b></td><td>カタカナは最後の1文字まで正確に。紙に書いて練習</td></tr><tr><td><b>正誤の組み合わせ</b></td><td>2文をまとめず、1文ずつ○×</td></tr><tr><td><b>適切で<b>ない</b>もの</b></td><td>問題文の「ない」に線を引く</td></tr><tr><td><b>気温の計算</b></td><td>差 → ÷100 → ×0.65 → 引く</td></tr><tr><td><b>統計の組み合わせ</b></td><td>1つ決めて、選択肢を消す</td></tr></table><h2><b>2</b>誤りの文の見つけ方</h2><div class="zk-note">「だけ」「すべて」「ほとんどない」など強い言い方は要注意。<br>気候（温暖／冷涼）、増えた／減った、国名の入れかえをチェック。</div></div></script>
+<script>
+// ===== 地理総合アプリ 本体 =====
+const APPNAME='地理総合アプリ';
+const VERSION='v1.0';
+const PENDING=[];
+const P='chs_';
+const store={get(k,d){try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}},
+ del(k){try{localStorage.removeItem(P+k)}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const WI={};WORKS.forEach(w=>{WI[w.id]=w;w.UI={};w.UNITS.forEach(u=>w.UI[u.id]=u);w.Q.forEach(q=>{q.w=w.id;q.gid=w.id+'.'+q.id});w.EXPL.forEach(e=>e.gid=w.id+'.'+e.id)});
+const ALLQ=WORKS.flatMap(w=>w.Q);const QI={};ALLQ.forEach(q=>QI[q.gid]=q);
+const unitQs=(w,u)=>WI[w].Q.filter(q=>q.u===u);
+const uname=q=>WI[q.w].UI[q.u];
+const lab=q=>q.lab||(uname(q).name.replace(/（.*/,'')+' '+(unitQs(q.w,q.u).indexOf(q)+1));
+const tagOf=q=>WI[q.w].num+' '+uname(q).no+' '+lab(q);
+const MODE={'4':'4択','r':'思い出す'};
+const fmtT=t=>{const x=new Date(t);return (x.getMonth()+1)+'/'+x.getDate()+' '+x.getHours()+':'+String(x.getMinutes()).padStart(2,'0')};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hira=s=>String(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
+
+// ---- 記録 ----
+let rank=store.get('rank',{}),hist=store.get('hist',{}),note=store.get('note',{});
+function record(id,ok,mode){const r=rank[id]||(rank[id]={ok:0,ng:0,last:null});ok?r.ok++:r.ng++;r.last=ok?1:0;
+ (hist[id]=hist[id]||[]).push([Date.now(),ok?1:0,mode]);if(hist[id].length>40)hist[id].shift();store.set('rank',rank);store.set('hist',hist)}
+const isWeak=id=>{const r=rank[id];return r&&r.ng>0&&(r.last===0||r.ng>=r.ok)};
+const statOf=qs=>({ok:qs.filter(q=>rank[q.gid]&&rank[q.gid].last===1).length,n:qs.length});
+
+// ---- タブ ----
+let cw=store.get('cw',WORKS[0].id);if(!WI[cw])cw=WORKS[0].id;
+let homeView=store.get('hv','list');
+function show(t){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('show'));$('s-'+t).classList.add('show');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ ({home:renderHome,zukai:renderZukai,weak:renderWeak,search:renderSearch,card:renderCard}[t]||(()=>{}))();window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+function setW(id){cw=id;store.set('cw',id);$('wname').textContent=WI[id].num+' '+WI[id].title}
+function wSwitch(after){return `<div class="wsw">${WORKS.map(w=>`<button class="${w.id===cw?'on':''}" onclick="setW('${w.id}');${after}()">${w.num}<br><small>${esc(w.title)}</small></button>`).join('')}</div>`}
+
+// ---- ホーム ----
+function renderHome(){const pr=store.get('prog',null);let h='';
+ if(pr&&pr.ids&&pr.i<pr.ids.length)h+=`<div class="resume"><b>📌 前回の続きがあります</b>（${esc(pr.title)}　${pr.i+1}問目／${pr.ids.length}問）<div class="row"><button class="btn sh" onclick="resume()">▶ 続きから再開</button><button class="btn sub" onclick="store.del('prog');renderHome()">最初からやり直す</button></div></div>`;
+ if(homeView==='list'){
+  h+=`<p class="mini" style="margin:4px 0">テーマをタップしてください。⭕は「最後に正解した数／問題数」。</p>`;
+  WORKS.forEach(w=>{const s=statOf(w.Q);h+=`<div class="unit work" onclick="openWork('${w.id}')"><div class="no"${'efg'.includes(w.id)?' style="background:var(--sh)"':''}>${w.num}</div><div class="nm">${esc(w.title)}<small>${esc(w.sub)}</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`});
+  PENDING.forEach(p=>h+=`<div class="unit" style="opacity:.45"><div class="no" style="background:#888">漢</div><div class="nm"><small>${p.num}</small>${esc(p.title)}<small>準備中</small></div></div>`);
+  const s=statOf(ALLQ);h+=`<div class="unit all" onclick="openSelect('ALL')"><div class="no">全</div><div class="nm">ぜんぶのテーマから<small>テスト直前の総まとめ</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`;
+ }else{const w=WI[cw];
+  h+=`<div class="row" style="justify-content:space-between"><button class="btn sub" style="padding:6px 10px;font-size:13px" onclick="homeView='list';store.set('hv','list');renderHome()">← テーマ一覧</button><span class="mini">${w.num}</span></div>
+  <h2 class="serif" style="font-size:21px;margin:6px 0 0">${esc(w.title)}</h2><p class="mini" style="margin:0 0 6px">${esc(w.sub)}</p>
+  <div class="row"><button class="btn sub" onclick="show('zukai')">📖 まとめを見る</button></div>`;
+  w.UNITS.forEach(u=>{const s=statOf(unitQs(w.id,u.id));h+=`<div class="unit" onclick="openSelect('${u.id}')"><div class="no">${u.no}</div><div class="nm">${esc(u.name)}<small>${esc(u.sub)}</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`});
+  const s=statOf(w.Q);h+=`<div class="unit all" onclick="openSelect('all')"><div class="no">全</div><div class="nm">このテーマのぜんぶ<small>${esc(w.title)}の総まとめ</small></div><div class="sc">⭕${s.ok}/${s.n}</div></div>`;
+  const ex=store.get('ex',{});h+=`<div class="unit" onclick="showExpl()"><div class="no" style="background:#1c7ed6">💬</div><div class="nm">自分の言葉で説明<small>録音 → キーワードを✔ → 模範とくらべる</small></div><div class="sc">${w.EXPL.filter(e=>ex[e.gid]).length}/${w.EXPL.length}</div></div>`;
+ }
+ h+=`<div class="card"><div class="row"><button class="btn sub" onclick="openPrint()">🖨 プリント</button><button class="btn sub" onclick="show('card')">📋 成績・先生に送る</button></div>
+ <p class="mini">おすすめ：①〜④を、📖まとめ → 4択 → 思い出す（紙に書く）の順で。<b>⑤似た言葉</b>と<b>⑥グラフ</b>は、テストで差がつく所です。仕上げに⑦を通しで。</p>
+ <div style="text-align:right"><button class="btn sub" style="font-size:12px;padding:6px 10px" onclick="resetAll()">記録をリセット</button></div></div>`;
+ $('s-home').innerHTML=h}
+function openWork(id){setW(id);homeView='work';store.set('hv','work');renderHome();window.scrollTo(0,0)}
+function resetAll(){if(!confirm('これまでの記録（全テーマの⭕・苦手・学習のあと・学校テスト・メモ・説明・成績）をすべて消します。よろしいですか？'))return;
+ ['rank','hist','note','prog','mock','ex'].forEach(k=>store.del(k));rank={};hist={};note={};renderHome()}
+
+// ---- 選択画面 ----
+let sel={mode:'4',order:'seq',weak:false};
+function poolOf(u){return u==='ALL'?ALLQ:u==='all'?WI[cw].Q:unitQs(cw,u)}
+function titleOf(u){return u==='ALL'?'ぜんぶのテーマ':u==='all'?WI[cw].title+'（ぜんぶ）':WI[cw].title+' '+WI[cw].UI[u].name.replace(/（.*/,'')}
+function openSelect(u){const qs=poolOf(u),nw=qs.filter(q=>isWeak(q.gid)).length;
+ ov(`<h2>${esc(titleOf(u))}</h2><p class="mini">${qs.length}問</p>
+ <b>答え方</b><div class="seg" id="sgM"><button data-v="4">4択</button><button data-v="r">思い出す</button></div>
+ <b>順番</b><div class="seg" id="sgO"><button data-v="seq">順番どおり</button><button data-v="shuf">シャッフル</button></div>
+ <label class="chk"><input type="checkbox" id="cbW" ${sel.weak?'checked':''}>⭐ 苦手だけ（${nw}問）</label>
+ <p class="mini">「思い出す」＝答えを<b>紙に書いてから</b>「答えを見る」→ ⭕か❌を自分で押す。テストは言葉を書く問題が多いので、4択で覚えたら必ずこちらも。（選択肢を見ないと答えられない問題は出ません）</p>
+ <div class="row"><button class="btn sh" onclick="startSel('${u}')">▶ スタート</button><button class="btn sub" onclick="closeOv()">やめる</button></div>`);
+ const seg=(id,key)=>{const el=$(id);el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===sel[key]);b.onclick=()=>{sel[key]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}})};
+ seg('sgM','mode');seg('sgO','order')}
+// 選択肢を見ないと答えられない問題は「思い出す」では出さない
+const needOpt=q=>/正しいもの|適切|組み合わせ|言えること|読み取れる|入っていないもの|例はどれか|説明はどれか|どちらか/.test(q.q);
+function startSel(u){sel.weak=$('cbW').checked;let qs=poolOf(u);if(sel.weak)qs=qs.filter(q=>isWeak(q.gid));
+ if(!qs.length){alert('⭐苦手の問題はありません。');return}
+ if(sel.mode==='r'){qs=qs.filter(q=>!needOpt(q));if(!qs.length){alert('この単元は、4択で練習してください。');return}}
+ let ids=qs.map(q=>q.gid);if(sel.order==='shuf')ids=shuffle(ids);
+ closeOv();startQuiz(ids,sel.mode,titleOf(u)+(sel.weak?'（苦手）':''),(!sel.weak&&u==='h')?cw:null)}
+
+// ---- 出題 ----
+// ---- 問題のグラフ ----
+let S=null;
+function passageBox(q){return (q.t?'<div class="tst">📝 2学期期末に出た内容</div>':'')+(q.f?`<div class="fig">${FIG[q.f]}</div>`:'')}
+function startQuiz(ids,mode,title,mock){S={ids,i:0,ok:0,mode,title,missed:[],mock:mock||null,done:false};saveProg();show('quiz');renderQ()}
+function saveProg(){if(S)store.set('prog',{ids:S.ids,i:S.i,ok:S.ok,mode:S.mode,title:S.title,missed:S.missed,mock:S.mock,t:Date.now()})}
+function resume(){const p=store.get('prog',null);if(!p)return;p.ids=p.ids.filter(id=>QI[id]);S=Object.assign({done:false},p);show('quiz');renderQ()}
+function renderQ(){if(S.i>=S.ids.length)return finish();
+ const q=QI[S.ids[S.i]];S.done=false;
+ let h=`<div class="card"><div class="qhead"><span>${esc(S.title)}・${MODE[S.mode]}</span><span>${S.i+1}／${S.ids.length}　⭕${S.ok}</span></div>
+ <div class="row" style="justify-content:space-between;margin-top:4px"><span class="tag">${esc(tagOf(q))}</span><button class="btn sub" style="padding:4px 10px;font-size:12px" onclick="showMiss()">❌ 今回のミス（${S.missed.length}）</button></div>
+ ${passageBox(q)}<div class="qtext">${esc(q.q)}</div><div id="qa">`;
+ if(S.mode==='4'){S.opts=ordOpts(q);h+=S.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${/^①/.test(o)?'アイウエ'[i]:'①②③④⑤'[i]} ${esc(o)}</button>`).join('')}
+ else h+=`<button class="btn w100" onclick="reveal()">答えを見る</button>`;
+ h+=`</div><div id="qx"></div></div><div class="row"><button class="btn sub" onclick="show('home')">🏠 中断してホームへ（続きは保存）</button></div>`;
+ $('s-quiz').innerHTML=h}
+const ordOpts=q=>{const L=[q.a].concat(q.o);return L.every(x=>/^[A-Dア-エ]($|と)|^(どれ|どち|この図|①[正誤])/.test(x))?L.sort((a,b)=>(/^[どこ]/.test(a)-/^[どこ]/.test(b))||(a<b?-1:1)):shuffle(L)};
+function pick(i){if(S.done)return;S.done=true;const q=QI[S.ids[S.i]];const ok=S.opts[i]===q.a;
+ document.querySelectorAll('#qa .opt').forEach((b,j)=>{if(S.opts[j]===q.a)b.classList.add('cor');else if(j===i)b.classList.add('wr')});
+ after(q,ok,ok?'':`あなたが選んだのは：${S.opts[i]}`)}
+function reveal(){const q=QI[S.ids[S.i]];$('qa').innerHTML=`<div class="exp"><b>答え：</b>${esc(q.a)}</div><div class="row"><button class="btn ok" onclick="selfJ(1)">⭕ 言えた</button><button class="btn ng" onclick="selfJ(0)">❌ 言えなかった</button></div>`}
+function selfJ(ok){if(S.done)return;S.done=true;$('qa').querySelectorAll('.row').forEach(r=>r.remove());after(QI[S.ids[S.i]],!!ok,'')}
+function after(q,ok,msg){record(q.gid,ok,S.mode);if(ok)S.ok++;else S.missed.push(q.gid);S.i++;saveProg();
+ $('qx').innerHTML=`<div class="${ok?'res-ok':'res-ng'}">${ok?'⭕ 正解！':'❌ ざんねん'}</div>${msg?`<div class="mini">${esc(msg)}</div>`:''}${!ok&&S.mode==='4'?`<div class="exp" style="background:#ebfbee"><b>正解：</b>${esc(q.a)}</div>`:''}${q.x?`<div class="exp">💡 ${esc(q.x)}</div>`:''}<button class="btn w100 sh" style="margin-top:10px" onclick="renderQ()">${S.i<S.ids.length?'次へ ▶':'結果を見る'}</button>`}
+function showMiss(){ov(`<h2>❌ 今回のミス</h2>${S.missed.length?S.missed.map(id=>{const q=QI[id];return`<div class="hit"><span class="tag">${esc(tagOf(q))}</span>${esc(q.q)}<br><b style="color:var(--ok)">→ ${esc(q.a)}</b></div>`}).join(''):'<p>まだありません。</p>'}<button class="btn" onclick="closeOv()">とじる</button>`)}
+let lastMiss=[];
+function finish(){store.del('prog');const n=S.ids.length,p=Math.round(S.ok/n*100);
+ if(S.mock&&S.mode==='4'&&n===unitQs(S.mock,'h').length){const m=store.get('mock',[]);m.push({t:Date.now(),s:S.ok,w:S.mock});store.set('mock',m)}
+ lastMiss=S.missed.slice();
+ let h=`<div class="card" style="text-align:center"><h2>${esc(S.title)}　おつかれさま！</h2><div style="font-size:40px;font-weight:bold;color:${p>=80?'var(--ok)':p>=50?'#f59f00':'var(--ng)'}">${S.ok}／${n}</div><div>正答率 ${p}%</div>${S.mock&&S.mode==='4'?'<p class="mini">力だめしの点数として成績カードに記録しました。</p>':''}</div>`;
+ if(S.missed.length)h+=`<div class="card"><h2>❌ まちがえた問題</h2>${S.missed.map(id=>{const q=QI[id];return`<div class="hit" onclick="detail('${id}')"><span class="tag">${esc(tagOf(q))}</span>${esc(q.q)}<br><b style="color:var(--ok)">→ ${esc(q.a)}</b></div>`}).join('')}<button class="btn sh" onclick="startQuiz(lastMiss,'${S.mode}','ミスだけもう一度',null)">❌だけもう一度</button></div>`;
+ h+=`<div class="row"><button class="btn" onclick="show('home')">🏠 ホーム</button><button class="btn sub" onclick="show('card')">📋 成績・先生に送る</button></div>`;
+ $('s-quiz').innerHTML=h}
+
+// ---- 学習のあと ----
+function weakOrder(){return ALLQ.filter(q=>rank[q.gid]&&rank[q.gid].ng>0).sort((a,b)=>rank[b.gid].ng-rank[a.gid].ng||rank[a.gid].ok-rank[b.gid].ok)}
+function detail(id){const q=QI[id],r=rank[id]||{ok:0,ng:0},hs=hist[id]||[],nt=note[id]||{memo:'',sc:[]};const tot=r.ok+r.ng,wo=weakOrder().findIndex(x=>x.gid===id);
+ ov(`<div class="row" style="justify-content:space-between"><span class="tag">${esc(WI[q.w].num+' '+WI[q.w].title+'　'+uname(q).no+' '+lab(q))}</span><button class="btn sub" style="padding:4px 10px" onclick="closeOv()">✕</button></div>
+ ${passageBox(q)}<div class="qtext">${esc(q.q)}</div><div class="exp" style="background:#ebfbee"><b>答え：</b>${esc(q.a)}</div>${q.x?`<div class="exp">💡 ${esc(q.x)}</div>`:''}
+ <h2 style="margin-top:12px">📈 学習のあと</h2><p>${tot?`${tot}回　⭕${r.ok}　❌${r.ng}　正答率 ${Math.round(r.ok/tot*100)}%`:'まだ解いていません'}${wo>=0?`　<b style="color:var(--ng)">苦手ランキング ${wo+1}位</b>`:''}</p>
+ ${hs.length?`<div class="mini">${hs.slice().reverse().map(x=>`${fmtT(x[0])}　${x[1]?'⭕':'❌'}　${MODE[x[2]]||x[2]}`).join('<br>')}</div>`:''}
+ <h2 style="margin-top:12px">🏫 学校のテスト</h2><div class="row"><button class="btn ok" onclick="addSc('${id}',1)">⭕ テストで正解</button><button class="btn ng" onclick="addSc('${id}',0)">❌ テストで間違えた</button></div>
+ ${nt.sc.length?nt.sc.map((s,i)=>`<div class="mini">${fmtT(s[0])}　${s[1]?'⭕ 正解':'❌ 間違えた'}　<a href="javascript:delSc('${id}',${i})">取り消す</a></div>`).join(''):'<p class="mini">まだ記録はありません。</p>'}
+ <h2 style="margin-top:12px">✏️ ふり返りメモ（なぜ間違えた？）</h2><textarea id="memo" rows="3" placeholder="例：メガロポリスとコナーベーションを逆にした">${esc(nt.memo)}</textarea>
+ <div class="row"><button class="btn" onclick="saveMemo('${id}')">メモを保存</button><button class="btn sh" onclick="closeOv();startQuiz(['${id}'],'4','この問題を練習',null)">▶ この問題を練習する</button></div>`)}
+function addSc(id,ok){const n=note[id]||(note[id]={memo:'',sc:[]});n.sc.push([Date.now(),ok]);store.set('note',note);detail(id)}
+function delSc(id,i){note[id].sc.splice(i,1);store.set('note',note);detail(id)}
+function saveMemo(id){const n=note[id]||(note[id]={memo:'',sc:[]});n.memo=$('memo').value.trim();store.set('note',note);alert('保存しました。');detail(id)}
+const schoolNg=id=>{const n=note[id];return n&&n.sc.length&&n.sc[n.sc.length-1][1]===0};
+
+// ---- ⭐苦手 ----
+function renderWeak(){const L=weakOrder();let h=`<div class="card"><h2>⭐ 苦手ランキング（全テーマ）</h2><p class="mini">まちがえた回数の多い順。タップで「学習のあと」。</p>`;
+ h+=L.length?L.map((q,i)=>`<div class="hit" onclick="detail('${q.gid}')"><b>${i+1}位</b> <span class="tag">${esc(tagOf(q))}</span>❌${rank[q.gid].ng} ⭕${rank[q.gid].ok}<br>${esc(q.q)}</div>`).join(''):'<p>まだありません。問題を解くとここに出ます。</p>';
+ h+=`</div>`;if(L.length)h+=`<button class="btn sh w100" onclick="weakAll()">⭐ 苦手だけ練習する</button>`;$('s-weak').innerHTML=h}
+function weakAll(){const ids=ALLQ.filter(q=>isWeak(q.gid)).map(q=>q.gid);if(!ids.length){alert('いま苦手として残っている問題はありません。');return}startQuiz(shuffle(ids),'4','苦手だけ',null)}
+
+// ---- 🔍検索 ----
+let sf='all';
+function renderSearch(){$('s-search').innerHTML=`<div class="card"><h2>🔍 検索（全テーマ）</h2><input type="search" id="sq" placeholder="ことば・ひらがな・問題番号・メモ（例：こなー、ていげん、人口 5）" oninput="doSearch()">
+ <div class="row" style="margin-top:8px">${[['all','ぜんぶ'],['weak','⭐苦手だけ'],['done','学習したもの'],['memo','📝メモあり'],['sng','❌学校テストで間違えた']].map(([k,l])=>`<button class="btn ${sf===k?'':'sub'}" style="padding:6px 9px;font-size:13px" onclick="sf='${k}';renderSearch()">${l}</button>`).join('')}</div></div><div class="card" id="sres"></div>`;doSearch()}
+function doSearch(){const w=hira(($('sq')||{}).value||'').trim();
+ const L=ALLQ.filter(q=>{const id=q.gid;if(sf==='weak'&&!isWeak(id))return false;if(sf==='done'&&!rank[id])return false;if(sf==='memo'&&!(note[id]&&note[id].memo))return false;if(sf==='sng'&&!schoolNg(id))return false;
+  if(!w)return true;return hira([q.q,q.a,q.o.join(' '),q.x||'',q.src||'',WI[q.w].title,WI[q.w].num,uname(q).name,lab(q),note[id]?note[id].memo:''].join(' ')).includes(w)});
+ $('sres').innerHTML=`<p class="mini">${L.length}件</p>`+L.slice(0,80).map(q=>{const r=rank[q.gid];return`<div class="hit" onclick="detail('${q.gid}')"><span class="tag">${esc(tagOf(q))}</span>${r?`⭕${r.ok}❌${r.ng}`:'<span class="mini">未学習</span>'}${note[q.gid]&&note[q.gid].memo?' 📝':''}${schoolNg(q.gid)?' 🏫❌':''}<br>${esc(q.q)}<br><b style="color:var(--ok)">→ ${esc(q.a)}</b></div>`}).join('')}
+
+// ---- 📖図解・📜本文 ----
+function renderZukai(){$('s-zukai').innerHTML=wSwitch('renderZukai')+$('zk_'+cw).textContent+`<div class="row" style="margin-top:10px"><button class="btn sub" onclick="printWhat('zukai')">🖨 まとめを印刷（A4）</button></div>`}
+// ---- 💬説明 ----
+let recS={};
+function showExpl(){show('expl');const ex=store.get('ex',{}),w=WI[cw];
+ let h=`<div class="card"><h2>💬 自分の言葉で説明しよう（${esc(w.title)}）</h2><p class="mini">①問いを読む → ②🎙で録音（声に出して説明）→ ③聞き返す → ④入っていたキーワードに✔ → ⑤模範とくらべる → 保存。</p></div>`;
+ w.EXPL.forEach((e,i)=>{const r=ex[e.gid];h+=`<div class="card"><b>${i+1}.</b> ${esc(e.q)}${r?`<div class="mini">前回：${fmtT(r.t)}　✔${r.chk.filter(x=>x).length}/${e.kw.length}</div>`:''}
+ <div class="rec" style="margin:8px 0"><button class="btn sh" id="rb${i}" onclick="recToggle(${i})">🎙 録音する</button><audio id="au${i}" controls style="display:none;max-width:100%"></audio></div>
+ <b>キーワード（言えたら✔）</b>${e.kw.map((k,j)=>`<label class="chk"><input type="checkbox" id="k${i}_${j}" ${r&&r.chk[j]?'checked':''}>${esc(k)}</label>`).join('')}
+ <details><summary style="font-weight:bold;color:var(--pu)">模範の説明を見る</summary><div class="exp">${esc(e.m)}</div></details>
+ <button class="btn" style="margin-top:8px" onclick="saveEx(${i})">保存</button></div>`});
+ h+=`<button class="btn sub" onclick="show('home')">🏠 ホームへ</button>`;$('s-expl').innerHTML=h}
+async function recToggle(i){const b=$('rb'+i);if(recS.r&&recS.i===i){recS.r.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){alert('この画面では録音できません。iPhoneの「ボイスメモ」で録音してもOKです。');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const r=new MediaRecorder(st);const ch=[];
+  r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('au'+i);a.src=URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/mp4'}));a.style.display='block';b.textContent='🎙 もう一度録音';recS={}};
+  r.start();recS={r,i};b.textContent='⏹ 止める'}catch(e){alert('マイクが使えませんでした。設定でマイクを許可するか、「ボイスメモ」で録音してください。')}}
+function saveEx(i){const e=WI[cw].EXPL[i];const ex=store.get('ex',{});ex[e.gid]={t:Date.now(),chk:e.kw.map((k,j)=>$('k'+i+'_'+j).checked)};store.set('ex',ex);alert('保存しました。');showExpl()}
+
+// ---- 🖨印刷 ----
+function openPrint(){const w=WI[cw];ov(`<h2>🖨 プリント</h2>${wSwitch('openPrint')}
+ <button class="btn w100 sub" onclick="printWhat('zukai')">📖 要点まとめ（A4）</button>
+ <h2 style="margin-top:12px">📝 問題プリント（4択・解答つき）</h2>
+ ${w.UNITS.map(u=>`<label class="chk"><input type="checkbox" class="pu" value="${u.id}" checked>${u.no} ${esc(u.name)}（${unitQs(w.id,u.id).length}問）</label>`).join('')}
+ <label class="chk"><input type="checkbox" id="pW">4択をつけない（言葉を書く練習用）</label><label class="chk"><input type="checkbox" id="pShuf">問題の順番をシャッフル</label><label class="chk"><input type="checkbox" id="pWeak">⭐苦手だけ</label>
+ <div class="row"><button class="btn sh" onclick="printWhat('q')">印刷する</button><button class="btn sub" onclick="closeOv()">とじる</button></div>`)}
+function printWhat(k){const w=WI[cw];let h='';const head=t=>`<div class="ph"><b>${t}</b><span>組　番　氏名　　　　　　　</span></div>`;
+ if(k==='zukai')h=$('zk_'+cw).textContent;
+ else{const us=[...document.querySelectorAll('.pu:checked')].map(x=>x.value);let qs=w.Q.filter(q=>us.includes(q.u));if($('pWeak').checked)qs=qs.filter(q=>isWeak(q.gid));if($('pShuf').checked)qs=shuffle(qs);
+  if(!qs.length){alert('問題がありません。');return}const os=qs.map(ordOpts);
+  const wr=$('pW').checked;
+  h=`<div class="pg">${head(`${w.title}　問題プリント（${qs.length}問）`)}${qs.map((q,i)=>`<div class="pq">${i+1}. <span style="font-size:10pt">［${esc(uname(q).name.replace(/（.*/,''))}］</span>${esc(q.q).replace(/\n/g,'<br>')}${q.f?`<div class="fig">${FIG[q.f]}</div>`:''}${wr&&!/どれか|どこか|どちら/.test(q.q)?'<div style="border-bottom:1px solid #333;height:26px;width:60%"></div>':`<ol>${os[i].map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`}</div>`).join('')}</div>
+  <div>${head('解答')}${qs.map((q,i)=>`<div class="pq">${i+1}. ${wr&&!/どれか|どこか|どちら/.test(q.q)?'':`<b>${os[i].indexOf(q.a)+1}</b>　`}${esc(q.a)}${q.x?`<br><span style="font-size:10pt">${esc(q.x)}</span>`:''}</div>`).join('')}</div>`}
+ $('printArea').innerHTML=h;closeOv();setTimeout(()=>window.print(),300)}
+
+// ---- 📋成績カード（クックブック27章） ----
+const TYPES=WORKS.map(w=>({id:w.id,no:w.num,name:w.title}));
+function rec(wid){const L=[];WI[wid].Q.forEach(q=>(hist[q.gid]||[]).forEach(h=>L.push(h)));return{n:L.length,ok:L.filter(h=>h[1]).length,h:L.map(h=>[h[0],h[1]])}}
+function rate(wid){const r=rec(wid);return r.n?Math.round(r.ok/r.n*100):null}
+function unitRates(){const L=[];WORKS.forEach(w=>w.UNITS.forEach(u=>{let n=0,ok=0;unitQs(w.id,u.id).forEach(q=>(hist[q.gid]||[]).forEach(h=>{n++;ok+=h[1]}));if(n)L.push({no:w.num,name:u.name.replace(/（.*/,''),n,p:Math.round(ok/n*100)})}));return L}
+function rcData(){const now=Date.now(),day=d=>{const x=new Date(d);return x.getFullYear()+'/'+(x.getMonth()+1)+'/'+x.getDate()};const today=day(now);
+ let all=[];TYPES.forEach(t=>rec(t.id).h.forEach(h=>all.push({t:h[0],ok:h[1]})));all.sort((a,b)=>a.t-b.t);
+ const td=all.filter(a=>day(a.t)==today);const last7=[];for(let k=6;k>=0;k--){const d=day(now-k*864e5);const L=all.filter(a=>day(a.t)==d);last7.push({d,n:L.length,ok:L.filter(a=>a.ok).length})}
+ const types=TYPES.map(t=>({no:t.no,name:t.name,id:t.id,n:rec(t.id).n,p:rate(t.id)}));
+ const weak=unitRates().sort((a,b)=>a.p-b.p).filter(t=>t.p<80).slice(0,3);
+ const n=types.reduce((s,t)=>s+t.n,0),ok=TYPES.reduce((s,t)=>s+rec(t.id).ok,0);
+ return{name:store.get('name',''),today:td.length,todayOk:td.filter(a=>a.ok).length,n,ok,p:n?Math.round(ok/n*100):null,mock:store.get('mock',[]),types,weak,last7,last:all.length?all[all.length-1].t:null}}
+const mockMax=w=>unitQs(w,'h').length;const MW=WORKS.filter(w=>w.UI.h);
+function modeCount(){const m={'4':[0,0],'r':[0,0]};Object.values(hist).forEach(L=>L.forEach(x=>{if(m[x[2]]){m[x[2]][1]++;m[x[2]][0]+=x[1]}}));return m}
+const pc=a=>a[1]?`${a[0]}/${a[1]}問（${Math.round(a[0]/a[1]*100)}%）`:'まだ';
+function renderCard(){const D=rcData();const col=p=>p==null?'#bbb':p>=80?'#2b8a3e':p>=50?'#f59f00':'#c92a2a';
+ let h=`<div class="card"><div class="row"><span style="font-size:14px">名前：</span><input id="nm" type="text" value="${esc(D.name||'')}" placeholder="名前（ニックネームでもOK）" style="flex:1" onchange="store.set('name',this.value.trim());renderCard()"></div></div>`;
+ h+=`<div class="rc"><h2>📋 成績カード</h2><div class="sub">${APPNAME}　${esc(D.name||'（名前未入力）')}　${fmtT(Date.now())} 現在</div>
+ <div class="kpi"><div>きょう<b>${D.today}</b>問（⭕${D.todayOk}）</div><div>ぜんぶで<b>${D.n}</b>問</div><div>正答率<b>${D.p??'−'}%</b></div></div>
+ <div class="kpi">${MW.map(w=>{const m=D.mock.filter(x=>x.w===w.id);return`<div>力だめし<b>${m.length?m[m.length-1].s+'/'+mockMax(w.id):'−'}</b>最高 ${m.length?Math.max(...m.map(x=>x.s)):'−'}</div>`}).join('')}<div>4択<b style="font-size:15px">${pc(modeCount()['4'])}</b>テストの正解</div><div>思い出す<b style="font-size:15px">${pc(modeCount()['r'])}</b>自己採点</div></div></div>`;
+ h+=`<div class="card"><h2>🎯 ⑦力だめしの点数（4択で通したとき）</h2>${MW.map(w=>{const mk=D.mock.filter(x=>x.w===w.id).slice(-8);return`<b class="mini">${w.num} ${esc(w.title)}（${mockMax(w.id)}問）</b>${mk.length?`<div class="mk">${mk.map(m=>`<div style="height:${Math.max(4,m.s/mockMax(w.id)*100)}%"><span>${m.s}</span></div>`).join('')}</div><div class="days">${mk.map(m=>`<div>${fmtT(m.t).split(' ')[0]}</div>`).join('')}</div>`:'<p class="mini">まだ受けていません。</p>'}`}).join('')}</div>`;
+ h+=`<div class="card"><h2>📅 この7日間</h2><div class="days">${D.last7.map(d=>`<div><i style="background:${d.n?'#d3f9d8':'#f1f3f5'};color:#2b8a3e">${d.n||''}</i>${d.d.split('/').slice(1).join('/')}</div>`).join('')}</div><p style="font-size:12px;color:#666;margin:6px 0 0">数字はその日に解いた問題数。最後の学習：${D.last?fmtT(D.last):'−'}</p></div>`;
+ h+=`<div class="card"><h2>📊 テーマごとの正答率</h2>${D.types.map(t=>`<div style="margin:7px 0"><div class="row" style="justify-content:space-between;font-size:13px"><span>${t.no} ${esc(t.name)}</span><b style="color:${col(t.p)}">${t.n?t.p+'%':'まだ'}<span style="font-weight:normal;color:#666;font-size:11px">${t.n?'（'+t.n+'問）':''}</span></b></div><div class="bar"><div style="width:${t.p??0}%;background:${col(t.p)}"></div></div></div>`).join('')}${D.weak.length?`<p style="font-size:14px">⚠️ 苦手な単元：<b>${D.weak.map(w=>w.no+' '+w.name).join('，')}</b></p>`:''}</div>`;
+ h+=`<div class="card"><h2>📨 先生に送る</h2><p style="font-size:13px;margin:0 0 8px">ボタンを押すとLINEが開きます。先生をえらんで送信してね。この画面のスクリーンショットを送ってもOK。<br><b style="color:#c92a2a">※LINEの中ではなく，Safari（AndroidはChrome）でアプリを開いてから押してね。</b></p>
+ <div class="row"><button class="btn ok" onclick="sendLine(0)">📨 先生にLINEで送る</button><button class="btn sub" onclick="sendLine(1)">👪 おうちの人に送る</button><button class="btn sub" onclick="copyRep()">📋 文をコピー</button><button class="btn sub" onclick="showQR()">📱 QR</button></div>
+ <pre id="reptx" style="white-space:pre-wrap;font-size:12px;background:#f8f9fa;border-radius:8px;padding:8px;margin-top:10px">${esc(repText())}</pre></div>`;
+ $('s-card').innerHTML=h+`<div class="card" style="background:#f1f8ff;border:2px solid #a5d8ff"><h2>📢 この機能について（生徒のみなさん・おうちの方へ）</h2><div style="font-size:13.5px;line-height:1.8">・この「成績カード」と「先生にLINEで送る」は，<b>学習の様子を先生が知り，一人ひとりの苦手に合わせて指導する</b>ためのものです。<br>・学習の記録は<b>このスマホの中だけ</b>に保存されます。<b>自動でどこかへ送られることはありません。</b>先生に届くのは，<b>自分でボタンを押して送ったときだけ</b>です。<br>・送られる内容：名前（ニックネーム可）・解いた問題数・正答率・⑦力だめしの点数・苦手な単元と問題・学校テストで間違えた問題・説明の練習の回数・学習した日。<b>それ以外の情報は送られません</b>（送る前に，上の「先生に送る」の欄で全文を確認できます）。<br>・送られた記録は，<b>創才学院での指導のためだけ</b>に使います。<br>・LINEの中でこのアプリを開いていると，うまく送れないことがあります。<b>Safari（AndroidはChrome）で開いてください。</b></div></div>`}
+function qshort(q){const m=q.q.match(/「([^」]+)」/);return WI[q.w].num+uname(q).no+lab(q)+(m&&q.u!=='h'?'「'+m[1].slice(0,14)+'」→':'')+q.a.slice(0,14)+' '}
+function repText(short){const D=rcData();const L=[`【${APPNAME}】学習記録`,`名前：${D.name||'（未入力）'}`,`送信：${fmtT(Date.now())}`,`きょう：${D.today}問（正解${D.todayOk}）`,`ぜんぶ：${D.n}問（正答率${D.p??'−'}%）`,`📝4択テスト：${pc(modeCount()['4'])}`,`✍️思い出す（自己採点）：${pc(modeCount()['r'])}`];
+ WORKS.forEach(w=>{const m=D.mock.filter(x=>x.w===w.id);if(m.length)L.push(`🎯力だめし：${m.slice(-6).map(x=>x.s).join('→')}/${mockMax(w.id)}（最高${Math.max(...m.map(x=>x.s))}・${m.length}回）`)});
+ L.push('テーマごとの正答率：');D.types.forEach(t=>L.push(`${t.no}${t.name} ${t.n?t.p+'%('+t.n+'問)':'まだ'}`));
+ if(D.weak.length)L.push('苦手な単元：'+D.weak.map(w=>w.no+w.name+' '+w.p+'%').join('，'));
+ const wq=weakOrder().slice(0,short?3:8);if(wq.length){L.push('苦手な問題：');wq.forEach(q=>L.push(`・${qshort(q)}✗${rank[q.gid].ng}◯${rank[q.gid].ok}`))}
+ const sn=ALLQ.filter(q=>schoolNg(q.gid));if(sn.length){L.push('学校テストで間違えた：');sn.slice(0,short?3:10).forEach(q=>L.push(`・${qshort(q)}${note[q.gid].memo?' メモ：'+note[q.gid].memo.slice(0,30):''}`))}
+ const ex=store.get('ex',{}),ne=Object.keys(ex).length;if(ne)L.push(`💬説明：${ne}題`);
+ if(!short)L.push('7日間：'+D.last7.map(d=>d.n).join(' ')+'問');L.push(`最後の学習：${D.last?fmtT(D.last):'−'}`);return L.join('\n')}
+function needName(){if(store.get('name',''))return true;const n=prompt('名前を入れてね（ニックネームでもOK）');if(n&&n.trim()){store.set('name',n.trim());return true}return false}
+function sendLine(fam){if(!needName())return;renderCard();const tx=(fam?'【古賀先生に転送してください】\n':'')+repText();location.href='https://line.me/R/msg/text/?'+encodeURIComponent(tx)}
+function copyRep(){if(!needName())return;renderCard();const tx=repText();(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>alert('コピーしました。LINEに貼りつけて送ってね。')).catch(()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('コピーしました。')})}
+function showQR(){if(!needName())return;try{const qr=qrcode(0,'L');qr.addData(repText(true),'Byte');qr.make();ov(`<h2>📱 先生のスマホで読み取ってね</h2><div style="text-align:center">${qr.createSvgTag({cellSize:4,margin:2})}</div><p class="mini">塾で先生に見せてください（短い報告です）。</p><button class="btn" onclick="closeOv()">とじる</button>`)}catch(e){alert('QRコードを作れませんでした。「文をコピー」を使ってください。')}}
+
+// ---- ❓使い方 ----
+function ov(h){$('ovc').innerHTML=h;$('ov').classList.add('show');$('ov').scrollTop=0}
+function closeOv(){$('ov').classList.remove('show')}
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeOv()});
+function showHelp(){ov(`<h2>❓ 使い方</h2>
+<b>このアプリは？</b><p>地理総合の定期テスト対策アプリです。いまは2学期期末の範囲（気候・言語と宗教・農業と工業・人口・都市）が入っています。学年末の範囲が発表されたら、テーマを追加します。</p>
+<b>🏠 ホーム</b><p>テーマ → 単元をタップ → 答え方（4択／思い出す）・順番・⭐苦手だけ をえらんで ▶スタート。右の⭕は「最後に正解した数／問題数」。</p>
+<b>📝 2学期期末に出た内容</b><p>この印がある問題は、2学期期末テストで聞かれた内容です。まずここを確実に。</p>
+<b>✍️ 思い出す</b><p>答えを<b>紙に書いてから</b>「答えを見る」を押し、自分で⭕❌をつけます。カタカナの言葉は、最後の1文字まで見くらべよう。</p>
+<b>⑤ 似た言葉の見分け</b><p>まちがえやすい言葉を「決め手」で見分ける練習です。📖まとめの見分け表もどうぞ。</p>
+<b>⑥ グラフ・統計の読み方</b><p>グラフを見て「決め手」をさがす練習です。「模式図」と書いてあるものは、形や位置の関係だけを表しています。</p>
+<b>⑦ テスト形式で力だめし</b><p>20問を4択で通すと、点数が📋成績にのこります。</p>
+<b>💬 自分の言葉で説明</b><p>声に出して録音 → 聞き返す → 言えたキーワードに✔ → 模範とくらべる。</p>
+<b>⭐苦手・🔍検索・学習のあと</b><p>問題をタップすると「学習のあと」（何回・いつ・どの形式で⭕❌）。学校のテストの⭕❌と、ふり返りメモものこせます。検索はひらがなでもできます。</p>
+<b>📌 途中再開</b><p>1問ごとに保存。画面が消えても、ホームの「▶ 続きから再開」で続きから。</p>
+<b>🖨 プリント</b><p>要点まとめ（A4）と問題プリント（解答つき）。「4択をつけない」にすると、言葉を書く練習ができます。</p>
+<b>📋 成績・先生に送る</b><p>成績カードを先生にLINEで送れます（自動では送られません）。LINEを交換していない人は「👪おうちの人に送る」か「📱QR」を塾で見せてね。</p>
+<b>うまく動かないとき</b><p>LINEの中で開いているときは「…」→「Safariで開く」（AndroidはChrome）。記録はこのスマホのこのブラウザの中だけにあります。</p>
+<button class="btn" onclick="closeOv()">とじる</button>`)}
+
+$('ver').textContent=VERSION;setW(cw);renderHome();
+
+</script>
+</body></html>
