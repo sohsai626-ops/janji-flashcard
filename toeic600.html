@@ -360,7 +360,7 @@
 <body>
 
 <header>
-  <h1>TOEIC600点突破単語<span class="ver-badge">v1.2</span></h1>
+  <h1>TOEIC600点突破単語<span class="ver-badge">v1.3</span></h1>
   <div class="build">538語（No.1〜538）・全11セット</div>
 </header>
 <div class="inapp-warn" id="inappWarn">⚠️ いま LINE などのアプリの中で開いています。ここでは記録が残らないことがあります。<br><b>Safari（iPhone）か Chrome（Android）で開き直してください。</b>LINE なら「︙」や共有のボタンから「ブラウザで開く」を選びます。</div>
@@ -625,7 +625,7 @@
       <b>📢 この機能について（生徒のみなさん・おうちの方へ）</b><br>
       ・先生が学習の様子を知り、一人ひとりの苦手に合わせて指導するためのものです。<br>
       ・学習の記録は<b>このスマホの中だけ</b>に保存されます。<b>自動でどこかへ送られることはありません。</b>先生に届くのは、自分でボタンを押して送ったときだけです。<br>
-      ・送られるのは、上の「送られる文」に出ている内容（名前・学習した数・わかった率・4択の結果・セットごとの成績・この7日間の回数・苦手な単語・ふり返りメモ・💬説明した語数・アプリのアドバイス・模試・本番で分からなかった単語）だけです。<br>
+      ・送られるのは、上の「送られる文」に出ている内容（名前・学習した数・わかった率・学習した日と時間のめやす・つづりの練習・4択の結果（速さ・まちがえた単語をふくむ）・苦手な単語・ふり返りメモ・💬説明した語数・アプリのアドバイス・模試・本番で分からなかった単語）だけです。<br>
       ・送られた記録は、創才学院での指導のためだけに使います。<br>
       ・LINEの中でこのアプリを開いていると、うまく送れないことがあります。Safari（AndroidはChrome）で開いてください。
     </div>
@@ -681,7 +681,7 @@
       <ul>
         <li>LINEで開いたときは「…」→「Safariで開く」（Androidは「デフォルトのブラウザで開く」）。<b>LINEの中とSafariでは記録が別々</b>になります。いつも同じほうで開きましょう</li>
         <li>発音がカタカナ読みになるとき：iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で English の声をダウンロード</li>
-        <li>タイトルの横の黄色い印が版（いまは「v1.2」）です。古い画面のままのときは、アドレスの最後に ?v=12 をつけて開き直してください</li>
+        <li>タイトルの横の黄色い印が版（いまは「v1.3」）です。古い画面のままのときは、アドレスの最後に ?v=13 をつけて開き直してください</li>
         <li>「学習履歴をリセット」を押すと、この教材のすべての記録が消えます（単語は消えません）</li>
       </ul>
     </div>
@@ -704,7 +704,7 @@ const NO_MIN = ALL_WORDS[0].no, NO_MAX = ALL_WORDS[ALL_WORDS.length - 1].no;
 function localDay(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ===== 追加分（LEAP v1.1 のしくみ）：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'v1.2';
+const BUILD = 'v1.3';
 const K_HIST = 'toeic600_hist';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'toeic600_note';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'toeic600_prog';   // 途中再開
@@ -736,7 +736,7 @@ function firstSense(m){
   body = body.replace(/^①\s*/, '').trim();
   return { pos:mm[1], text: body || mm[2] };
 }
-function shortMeaning(m){ return firstSense(m).text; }
+function shortMeaning(m){ return firstSense(m).text.replace(/\s*\([a-z]-\)$/, ''); }
 function modeLabel(k){
   return ({card:'カード', spellBasic:'並べ ベーシック', spellChallenge:'並べ チャレンジ', spellType:'フル入力', choice:'4択'})[k] || k;
 }
@@ -912,6 +912,7 @@ function renderDetail(){
   let html = '<div class="dt-no">No.' + d.no + '　セット' + SET_OF[d.no] + '</div>' +
     '<div class="dt-w">' + esc(d.w) + ' <button class="dt-speak" onclick="speak(BY_NO[' + d.no + '].w)">🔊</button></div>' +
     '<div class="dt-m">' + fmtMeaning(d.m) + '</div>' +
+    (d.fx ? '<div class="dt-note">※この単語の意味は、元の一覧表で途中が切れていたため、先生側で補っています</div>' : '') +
     '<button class="dt-practice" onclick="practiceWord(' + d.no + ')">▶ この単語だけ練習する（カード）</button>';
   html += '<h3>📊 アプリでの学習</h3><div class="dt-stat">' +
     (tot ? '答えた回数 <b>' + tot + '回</b>（⭕' + s.right + '・❌' + s.wrong + '）正答率 <b>' + Math.round(s.right / tot * 100) + '%</b>' : 'まだ学習していません') +
@@ -1059,7 +1060,7 @@ function buildReport(short){
   L.push('きょう：' + g.today + '回（正解' + g.todayOk + '）');
   const tw = aggregateDailyStats(6, 0);
   const tn = tw.right + tw.wrong;
-  L.push('今週：' + tw.wordCount + '語・' + tn + '回（わかった率 ' + (tn ? Math.round(tw.right / tn * 100) + '%' : '-') + '）');
+  L.push('今週：' + tw.wordCount + '語・' + tn + '回（わかった率 ' + (tn ? Math.floor(tw.right / tn * 100) + '%' : '-') + '）');
   const done = Object.values(progress.stats).filter(s => s.right > 0).length;
   L.push('これまで：のべ' + (progress.totalSessions || 0) + '回／わかった単語 ' + done + '/' + ALL_WORDS.length + '語／苦手 ' + wrongList().length + '語');
   if(!short){
@@ -1067,6 +1068,7 @@ function buildReport(short){
     const c = k => ms[k] ? (ms[k].right + ms[k].wrong) : 0;
     L.push('方法：カード' + c('card') + '回／文字並べ' + c('spell') + '回／4択' + c('choice') + '回');
   }
+  const sr = buildStudyReport(short); if(sr){ L.push(''); L.push(sr.trimEnd()); }
   L.push(''); L.push(buildChoiceReport(tw.modes.choice, short).trimEnd());
   const rk = rankAll().filter(e => isWeak(e.no)).slice(0, short ? 5 : 10);
   if(rk.length){
@@ -1079,10 +1081,7 @@ function buildReport(short){
     tws.forEach(d => { const m = noteStats[d.no].memo; L.push('・No.' + d.no + ' ' + d.w + (m ? '（' + m.slice(0, short ? 15 : 30) + '）' : '')); });
   }
   if(!short){
-    const ss = g.sets.filter(x => x.r + x.w);
-    if(ss.length){ L.push(''); L.push('■セットごと（正解した語・正答率）'); ss.forEach(x => L.push('・セット' + x.k + '：' + x.ok + '/' + x.n + '語・' + rate(x.r, x.w))); }
     const ne = Object.keys(expStats).length; if(ne){ L.push(''); L.push('💬 自分の言葉で説明：' + ne + '語'); }
-    L.push(''); L.push('7日間：' + g.days.map(d => d.n).join(' ') + '回');
     L.push(''); L.push('💡 アプリのアドバイス'); adviceList().forEach(x => L.push('・' + x));
   }
   return L.join('\n');
@@ -1154,9 +1153,28 @@ let progress = loadProgress();
 
 /* ===== v2.1：もどる・飛ばす・向き・自動発音・スワイプ ===== */
 // 答える前の記録を覚えておき、「前へ」で答えを取り消せるようにする
-function takeSnap(){ return { p: JSON.stringify(progress), h: JSON.stringify(histStats) }; }
+function takeSnap(no){
+  const day = localDay(), ds = (progress.dailyStats || {})[day] || {};
+  return { no, day, t:Date.now(), word:!!(ds.words || {})[no], cl:(ds.choiceLast || {})[no], last:progress.lastDate };
+}
 function restoreSnap(sn){
-  progress = JSON.parse(sn.p); histStats = JSON.parse(sn.h);
+  const no = sn.no, h = histStats[no] || [], i = h.findIndex(e => e[0] >= sn.t);
+  if(i < 0) return;
+  const e = h[i], k = e[1] ? 'right' : 'wrong', m = e[2], g = m.startsWith('spell') ? 'spell' : m;
+  const dec = o => { if(o && o[k] > 0) o[k]--; };
+  h.splice(i, 1); if(!h.length) delete histStats[no];
+  const s = progress.stats[no]; dec(s); if(s && s.byMode) dec(s.byMode[m]);
+  if(s && !s.right && !s.wrong) delete progress.stats[no];
+  const ds = (progress.dailyStats || {})[sn.day];
+  if(ds){
+    dec(ds); if(ds.modes) dec(ds.modes[g]);
+    if(!sn.word && ds.words) delete ds.words[no];
+    if(m === 'choice' && ds.choiceLast){ if(sn.cl === undefined) delete ds.choiceLast[no]; else ds.choiceLast[no] = sn.cl; }
+    if(!ds.right && !ds.wrong) delete progress.dailyStats[sn.day];
+  }
+  if(progress.modeStats) dec(progress.modeStats[g]);
+  if(progress.totalSessions > 0) progress.totalSessions--;
+  progress.lastDate = sn.last;
   saveProgress(); store.set(K_HIST, histStats);
 }
 const K_OPT = 'toeic600_opt';
@@ -1349,6 +1367,7 @@ setTimeout(() => {
 }, 800);
 
 function speak(text){
+  text = cleanEn(text);
   if(!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -1367,7 +1386,7 @@ function speak(text){
 function answer(correct){
   const no = order[idx];
   const rnd = cardRoundFor();
-  rnd.snaps[idx] = takeSnap(); rnd.res[no] = correct;
+  rnd.snaps[idx] = takeSnap(no); rnd.res[no] = correct;
   if(!progress.stats[no]) progress.stats[no] = {wrong:0, right:0};
   if(correct) progress.stats[no].right++;
   else progress.stats[no].wrong++;
@@ -1547,26 +1566,73 @@ function aggregateDailyStats(startDaysAgo, endDaysAgo){
   return { right, wrong, wordCount: wordSet.size, modes };
 }
 
+// 直近7日間の1問ごとの記録：[番号, 時刻, 1/0, 方法, まちがえて選んだ番号]
+function weekLog(){
+  const from = dateNDaysAgo(6), out = [];
+  Object.keys(histStats).forEach(no => { if(BY_NO[no]) (histStats[no] || []).forEach(e => { if(localDay(new Date(e[0])) >= from) out.push([Number(no), e[0], e[1], e[2], e[3]]); }); });
+  return out.sort((x, y) => x[1] - y[1]);
+}
+function md(day){ return Number(day.slice(5, 7)) + '/' + Number(day.slice(8, 10)); }
+// 学習した日・時間のめやす・つづりの練習
+function buildStudyReport(short){
+  const ds = progress.dailyStats || {}, A = weekLog(), L = [];
+  for(let n = 6; n >= 0; n--){
+    const day = dateNDaysAgo(n), rec = ds[day]; if(!rec) continue;
+    const cnt = (rec.right || 0) + (rec.wrong || 0); if(!cnt) continue;
+    const B = A.filter(e => localDay(new Date(e[1])) === day);
+    let ms = 0; B.forEach((e, i) => { if(i){ const g = e[1] - B[i-1][1]; if(g < 120000) ms += g; } });   // 2分以上あいたら休み
+    // 時間は、その日の全部に時刻の記録があるときだけ出す
+    L.push('・' + md(day) + '：' + Object.keys(rec.words || {}).length + '語・' + cnt + '回' + (B.length >= cnt ? '（' + (ms < 60000 ? '1分未満' : '約' + Math.round(ms / 60000) + '分') + '）' : ''));
+  }
+  if(!L.length) return '';
+  let r = '📅 学習した日：7日間のうち' + L.length + '日\n' + (short ? '' : L.join('\n') + '\n');
+  const sp = A.filter(e => String(e[3]).startsWith('spell'));
+  const c = m => new Set(sp.filter(e => !m || e[3] === m).map(e => e[0])).size;
+  if(sp.length) r += '✏️ つづりの練習：' + c() + '語' + (short ? '' : '（ベーシック' + c('spellBasic') + '／チャレンジ' + c('spellChallenge') + '／フル入力' + c('spellType') + '）') + '\n';
+  return r + '\n';
+}
 // 報告文の「4択テストの結果」（直近7日間）
 function buildChoiceReport(c, short){
   const total = c.right + c.wrong;
   if(total === 0) return '📝 4択テストの結果\n・今週はまだ受けていません\n\n';
-  let t = `📝 4択テストの結果\n・正解：${c.right}／${total}問（${Math.round(c.right / total * 100)}%）\n`;
-  const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - 6);
-  const rounds = (progress.choiceRounds || []).filter(r => r.t >= start.getTime()).slice(short ? -2 : -5);
-  rounds.forEach(r => {
-    const d = new Date(r.t);
-    t += `・${d.getMonth()+1}/${d.getDate()} ${r.name}：${r.right}／${r.total}問\n`;
+  let r = '📝 4択テストの結果\n・正解：' + c.right + '／' + total + '問（' + Math.floor(c.right / total * 100) + '%）\n';
+  const A = weekLog().filter(e => e[3] === 'choice');
+  const gaps = []; A.forEach((e, i) => { if(i){ const g = e[1] - A[i-1][1]; if(g < 60000) gaps.push(g); } });
+  if(gaps.length >= 10){ gaps.sort((x, y) => x - y); r += '・速さ：1問 約' + (gaps[gaps.length >> 1] / 1000).toFixed(1) + '秒\n'; }
+  // 単語ごとのまとめ。old＝時刻の記録がない日にも4択をした単語（1回目の結果が分からない）
+  const W = {}, logN = {};
+  A.forEach(e => { const k = localDay(new Date(e[1])); logN[k] = (logN[k] || 0) + 1; });
+  for(let n = 6; n >= 0; n--){
+    const day = dateNDaysAgo(n), rec = (progress.dailyStats || {})[day] || {}, m = (rec.modes || {}).choice || {};
+    const full = (logN[day] || 0) >= (m.right || 0) + (m.wrong || 0);
+    Object.entries(rec.choiceLast || {}).forEach(([no, v]) => {
+      const w = W[no] || (W[no] = { miss:0, ch:0 });
+      w.last = v; w.day = day; if(!full) w.old = 1; if(!v) w.miss = 1;
+    });
+  }
+  A.forEach(e => { const w = W[e[0]] || (W[e[0]] = { miss:0, ch:0 }); if(w.first === undefined) w.first = e[2]; if(!w.day || w.day <= localDay(new Date(e[1]))){ w.last = e[2]; w.day = localDay(new Date(e[1])); } if(!e[2]){ w.miss = 1; if(e[4]) w.ch = e[4]; } });
+  let sets = [];
+  Object.keys(SETS).map(Number).forEach(k => {
+    const X = SETS[k].map(d => W[d.no]).filter(Boolean); if(!X.length) return;
+    const day = X.map(w => w.day).sort().pop(), now = X.filter(w => w.last).length;
+    const known = X.every(w => !w.old && w.first !== undefined);
+    sets.push({ k, day, s:'　' + md(day) + ' セット' + k + '：' + (known ? '1回目' + X.filter(w => w.first).length + ' → ' : '') + 'いま' + now + '／' + X.length + '語' + (X.length < SETS[k].length ? '（全' + SETS[k].length + '語）' : '') });
   });
-  const lim = short ? 3 : 15;
-  const last = {};
-  for(let n = 6; n >= 0; n--) Object.assign(last, ((progress.dailyStats || {})[dateNDaysAgo(n)] || {}).choiceLast || {});
-  const ng = Object.keys(last).map(Number).filter(no => last[no] === 0).sort((a,b) => a - b).map(dataByNo).filter(Boolean);
-  if(ng.length > 0){
-    t += `・もう一度見たい単語（${ng.length}語）\n` + ng.slice(0,lim).map(w => `　No.${w.no} ${w.w}`).join('\n') + '\n';
-    if(ng.length > lim) t += `　ほか${ng.length - lim}語\n`;
-  } else if(Object.keys(last).length > 0) t += '・まちがえた単語は、すべて正解に直せました！\n';
-  return t + '\n';
+  if(short) sets = sets.sort((x, y) => x.day < y.day ? 1 : -1).slice(0, 3);
+  sets.sort((x, y) => x.k - y.k);
+  if(sets.length) r += '・セットごとの正解\n' + sets.map(x => x.s).join('\n') + '\n';
+  const lim = short ? 3 : 15, mean = d => shortMeaning(d.m).slice(0, 20);
+  const list = (title, arr) => {
+    if(!arr.length) return;
+    r += '・' + title + '（' + arr.length + '語）\n' + arr.slice(0, lim).map(no => {
+      const d = BY_NO[no], ch = BY_NO[W[no].ch]; return '　No.' + no + ' ' + d.w + (short ? '' : '「' + mean(d) + '」' + (ch ? '←「' + mean(ch) + '」とまちがえた' : '')); }).join('\n') + '\n';
+    if(arr.length > lim) r += '　ほか' + (arr.length - lim) + '語\n';
+  };
+  const miss = Object.keys(W).map(Number).filter(no => W[no].miss && BY_NO[no]).sort((x, y) => x - y);
+  list('もう一度見たい単語', miss.filter(no => !W[no].last));
+  list('まちがえたけれど、直せた単語', miss.filter(no => W[no].last));
+  if(c.wrong === 0) r += '・まちがえた単語はありません！\n';
+  return r + '\n';
 }
 
 function buildWeeklyReportText(){
@@ -1575,7 +1641,7 @@ function buildWeeklyReportText(){
   const diff = thisWeek.wordCount - lastWeek.wordCount;
   const diffText = diff > 0 ? `（先週より+${diff}語）` : diff < 0 ? `（先週より${diff}語）` : '（先週と同じ）';
   const totalAnswered = thisWeek.right + thisWeek.wrong;
-  const correctRate = totalAnswered > 0 ? Math.round(thisWeek.right / totalAnswered * 100) : 0;
+  const correctRate = totalAnswered > 0 ? Math.floor(thisWeek.right / totalAnswered * 100) : 0;
   const weakCount = wrongList().length;
 
   let comment;
@@ -1601,6 +1667,7 @@ function buildWeeklyReportText(){
     + `・「わかった」率：${totalAnswered > 0 ? correctRate + '%' : '-'}\n`
     + modeText
     + `・現在の苦手単語：${weakCount}語\n\n`
+    + buildStudyReport()
     + buildChoiceReport(thisWeek.modes.choice)
     + `💬 ${comment}\n\n💡 アプリのアドバイス\n` + adviceList().map(x=>'・'+x).join('\n');
 }
@@ -1750,6 +1817,13 @@ function renderSpell(){
   spellTypeWrap.style.display = 'none';
 
   const letters = spellTarget(d.w).split('');
+  // 空白・記号・A/B は、文字のマスの間にそのまま見せる
+  spellFixed = {}; let li = 0;
+  cleanEn(d.w).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ').forEach((wd, wi) => {
+    if(wi) (spellFixed[li] = spellFixed[li] || []).push(' ');
+    if(/^[AB]$/.test(wd)){ (spellFixed[li] = spellFixed[li] || []).push(wd); return; }
+    wd.split('').forEach(ch => { if(/[a-z]/i.test(ch)) li++; else (spellFixed[li] = spellFixed[li] || []).push(ch); });
+  });
   spellAnswer = new Array(letters.length).fill(null); // 位置固定（どこからでも埋められる）
   let pool = letters.map((ch, i) => ({ch, id:'r'+i, dummy:false}));
   if(spellSubMode === 'challenge'){
@@ -1784,9 +1858,20 @@ function placeLetter(item){
   placeLetterAt(item, idx);
 }
 
+let spellFixed = {}, spellBox = null;
+function newSpellBox(slot){ spellBox = document.createElement('div'); spellBox.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 6px 6px 0;'; slot.appendChild(spellBox); }
+function addSpellFixed(slot, i){
+  (spellFixed[i] || []).forEach(ch => {
+    if(ch === ' '){ newSpellBox(slot); return; }
+    const sp = document.createElement('div'); sp.textContent = ch;
+    sp.style.cssText = 'font-size:1.2rem;font-weight:bold;color:var(--green-dark);align-self:center;';
+    spellBox.appendChild(sp);
+  });
+}
 function renderSpellSlots(len){
   const slot = document.getElementById('spellAnswerSlot');
   slot.innerHTML = '';
+  newSpellBox(slot);
   for(let i=0;i<len;i++){
     const div = document.createElement('div');
     div.className = 'answer-slot';
@@ -1813,8 +1898,10 @@ function renderSpellSlots(len){
         renderSpellSlots(len);
       }
     });
-    slot.appendChild(div);
+    addSpellFixed(slot, i);
+    spellBox.appendChild(div);
   }
+  addSpellFixed(slot, len);
 }
 
 let dragGhost = null;
@@ -1964,10 +2051,10 @@ let spellShowAnswer = false;
 document.getElementById('spellCheckBtn').addEventListener('click', () => {
   if(spellIdx >= spellOrder.length) return;
   if(spellChecked){ spellShowAnswer = false; return; }
-  spellRoundFor().snaps[spellIdx] = takeSnap();
+  spellRoundFor().snaps[spellIdx] = takeSnap(spellOrder[spellIdx]);
   const d = dataByNo(spellOrder[spellIdx]);
   const built = spellSubMode === 'type'
-    ? spellTarget(spellTypeInput.value)
+    ? lettersOnly(spellTypeInput.value)
     : spellAnswer.map(a => a ? a.ch : '').join('');
   const fb = document.getElementById('spellFeedback');
   spellChecked = true;
@@ -1981,7 +2068,7 @@ document.getElementById('spellCheckBtn').addEventListener('click', () => {
   if(!progress.dailyStats[today]) progress.dailyStats[today] = {right:0, wrong:0, words:{}, modes:{card:{right:0,wrong:0},spell:{right:0,wrong:0}}};
   if(!progress.dailyStats[today].modes) progress.dailyStats[today].modes = {card:{right:0,wrong:0},spell:{right:0,wrong:0}};
   if(!progress.modeStats) progress.modeStats = { card:{right:0,wrong:0}, spell:{right:0,wrong:0} };
-  const spellOk = !spellShowAnswer && (built === spellTarget(d.w) || (/\(s\)/.test(d.w) && built === spellTarget(d.w.replace('(s)', 's'))));
+  const spellOk = !spellShowAnswer && spellSame(built, d.w);
   addHist(d.no, spellOk, spellModeKey());
   if(spellOk){
     fb.textContent = '○ 正解！';
@@ -2019,8 +2106,15 @@ document.getElementById('spellNextBtn').addEventListener('click', () => {
 });
 
 // 文字並べ・フル入力の答え：英字だけ（空白・ハイフン・〜・(s) は除く）
-function spellTarget(w){
-  return String(w).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b[AB]\b/gi, '').toLowerCase().replace(/\(s\)/g, '').replace(/[^a-z]/g, '');
+function cleanEn(w){
+  return String(w).split(' / ')[0].replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ').replace(/[~〜…?？]/g, ' ').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+}
+function lettersOnly(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, ''); }
+// 答えの文字。「A」「B」（人や物が入る所）は打たなくてよい
+function spellTarget(w){ return lettersOnly(cleanEn(w).replace(/\b[AB]\b/g, '')); }
+function spellSame(input, w){
+  const b = lettersOnly(input), full = lettersOnly(cleanEn(w));
+  return b !== '' && (b === spellTarget(w) || b === full || (/\(s\)/.test(w) && b === full + 's'));
 }
 // 意味の中にある答えの英単語を伏せる（例：（＝necktie））
 function maskWord(m, w){
@@ -2196,12 +2290,14 @@ function meaningType(m){
   return '名';
 }
 
+function isPhrase(d){ return /\s/.test(cleanEn(d.w)); }
+function choiceKey(d){ return (!firstSense(d.m).pos && isPhrase(d) ? 'P_' : '') + meaningType(d.m); }
 let meaningTypeCache = null;
 function getTypeIndex(){
   if(meaningTypeCache) return meaningTypeCache;
   meaningTypeCache = {};
   allWords().forEach(d => {
-    const t = meaningType(d.m);
+    const t = choiceKey(d);
     (meaningTypeCache[t] = meaningTypeCache[t] || []).push(d);
   });
   return meaningTypeCache;
@@ -2211,29 +2307,30 @@ function displayMeaning(m){
 }
 // 意味が近い単語の組（4択で正解が2つに見えるのをふせぐ）
 const NEAR = ["delivery shipping shipment transportation distribution", "customer client guest", "company firm business organization association", "purchase buy order", "site location place venue", "office department division", "employee personnel assistant", "meeting conference event", "product item article package", "equipment machine device appliance facility", "manager director supervisor president executive", "advertising advertisement marketing campaign promotion flyer brochure", "survey research review inspection audit", "cost price fee charge expense payment billing invoice", "problem issue matter complaint", "suggest recommend", "suggested recommended", "report document paragraph sentence text essay phrase", "program project plan", "application registration register reservation appointment", "soon quickly immediately", "several various such every both same", "currently still already recently", "select pick", "support assist", "complete completed", "construction development renovation installation maintenance repair", "repair fix", "explain describe mention express", "explain describe discuss", "announce notify inform report", "announced mentioned indicated published posted", "policy regulations law standard", "member resident attendee", "exhibition exhibit fair festival event celebration ceremony banquet", "feature features", "include including included", "different various unique", "arrive visit attend join participate", "clothing furniture laundry", "security safety", "interview interviewer", "award prize reward", "workshop lecture education", "instructor expert professional assistant", "estimate quotation", "stock inventory storage", "refund payment", "form sheet", "hire employment", "increase grow", "increased improved", "improve develop", "decision result", "vehicle automobile", "luggage package", "deliver supply provide", "upcoming expected due", "latest recent current modern updated", "previous past original existing", "additional extra further", "annual weekly regular", "make produce design found", "manufacturing factory industry", "manufacturer company", "material ingredient resources source", "benefit advantage opportunity", "description information detail", "main major important", "sure certain", "possible likely potential available", "incorrect wrong missing damaged lost", "correct effective", "confirm ensure", "allow permit let", "allowed permitted approved", "request require", "required necessary", "though although while however", "since because", "during while throughout through", "until during", "if whether", "must might could", "nearly quite even", "probably usually frequently", "commercial financial", "general common overall", "traditional historical", "glad pleased satisfied proud", "concerned busy", "replace update", "arrange prepare organize", "arrange plan", "indicate imply exhibit mean", "installed designed", "compensation reward payroll payment credit", "quantity amount capacity", "vacation trip expedition", "theater auditorium hall museum", "property estate garden park", "road bridge", "colleague representative", "candidate employee", "community county council", "condition quality", "advice tip recommendation", "response reply", "assistance support", "attendance attendee", "believe consider", "accept receive agree", "hold organize", "preferred recommended selected", "reserved selected", "reduced complimentary", "expect believe", "director representative", "architect painter", "management accounting finance", "name sign", "back past", "request apply", "form design", "meaning purpose", "location floor", "storage warehouse", "purchasing trade retail", "experienced advanced", "innovative creative unique", "finance credit", "option variety", "distance direction", "invitation notice", "conversation interview", "healthy medical", "receipt invoice", "admission entrance"];
-const NEAR_OF = {};
+const NEAR_OF = {}, coreMemo = {};
 NEAR.forEach((g, i) => g.split(' ').forEach(w => { (NEAR_OF[w] = NEAR_OF[w] || []).push(i); }));
 function tooClose(a, b){
   if((NEAR_OF[a.w] || []).some(i => (NEAR_OF[b.w] || []).includes(i))) return true;
-  const ca = coresOf(a.m); return coresOf(b.m).some(c => ca.includes(c));
+  const g = d => coreMemo[d.no] || (coreMemo[d.no] = coresOf(d.m)); const ca = g(a); return g(b).some(c => ca.includes(c));
 }
 function makeChoices(d){
   const idxMap = getTypeIndex();
-  const type = meaningType(d.m);
+  const type = choiceKey(d);
   const myMain = mainMeaning(d.m);
   const ok = x => x.no !== d.no && x.m !== d.m && mainMeaning(x.m) !== myMain && !tooClose(d, x);
   let pool = shuffleArr((idxMap[type] || []).filter(ok));
   const picked = [];
-  const seen = new Set([d.m]);
+  const seen = new Set([displayMeaning(d.m)]);
   for(const x of pool){
-    if(seen.has(x.m)) continue;
-    seen.add(x.m); picked.push(x);
+    if(seen.has(displayMeaning(x.m))) continue;
+    seen.add(displayMeaning(x.m)); picked.push(x);
     if(picked.length === 3) break;
   }
   if(picked.length < 3){
-    for(const x of shuffleArr(allWords().filter(ok))){
-      if(seen.has(x.m)) continue;
-      seen.add(x.m); picked.push(x);
+    const rest = shuffleArr(allWords().filter(ok)), ph = isPhrase(d);
+    for(const x of rest.filter(x => isPhrase(x) === ph).concat(rest)){
+      if(seen.has(displayMeaning(x.m))) continue;
+      seen.add(displayMeaning(x.m)); picked.push(x);
       if(picked.length === 3) break;
     }
   }
@@ -2314,7 +2411,7 @@ function renderChoice(){
   makeChoices(d).forEach(opt => {
     const b = document.createElement('button');
     b.className = 'choice-opt';
-    b.textContent = rev ? opt.w : displayMeaning(opt.m);
+    b.textContent = rev ? opt.w : maskWord(displayMeaning(opt.m), opt.w);
     b.dataset.no = opt.no;
     b.addEventListener('click', () => answerChoice(opt.no === d.no ? true : false, b, opt.no));
     choiceOptionsEl.appendChild(b);
@@ -2357,7 +2454,7 @@ let choiceSnaps = {}, choiceSkipped = new Set();
 function answerChoice(correct, btn, chosenNo){
   if(choiceAnswered) return;
   choiceAnswered = true;
-  choiceSnaps[choiceIdx] = { ord:choiceOrder, snap:takeSnap(), score:choiceScore, right:choiceRight, wrongNos:choiceWrongNos.slice() };
+  choiceSnaps[choiceIdx] = { ord:choiceOrder, snap:takeSnap(choiceOrder[choiceIdx]), score:choiceScore, right:choiceRight, wrongNos:choiceWrongNos.slice() };
   stopChoiceTimers();
   const d = dataByNo(choiceOrder[choiceIdx]);
   const remain = Math.max(0, CHOICE_TIME_MS - (performance.now() - choiceStartTime));
