@@ -319,7 +319,7 @@
 
 <header>
   <h1>必携英単語LEAP 改訂版 フラッシュカード</h1>
-  <div class="build">全23セット・1〜2300語・v1.2（報告文に📝4択テストの結果が出ます）</div>
+  <div class="build">全23セット・1〜2300語・v1.3（報告文に、学習した日・セットごとの結果・まちがえた単語が出ます）</div>
 </header>
 
 <div class="tabs">
@@ -578,7 +578,7 @@ const PARTS = {1:[1,2,3,4], 2:[5,6,7,8,9,10], 3:[11,12,13,14], 4:[15,16,17,18,19
 const PART_NAMES = {1:'Part1', 2:'Part2', 3:'Part3', 4:'Part4', 5:'＋α'};
 
 /* ===== LEAP 追加分：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'v1.2';
+const BUILD = 'v1.3';
 const K_HIST = 'leap_hist_v1';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'leap_note_v1';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'leap_prog_v1';   // 途中再開
@@ -858,7 +858,7 @@ function buildReport(short){
   L.push(fmtTime(Date.now()) + '　(' + BUILD + ')');
   const tw = aggregateDailyStats(6, 0);
   const tn = tw.right + tw.wrong;
-  L.push('今週：' + tw.wordCount + '語・' + tn + '回（わかった率 ' + (tn ? Math.round(tw.right / tn * 100) + '%' : '-') + '）');
+  L.push('今週：' + tw.wordCount + '語・' + tn + '回（わかった率 ' + (tn ? Math.floor(tw.right / tn * 100) + '%' : '-') + '）');
   const done = Object.values(progress.stats).filter(s => s.right > 0).length;
   L.push('これまで：のべ' + (progress.totalSessions || 0) + '回／わかった単語 ' + done + '/' + ALL_WORDS.length + '語／苦手 ' + wrongList().length + '語');
   if(!short){
@@ -866,6 +866,7 @@ function buildReport(short){
     const c = k => ms[k] ? (ms[k].right + ms[k].wrong) : 0;
     L.push('方法：カード' + c('card') + '回／文字並べ' + c('spell') + '回／4択' + c('choice') + '回');
   }
+  const st = buildStudyReport(short); if(st){ L.push(''); L.push(st.trimEnd()); }
   L.push(''); L.push(buildChoiceReport(tw.modes.choice, short).trimEnd());
   const rk = rankAll().filter(e => isWeak(e.no)).slice(0, short ? 5 : 10);
   if(rk.length){
@@ -1241,25 +1242,67 @@ function aggregateDailyStats(startDaysAgo, endDaysAgo){
   return { right, wrong, wordCount: wordSet.size, modes };
 }
 
+// 直近7日間の1問ごとの記録（単語ごとの学習のあと histStats から作る。前の版の記録もさかのぼって使える）
+function weekAnswers(){
+  const st = new Date(); st.setHours(0,0,0,0); st.setDate(st.getDate() - 6);
+  const out = [];
+  Object.keys(histStats).forEach(no => (histStats[no] || []).forEach(e => { if(e[0] >= st.getTime() && BY_NO[no]) out.push({ no:Number(no), t:e[0], ok:e[1], mode:e[2], ch:e[3] }); }));
+  return out.sort((x, y) => x.t - y.t);
+}
+// 学習した日・時間のめやす・書く練習
+function buildStudyReport(short){
+  const A = weekAnswers();
+  if(!A.length) return '';
+  const days = {};
+  A.forEach((e, i) => {
+    const d = new Date(e.t), k = (d.getMonth()+1) + '/' + d.getDate();
+    const o = days[k] || (days[k] = { n:0, w:new Set(), ms:0 });
+    o.n++; o.w.add(e.no);
+    const gap = i ? e.t - A[i-1].t : Infinity;
+    if(gap < 120000) o.ms += gap;            // 2分以上あいたら休みとみなす
+  });
+  const ks = Object.keys(days);
+  const mn = o => o.ms < 60000 ? '1分未満' : '約' + Math.round(o.ms / 60000) + '分';
+  let t = '📅 学習した日：7日間のうち' + ks.length + '日\n';
+  if(!short) ks.forEach(k => { t += '・' + k + '：' + days[k].w.size + '語・' + days[k].n + '回（' + mn(days[k]) + '）\n'; });
+  const sp = A.filter(e => e.mode.startsWith('spell'));
+  const cnt = m => new Set(sp.filter(e => e.mode === m).map(e => e.no)).size;
+  t += '✏️ つづりの練習：' + (sp.length ? new Set(sp.map(e => e.no)).size + '語' + (short ? '' : '（ベーシック' + cnt('spellBasic') + '／チャレンジ' + cnt('spellChallenge') + '／フル入力' + cnt('spellType') + '）') : 'まだ') + '\n';
+  return t;
+}
 // 報告文の「4択テストの結果」（直近7日間）
 function buildChoiceReport(c, short){
   const total = c.right + c.wrong;
   if(total === 0) return '📝 4択テストの結果\n・今週はまだ受けていません\n\n';
-  let t = `📝 4択テストの結果\n・正解：${c.right}／${total}問（${Math.round(c.right / total * 100)}%）\n`;
-  const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - 6);
-  const rounds = (progress.choiceRounds || []).filter(r => r.t >= start.getTime()).slice(short ? -2 : -5);
-  rounds.forEach(r => {
-    const d = new Date(r.t);
-    t += `・${d.getMonth()+1}/${d.getDate()} ${r.name}：${r.right}／${r.total}問\n`;
-  });
+  let t = `📝 4択テストの結果\n・正解：${c.right}／${total}問（${Math.floor(c.right / total * 100)}%）\n`;
+  const A = weekAnswers().filter(e => e.mode === 'choice');
+  // 1問にかかった時間（まん中の値）
+  const gaps = [];
+  A.forEach((e, i) => { if(i){ const g = e.t - A[i-1].t; if(g < 60000) gaps.push(g); } });
+  if(gaps.length >= 10){ gaps.sort((x, y) => x - y); t += '・速さ：1問 約' + (gaps[gaps.length >> 1] / 1000).toFixed(1) + '秒\n'; }
+  // セットごと（受けたセットは全部出す）
+  const W = {};
+  A.forEach(e => { const w = W[e.no] || (W[e.no] = { first:e.ok, last:e.ok, miss:0, ch:0, t:0 }); w.last = e.ok; w.t = e.t; if(!e.ok){ w.miss++; if(e.ch) w.ch = e.ch; } });
+  const sets = {};
+  Object.keys(W).forEach(no => { const k = Math.ceil(no / 100), o = sets[k] || (sets[k] = { n:0, f:0, l:0, t:0 }); o.n++; o.f += W[no].first; o.l += W[no].last; o.t = Math.max(o.t, W[no].t); });
+  let sk = Object.keys(sets).map(Number);
+  if(short) sk = sk.sort((x, y) => sets[y].t - sets[x].t).slice(0, 3).sort((x, y) => x - y);
+  if(sk.length) t += '・セットごと（今週1回目の正解 → いまの正解）\n';
+  sk.forEach(k => { const o = sets[k], d = new Date(o.t), size = ALL_WORDS.filter(w => Math.ceil(w.no / 100) === k).length;
+    t += '　' + (d.getMonth()+1) + '/' + d.getDate() + ' セット' + k + '：' + o.f + ' → ' + o.l + '／' + o.n + '語' + (o.n < size ? '（全' + size + '語）' : '') + '\n'; });
+  // まちがえた単語
   const lim = short ? 3 : 15;
-  const last = {};
-  for(let n = 6; n >= 0; n--) Object.assign(last, ((progress.dailyStats || {})[dateNDaysAgo(n)] || {}).choiceLast || {});
-  const ng = Object.keys(last).map(Number).filter(no => last[no] === 0).sort((a,b) => a - b).map(dataByNo).filter(Boolean);
-  if(ng.length > 0){
-    t += `・もう一度見たい単語（${ng.length}語）\n` + ng.slice(0,lim).map(w => `　No.${w.no} ${w.w}`).join('\n') + '\n';
-    if(ng.length > lim) t += `　ほか${ng.length - lim}語\n`;
-  } else if(Object.keys(last).length > 0) t += '・まちがえた単語は、すべて正解に直せました！\n';
+  const list = (title, arr) => {
+    if(!arr.length) return;
+    t += '・' + title + '（' + arr.length + '語）\n';
+    arr.slice(0, lim).forEach(no => { const d = BY_NO[no], ch = BY_NO[W[no].ch];
+      t += '　No.' + no + ' ' + d.w + (short ? '' : '「' + shortMeaning(d.m).slice(0, 20) + '」' + (ch ? '←「' + shortMeaning(ch.m).slice(0, 20) + '」とまちがえた' : '')) + '\n'; });
+    if(arr.length > lim) t += '　ほか' + (arr.length - lim) + '語\n';
+  };
+  const miss = Object.keys(W).map(Number).filter(no => W[no].miss).sort((x, y) => x - y);
+  list('もう一度見たい単語', miss.filter(no => !W[no].last));
+  list('まちがえたけれど、直せた単語', miss.filter(no => W[no].last));
+  if(!miss.length && A.length) t += '・まちがえた単語はありません！\n';
   return t + '\n';
 }
 
@@ -1269,7 +1312,7 @@ function buildWeeklyReportText(){
   const diff = thisWeek.wordCount - lastWeek.wordCount;
   const diffText = diff > 0 ? `（先週より+${diff}語）` : diff < 0 ? `（先週より${diff}語）` : '（先週と同じ）';
   const totalAnswered = thisWeek.right + thisWeek.wrong;
-  const correctRate = totalAnswered > 0 ? Math.round(thisWeek.right / totalAnswered * 100) : 0;
+  const correctRate = totalAnswered > 0 ? Math.floor(thisWeek.right / totalAnswered * 100) : 0;
   const weakCount = wrongList().length;
 
   let comment;
@@ -1295,6 +1338,7 @@ function buildWeeklyReportText(){
     + `・「わかった」率：${totalAnswered > 0 ? correctRate + '%' : '-'}\n`
     + modeText
     + `・現在の苦手単語：${weakCount}語\n\n`
+    + (buildStudyReport() ? buildStudyReport() + '\n' : '')
     + buildChoiceReport(thisWeek.modes.choice)
     + `💬 ${comment}`;
 }
