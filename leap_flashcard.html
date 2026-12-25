@@ -123,6 +123,8 @@
   .opt-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:0.8rem;color:var(--green-dark);margin:0 0 10px;}
   .opt-row .dir-btn{padding:6px 10px;border:1px solid var(--green-dark);border-radius:999px;background:#fff;color:var(--green-dark);font-size:0.8rem;font-weight:bold;}
   .opt-row .dir-btn.active{background:var(--green-dark);color:#fff;}
+  .ok-rule{text-align:center;font-size:0.8rem;line-height:1.6;color:#8a6300;min-height:2.6em;margin-top:10px;}
+  .ok-rule+.controls{margin-top:4px;}
   .swipe-note{text-align:center;font-size:0.72rem;color:#999;margin-top:4px;}
   .end-box{display:none;margin-top:10px;}
   .end-box button{display:block;width:100%;padding:12px;border:none;border-radius:10px;background:var(--accent);color:#5c3d00;font-size:0.95rem;font-weight:bold;}
@@ -360,7 +362,7 @@
 <body>
 
 <header>
-  <h1>必携英単語LEAP 改訂版<span class="ver-badge">v1.4</span></h1>
+  <h1>必携英単語LEAP 改訂版<span class="ver-badge">v1.5</span></h1>
   <div class="build">2300語（No.1〜2300）・全23セット</div>
 </header>
 <div class="inapp-warn" id="inappWarn">⚠️ いま LINE などのアプリの中で開いています。ここでは記録が残らないことがあります。<br><b>Safari（iPhone）か Chrome（Android）で開き直してください。</b>LINE なら「︙」や共有のボタンから「ブラウザで開く」を選びます。</div>
@@ -422,6 +424,7 @@
     <div class="hint" id="cardHint">タップして意味を表示</div>
   </div>
 
+  <div class="ok-rule" id="okRule"></div>
   <div class="controls" id="controls" style="visibility:hidden;">
     <button class="btn-no" id="btnNo">✕ わからない</button>
     <button class="btn-yes" id="btnYes">○ わかった</button>
@@ -650,6 +653,13 @@
         <li><b>文字並べ式</b>：意味を見て、文字のタイルを並べて英単語をつくる（ベーシック／ダミーありのチャレンジ／キーボードで打つフル入力）。熟語の空白や「〜」は入れなくてOK</li>
         <li><b>4択</b>：英単語を見て、いちばん大事な意味を4つからえらぶ。早く答えるとボーナス点</li>
       </ul>
+      <h3>どこまで言えたら「わかった」？</h3>
+      <ul>
+        <li><b>1周目</b>：①の意味が言えたら「わかった」。「会社，企業」のように並んでいるときは、どれか1つでOK。②③しか言えなかったときは「わからない」にします</li>
+        <li><b>2周目から</b>：①がだいたい言えるようになったら、②③も言えたときだけ「わかった」にします</li>
+        <li>①②の印がない単語は、書いてある意味のどれか1つが言えたら「わかった」</li>
+        <li>迷ったら「わからない」で大丈夫。もう一度出てくるので、そのほうが覚えられます。4択も、はじめに書いてある意味（①）で出ます</li>
+      </ul>
       <h3>便利なボタン（どの学び方にもあります）</h3>
       <ul>
         <li><b>◀ 前の単語へ</b>：1つ戻ります。押しまちがえた答えは取り消されるので、もう一度答え直せます</li>
@@ -681,7 +691,7 @@
       <ul>
         <li>LINEで開いたときは「…」→「Safariで開く」（Androidは「デフォルトのブラウザで開く」）。<b>LINEの中とSafariでは記録が別々</b>になります。いつも同じほうで開きましょう</li>
         <li>発音がカタカナ読みになるとき：iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で English の声をダウンロード</li>
-        <li>タイトルの横の黄色い印が版（いまは「v1.4」）です。古い画面のままのときは、アドレスの最後に ?v=14 をつけて開き直してください</li>
+        <li>タイトルの横の黄色い印が版（いまは「v1.5」）です。古い画面のままのときは、アドレスの最後に ?v=15 をつけて開き直してください</li>
         <li>「学習履歴をリセット」を押すと、この教材のすべての記録が消えます（単語は消えません）</li>
       </ul>
     </div>
@@ -704,7 +714,7 @@ const NO_MIN = ALL_WORDS[0].no, NO_MAX = ALL_WORDS[ALL_WORDS.length - 1].no;
 function localDay(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ===== 追加分（LEAP v1.1 のしくみ）：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'v1.4';
+const BUILD = 'v1.5';
 const K_HIST = 'leap_hist_v1';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'leap_note_v1';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'leap_prog_v1';   // 途中再開
@@ -1241,7 +1251,16 @@ function buildOrder(){
   return DATA.map(d => d.no);
 }
 
+// 意味がいくつもある単語で、どこまで言えたら「わかった」にするか
+function okRuleText(m){
+  const k = String(m).replace(/[②③]（[^）]*(過去形|ing 形)[^）]*）/g, '');
+  if(/①/.test(m) && !/②|③/.test(k)) return '<b>①の意味</b>が言えたら「わかった」';
+  if(/②/.test(m)) return '<b>①の意味</b>が言えたら「わかった」<br>（2周目からは②③も言えたら「わかった」）';
+  if(/[，、,]/.test(shortMeaning(m).replace(/（[^）]*）|\([^)]*\)/g, ''))) return '並んでいる意味の<b>どれか1つ</b>が言えたら「わかった」';
+  return '';
+}
 function renderCard(){
+  document.getElementById('okRule').innerHTML = '';
   if(reviewMode && order.length === 0){
     cardNo.textContent = '';
     cardWord.textContent = '🎉 苦手な単語はありません';
@@ -1299,6 +1318,7 @@ cardEl.addEventListener('click', (e) => {
   flipped = !flipped;
   cardEl.classList.toggle('flipped', flipped);
   controls.style.visibility = flipped ? 'visible' : 'hidden';
+  document.getElementById('okRule').innerHTML = flipped && OPT.dir !== 'je' ? okRuleText(dataByNo(order[idx]).m) : '';
   if(flipped && OPT.cardSpeak && OPT.dir === 'je') speak(dataByNo(order[idx]).w);
 });
 // 指ではらう：右＝○わかった　左＝✕わからない（意味を見たあとだけ）
@@ -2333,6 +2353,10 @@ function makeChoices(d){
       seen.add(displayMeaning(x.m)); picked.push(x);
       if(picked.length === 3) break;
     }
+  }
+  if(picked.length < 3) for(const x of shuffleArr(allWords())){
+    if(x.no === d.no || seen.has(displayMeaning(x.m))) continue;
+    seen.add(displayMeaning(x.m)); picked.push(x); if(picked.length === 3) break;
   }
   return shuffleArr([d, ...picked]);
 }
