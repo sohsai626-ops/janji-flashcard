@@ -303,7 +303,10 @@
   #rankBody tr{cursor:pointer;}
   .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:60;align-items:flex-end;justify-content:center;}
   .ov.show{display:flex;}
-  .ov-panel{background:#fff;width:100%;max-width:520px;max-height:88vh;border-radius:16px 16px 0 0;padding:16px 18px 28px;overflow-y:auto;}
+  .ov-panel{background:#fff;width:100%;max-width:520px;max-height:88vh;max-height:84dvh;border-radius:16px 16px 0 0;padding:0 18px calc(76px + env(safe-area-inset-bottom));overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;}
+  .ov-head{position:sticky;top:0;background:#fff;z-index:3;padding:14px 0 8px;}
+  .ov-more{position:sticky;bottom:10px;display:none;gap:8px;justify-content:flex-end;z-index:3;height:0;pointer-events:none;} .ov-more.show{display:flex;}
+  .ov-more button{pointer-events:auto;transform:translateY(-44px);height:44px;border:none;border-radius:999px;background:var(--green-dark);color:#fff;font-weight:bold;font-size:0.85rem;padding:0 16px;box-shadow:0 2px 8px rgba(0,0,0,0.3);} .ov-more button:disabled{opacity:0.35;}
   .ov-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
   .ov-head h2{font-size:1rem;margin:0;color:var(--green-dark);}
   .ov-close{background:#eee;border:none;border-radius:8px;padding:6px 12px;font-size:0.85rem;}
@@ -365,7 +368,7 @@
 <body>
 
 <header>
-  <h1><span id="lvTitle"></span><span class="ver-badge">v1.4</span></h1>
+  <h1><span id="lvTitle"></span><span class="ver-badge">v1.5</span></h1>
   <div class="build" id="lvInfo"></div>
   <div class="lv-row"><button class="lv-btn" data-l="600">TOEIC600</button><button class="lv-btn" data-l="750">TOEIC750</button></div>
 </header>
@@ -697,7 +700,7 @@
       <ul>
         <li>LINEで開いたときは「…」→「Safariで開く」（Androidは「デフォルトのブラウザで開く」）。<b>LINEの中とSafariでは記録が別々</b>になります。いつも同じほうで開きましょう</li>
         <li>発音がカタカナ読みになるとき：iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で English の声をダウンロード</li>
-        <li>タイトルの横の黄色い印が版（いまは「v1.4」）です。古い画面のままのときは、アドレスの最後に ?v=14 をつけて開き直してください</li>
+        <li>タイトルの横の黄色い印が版（いまは「v1.5」）です。古い画面のままのときは、アドレスの最後に ?v=15 をつけて開き直してください</li>
         <li>「学習履歴をリセット」を押すと、この教材のすべての記録が消えます（単語は消えません）</li>
       </ul>
     </div>
@@ -740,7 +743,7 @@ const NO_MIN = ALL_WORDS[0].no, NO_MAX = ALL_WORDS[ALL_WORDS.length - 1].no;
 function localDay(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ===== 追加分（LEAP v1.1 のしくみ）：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'v1.4';
+const BUILD = 'v1.5';
 const K_HIST = LV.key + '_hist';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = LV.key + '_note';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = LV.key + '_prog';   // 途中再開
@@ -2742,6 +2745,38 @@ function makePrint(){
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
   const a = document.getElementById('printArea'); a.classList.toggle('show', b.dataset.tab === 'print' && a.innerHTML !== '');
 }));
+/* ===== 重なる画面：開いている間は後ろの画面を止める。▲▼ボタンでも読み進められる ===== */
+let lockY = null;
+const realScrollTo = window.scrollTo.bind(window);
+window.scrollTo = function(a, b){ if(lockY !== null){ lockY = typeof a === 'object' ? (a.top || 0) : (b || 0); return; } realScrollTo(a, b); };
+function syncOverlay(){
+  const open = document.querySelector('.ov.show');
+  if(open && lockY === null){
+    lockY = window.scrollY;
+    document.body.style.cssText += ';position:fixed;left:0;right:0;width:100%;top:' + (-lockY) + 'px;';
+  } else if(!open && lockY !== null){
+    ['position','left','right','width','top'].forEach(k => document.body.style.removeProperty(k));
+    const y = lockY; lockY = null; realScrollTo(0, y);
+  }
+  document.querySelectorAll('.ov.show .ov-panel').forEach(updateMore);
+}
+function updateMore(p){
+  const m = p.querySelector('.ov-more'); if(!m) return;
+  m.classList.toggle('show', p.scrollHeight > p.clientHeight + 8);
+  m.children[0].disabled = p.scrollTop < 5;
+  m.children[1].disabled = p.scrollTop + p.clientHeight > p.scrollHeight - 5;
+}
+document.querySelectorAll('.ov').forEach(o => {
+  const p = o.querySelector('.ov-panel'), m = document.createElement('div');
+  m.className = 'ov-more'; m.innerHTML = '<button type="button">▲ 上へ</button><button type="button">▼ 下へ</button>';
+  p.appendChild(m);
+  [-1, 1].forEach((k, i) => m.children[i].addEventListener('click', () => { p.scrollTop += k * p.clientHeight * 0.7; updateMore(p); }));
+  p.addEventListener('scroll', () => updateMore(p), { passive:true });
+  new MutationObserver(() => { if(o.classList.contains('show')) p.scrollTop = 0; syncOverlay(); }).observe(o, { attributes:true, attributeFilter:['class'] });
+  new MutationObserver(() => updateMore(p)).observe(p, { childList:true, subtree:true });
+});
+window.addEventListener('resize', () => syncOverlay());
+
 renderSetSelector();
 renderResume();
 renderCard();
