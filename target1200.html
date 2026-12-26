@@ -125,6 +125,8 @@
   .opt-row .dir-btn.active{background:var(--green-dark);color:#fff;}
   .ok-rule{text-align:center;font-size:0.8rem;line-height:1.6;color:#8a6300;min-height:2.6em;margin-top:10px;}
   .ok-rule+.controls{margin-top:4px;}
+  .undo-btn{display:block;width:100%;margin-top:10px;padding:11px 10px;border:2px solid var(--green);border-radius:10px;background:#fff;color:var(--green-dark);font-weight:bold;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .undo-btn:disabled{opacity:0.4;border-width:1px;}
   .swipe-note{text-align:center;font-size:0.72rem;color:#999;margin-top:4px;}
   .end-box{display:none;margin-top:10px;}
   .end-box button{display:block;width:100%;padding:12px;border:none;border-radius:10px;background:var(--accent);color:#5c3d00;font-size:0.95rem;font-weight:bold;}
@@ -300,7 +302,10 @@
   #rankBody tr{cursor:pointer;}
   .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:60;align-items:flex-end;justify-content:center;}
   .ov.show{display:flex;}
-  .ov-panel{background:#fff;width:100%;max-width:520px;max-height:88vh;border-radius:16px 16px 0 0;padding:16px 18px 28px;overflow-y:auto;}
+  .ov-panel{background:#fff;width:100%;max-width:520px;max-height:88vh;max-height:84dvh;border-radius:16px 16px 0 0;padding:0 18px calc(76px + env(safe-area-inset-bottom));overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;}
+  .ov-head{position:sticky;top:0;background:#fff;z-index:3;padding:14px 0 8px;}
+  .ov-more{position:sticky;bottom:10px;display:none;gap:8px;justify-content:flex-end;z-index:3;height:0;pointer-events:none;} .ov-more.show{display:flex;}
+  .ov-more button{pointer-events:auto;transform:translateY(-44px);height:44px;border:none;border-radius:999px;background:var(--green-dark);color:#fff;font-weight:bold;font-size:0.85rem;padding:0 16px;box-shadow:0 2px 8px rgba(0,0,0,0.3);} .ov-more button:disabled{opacity:0.35;}
   .ov-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
   .ov-head h2{font-size:1rem;margin:0;color:var(--green-dark);}
   .ov-close{background:#eee;border:none;border-radius:8px;padding:6px 12px;font-size:0.85rem;}
@@ -329,6 +334,9 @@
   .report-open-btn{margin-top:12px;width:100%;padding:10px;border:none;border-radius:8px;background:#ffb703;color:#5c3d00;font-size:0.9rem;font-weight:bold;}
   .help-body{font-size:0.88rem;line-height:1.75;}
   .help-body li{margin-bottom:4px;}
+  .rs-in{width:100%;font-size:1rem;padding:10px;border:1px solid var(--green);border-radius:8px;background:#fff;color:#222;}
+  .rs-ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:0.95rem;} .rs-ck input{width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;} .rs-ck small{display:block;color:#777;font-size:0.78rem;line-height:1.5;}
+  .pr-go.rs-go{background:#c92a2a;margin-top:12px;} .pr-go.rs-go:disabled{opacity:0.35;}
   .pr-l{font-size:0.85rem;font-weight:bold;color:var(--green-dark);margin:12px 0 4px;}
   .pr-l:first-child{margin-top:0;}
   #tabPrint select{width:100%;font-size:1rem;padding:10px;border:1px solid var(--green);border-radius:8px;background:#fff;color:#222;}
@@ -362,7 +370,7 @@
 <body>
 
 <header>
-  <h1>ターゲット1200<span class="ver-badge">build v6</span></h1>
+  <h1>ターゲット1200<span class="ver-badge">build v8</span></h1>
   <div class="build">1700語（No.1〜1700）・全17セット</div>
 </header>
 <div class="inapp-warn" id="inappWarn">⚠️ いま LINE などのアプリの中で開いています。ここでは記録が残らないことがあります。<br><b>Safari（iPhone）か Chrome（Android）で開き直してください。</b>LINE なら「︙」や共有のボタンから「ブラウザで開く」を選びます。</div>
@@ -387,7 +395,7 @@
   <div id="setSelector" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;"></div>
   <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
   <div class="progress-text" id="progressText">0 / 100</div>
-  <div class="practice-note" id="practiceNote">▶ 1語だけ練習中（セットや「最初から」を押すと元にもどります）</div>
+  <div class="practice-note" id="practiceNote">▶ 1語だけ練習中（セットや「1枚目から」を押すと元にもどります）</div>
 
   <div class="mode-toggle" style="display:flex;gap:8px;margin-bottom:10px;">
     <button class="mode-btn active" id="modeCardBtn" style="flex:1;padding:8px 0;border:1px solid var(--green);border-radius:8px;background:#fff;color:var(--green);font-size:0.85rem;">カード学習</button>
@@ -430,6 +438,7 @@
     <button class="btn-yes" id="btnYes">○ わかった</button>
   </div>
   <div class="swipe-note" id="swipeNote">意味を見たあと、カードを右へはらうと ○ ／ 左へはらうと ✕</div>
+  <button class="undo-btn" type="button" onclick="undoOp()" disabled>↩ 1つ前の操作を取り消す</button>
   <div class="step-row">
     <button id="cardPrevBtn">◀ 前の単語へ</button>
     <button id="cardSkipBtn">飛ばす ▶</button>
@@ -439,7 +448,7 @@
 
   <div class="nav-row">
     <button id="btnShuffle">🔀 シャッフル</button>
-    <button id="btnRestart">↺ 最初から</button>
+    <button id="btnRestart">↺ 1枚目から（記録は残る）</button>
   </div>
   </div>
 
@@ -465,6 +474,7 @@
       <button id="spellHintBtn">💡 最初の1文字</button>
       <button id="spellShowBtn">👀 答えを見る</button>
     </div>
+    <button class="undo-btn" type="button" onclick="undoOp()" disabled>↩ 1つ前の操作を取り消す</button>
     <div class="step-row">
       <button id="spellPrevBtn">◀ 前の単語へ</button>
       <button id="spellSkipBtn">飛ばす ▶</button>
@@ -510,6 +520,7 @@
       </div>
     </div>
     <div id="choiceResult" class="choice-result" style="display:none;"></div>
+    <button class="undo-btn" type="button" onclick="undoOp()" disabled>↩ 1つ前の操作を取り消す</button>
   </div>
 </div>
 
@@ -533,6 +544,7 @@
 
 <!-- 学習履歴タブ -->
 <div id="tabHistory" class="screen">
+  <div class="stat-card" id="undoBox" style="display:none;"><div id="undoInfo" style="font-size:0.85rem;line-height:1.7;"></div><button class="pr-go" style="margin:8px 0 0;" onclick="undoReset()">↩ 元に戻す</button></div>
   <div id="gradeCard"></div>
   <div class="stat-card" id="weeklyReportCard" style="background:linear-gradient(135deg,#1b6e3c,#0f4d29);color:#fff;padding:18px;">
     <div style="font-size:0.95rem;font-weight:bold;margin-bottom:10px;">📊 今週の学習報告</div>
@@ -556,7 +568,7 @@
     <div class="stat-num" id="statMode" style="font-size:1rem;">カード学習 0回 ／ 文字並べ式 0回 ／ 4択 0回</div>
     <div class="small">学習方法の内訳（これまでの合計）</div>
   </div>
-  <button class="reset-btn" id="btnReset">学習履歴をリセットする</button>
+  <button class="reset-btn" id="btnReset">🗑 記録をリセットする（範囲をえらべます）</button>
 </div>
 
 <!-- プリントタブ -->
@@ -599,6 +611,22 @@
   <div class="ov-panel">
     <div class="ov-head"><h2>📖 学習のあと</h2><button class="ov-close" onclick="closeDetail()">閉じる</button></div>
     <div id="detailBody"></div>
+  </div>
+</div>
+
+<div class="ov" id="resetOverlay" onclick="if(event.target===this)closeReset()">
+  <div class="ov-panel">
+    <div class="ov-head"><h2>🗑 記録のリセット</h2><button class="ov-close" onclick="closeReset()">閉じる</button></div>
+    <h3>① どの単語の記録？</h3>
+    <select id="rsScope" class="rs-in" onchange="resetPreview()"></select>
+    <div id="rsRange" class="pr-range" style="display:none;">No. <input type="number" inputmode="numeric" id="rsFrom" oninput="resetPreview()"> 〜 <input type="number" inputmode="numeric" id="rsTo" oninput="resetPreview()"></div>
+    <h3>② 何を消す？</h3>
+    <label class="rs-ck"><input type="checkbox" id="rsStat" checked onchange="resetPreview()"><span>○✕の記録<small>わかった・わからない、苦手、4択やつづりの結果</small></span></label>
+    <label class="rs-ck"><input type="checkbox" id="rsNote" onchange="resetPreview()"><span>メモとテストの記録<small>ふり返りメモ、⭕❌をつけたテストの記録</small></span></label>
+    <label class="rs-ck"><input type="checkbox" id="rsExp" onchange="resetPreview()"><span>💬自分の言葉で説明の記録</span></label>
+    <div class="dt-note" id="rsPrev"></div>
+    <button class="pr-go rs-go" id="rsGo" onclick="doReset()">えらんだ記録を消す</button>
+    <p class="small">単語・名前・設定は消えません。消したあとも、次にリセットするまでは「元に戻す」で戻せます。</p>
   </div>
 </div>
 
@@ -660,6 +688,11 @@
         <li>①②の印がない単語は、書いてある意味のどれか1つが言えたら「わかった」</li>
         <li>迷ったら「わからない」で大丈夫。もう一度出てくるので、そのほうが覚えられます。4択も、はじめに書いてある意味（①）で出ます</li>
       </ul>
+      <h3>「取り消す」と「リセット」のちがい</h3>
+      <ul>
+        <li><b>↩ 取り消す</b>（学習中のボタン）：1つ前の操作をなかったことにします。まちがえて押した「わかった」「わからない」、4択の答え、シャッフル、「1枚目から」、セットの切り替えなどが、記録ごと元にもどります。くり返し押すと、さらに前へもどれます（アプリを開き直すと、それより前にはもどれません）</li>
+        <li><b>🗑 記録をリセットする</b>（「📋成績」タブのいちばん下）：これまでの学習の記録を、範囲と種類をえらんで消します</li>
+      </ul>
       <h3>便利なボタン（どの学び方にもあります）</h3>
       <ul>
         <li><b>◀ 前の単語へ</b>：1つ戻ります。押しまちがえた答えは取り消されるので、もう一度答え直せます</li>
@@ -691,8 +724,9 @@
       <ul>
         <li>LINEで開いたときは「…」→「Safariで開く」（Androidは「デフォルトのブラウザで開く」）。<b>LINEの中とSafariでは記録が別々</b>になります。いつも同じほうで開きましょう</li>
         <li>発音がカタカナ読みになるとき：iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で English の声をダウンロード</li>
-        <li>タイトルの横の黄色い印が版（いまは「build v6」）です。古い画面のままのときは、アドレスの最後に ?v=6 をつけて開き直してください</li>
-        <li>「学習履歴をリセット」を押すと、この教材のすべての記録が消えます（単語は消えません）</li>
+        <li>タイトルの横の黄色い印が版（いまは「build v8」）です。古い画面のままのときは、アドレスの最後に ?v=8 をつけて開き直してください</li>
+        <li>記録を消したいときは「📋成績」タブのいちばん下「🗑 記録をリセットする」。セットごと・番号・全部から範囲を、○✕・メモ・説明から種類をえらべます。まちがえて消しても「元に戻す」で戻せます</li>
+        <li>カードの下の「↺ 1枚目から」は、カードをはじめから出し直すだけです。記録は消えません</li>
       </ul>
     </div>
   </div>
@@ -714,7 +748,7 @@ const NO_MIN = ALL_WORDS[0].no, NO_MAX = ALL_WORDS[ALL_WORDS.length - 1].no;
 function localDay(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ===== 追加分（LEAP v1.1 のしくみ）：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'build v6';
+const BUILD = 'build v8';
 const K_HIST = 'target1200_hist';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'target1200_note';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'target1200_prog';   // 途中再開
@@ -981,6 +1015,7 @@ function saveMemo(){
   document.getElementById('memoSaved').textContent = '保存しました'; renderSearch();
 }
 function practiceWord(no){
+  opBegin('この単語だけ練習');
   closeDetail();
   hideResume();
   practiceMode = true;
@@ -1050,7 +1085,7 @@ function renderGrade(){
   const g = gradeData(), ms = progress.modeStats || {}, m = k => { const x = ms[k] || {right:0,wrong:0}; return rate(x.right, x.wrong); };
   const rounds = (progress.choiceRounds || []).slice(-5).reverse();
   document.getElementById('gradeCard').innerHTML = '<div class="stat-card gc"><h2>📋 成績カード</h2><div class="gc-sub">ターゲット1200　' + esc(store.get(K_NAME,'') || '（名前未入力）') + '　' + fmtTime(Date.now()) + ' 現在</div>' +
-    '<div class="gc-k"><div>きょう<b>' + g.today + '回</b>（⭕' + g.todayOk + '）</div><div>これまで<b>' + (g.right+g.wrong) + '回</b>のべ</div><div>正答率<b>' + rate(g.right,g.wrong) + '</b>全体</div></div>' +
+    '<div class="gc-k"><div>きょう<b>' + g.today + '回</b>（⭕' + g.todayOk + '）</div><div>これまで<b>' + Math.max(progress.totalSessions || 0, g.right + g.wrong) + '回</b>のべ</div><div>正答率<b>' + rate(g.right,g.wrong) + '</b>全体</div></div>' +
     '<div class="gc-k" style="margin-top:6px;"><div>4択<b>' + m('choice') + '</b>テストの正解</div><div>文字並べ<b>' + m('spell') + '</b>つづりの正解</div><div>カード<b>' + m('card') + '</b>自己採点</div></div>' +
     '<h3>📅 この7日間（答えた回数）</h3><div class="gc-d">' + g.days.map(d => '<div><i class="' + (d.n?'on':'') + '">' + (d.n||'−') + '</i>' + d.k + '</div>').join('') + '</div>' +
     '<h3>📊 セットごとの進み具合（1回でも正解した語）</h3>' + g.sets.map(x => '<div class="gc-s"><span>セット' + x.k + '</span><u><s style="width:' + (x.ok/x.n*100) + '%"></s></u><span>' + x.ok + '/' + x.n + '語・' + rate(x.r,x.w) + '</span></div>').join('') +
@@ -1279,7 +1314,7 @@ function renderCard(){
     cardNo.textContent = '完了!';
     cardWord.textContent = 'お疲れさまでした 🎉';
     cardMeaning.innerHTML = '';
-    cardHint.textContent = practiceMode ? '「学習のあと」から別の単語も練習できます' : '「最初から」でもう一周できます';
+    cardHint.textContent = practiceMode ? '「学習のあと」から別の単語も練習できます' : '「1枚目から」でもう一周できます';
     controls.style.visibility = 'hidden';
     cardEl.classList.remove('flipped');
     updateProgressBar(); updateCardStepBtns();
@@ -1343,7 +1378,7 @@ cardEl.addEventListener('touchend', e => {
   swipeStart = null;
   if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5){
     swipeMoved = true;
-    if(flipped && idx < order.length) answer(dx > 0);
+    if(flipped && idx < order.length){ opBegin((dx > 0 ? 'わかった' : 'わからない') + '（' + dataByNo(order[idx]).w + '）'); answer(dx > 0); }
     setTimeout(() => { swipeMoved = false; }, 400);
   }
 });
@@ -1718,16 +1753,78 @@ function renderHistory(){
   renderGrade();
 }
 
-document.getElementById('btnReset').addEventListener('click', () => {
-  if(confirm('学習履歴・苦手ランキング・学習のあと・学校テストの記録・ふり返りメモ・💬説明の記録・途中の続きを、すべて消します。元に戻せません。よろしいですか？')){
-    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
-    histStats = {}; noteStats = {}; expStats = {}; store.del(K_EXP); store.set(K_HIST, histStats); store.set(K_NOTE, noteStats); clearProg();
-    progress = loadProgress();
-    renderHistory();
-    renderRank();
-    alert('リセットしました');
+/* ===== 記録のリセット（範囲と種類をえらぶ・1回分は元に戻せる） ===== */
+const K_BAK = K_PROG + '_undo';
+document.getElementById('btnReset').addEventListener('click', openReset);
+function openReset(){
+  const s = document.getElementById('rsScope'); let h = '';
+  if(currentSet) h += '<option value="s' + currentSet + '">いま学習中のセット' + currentSet + '</option>';
+  Object.keys(SETS).forEach(k => { if(Number(k) !== currentSet) h += '<option value="s' + k + '">セット' + k + '（' + SETS[k][0].no + '〜' + SETS[k][SETS[k].length-1].no + '）</option>'; });
+  h += '<option value="range">番号で指定する</option><option value="all">全部（' + ALL_WORDS.length + '語）</option>';
+  s.innerHTML = h;
+  document.getElementById('rsFrom').value = currentSet ? SETS[currentSet][0].no : rangeFrom;
+  document.getElementById('rsTo').value = currentSet ? SETS[currentSet][SETS[currentSet].length-1].no : rangeTo;
+  document.getElementById('rsStat').checked = true; document.getElementById('rsNote').checked = false; document.getElementById('rsExp').checked = false;
+  resetPreview(); document.getElementById('resetOverlay').classList.add('show');
+}
+function closeReset(){ document.getElementById('resetOverlay').classList.remove('show'); }
+function resetTarget(){
+  const v = document.getElementById('rsScope').value;
+  if(v === 'all') return { all:true, label:'全部', nos:Object.keys(BY_NO).map(Number) };
+  if(v === 'range'){
+    let a = Number(document.getElementById('rsFrom').value), b = Number(document.getElementById('rsTo').value); if(a > b){ const x = a; a = b; b = x; }
+    return { label:'No.' + a + '〜' + b, nos:ALL_WORDS.filter(d => d.no >= a && d.no <= b).map(d => d.no) };
   }
-});
+  return { label:'セット' + v.slice(1), set:Number(v.slice(1)), nos:SETS[v.slice(1)].map(d => d.no) };
+}
+function resetPlan(){
+  const T = resetTarget(), on = id => document.getElementById(id).checked, L = [];
+  const ns = T.nos.filter(no => (progress.stats[no] && (progress.stats[no].right || progress.stats[no].wrong)) || histStats[no]).length;
+  const nn = T.nos.filter(no => noteStats[no]).length, ne = T.nos.filter(no => expStats[no]).length;
+  if(on('rsStat')) L.push('○✕の記録 ' + ns + '語分'); if(on('rsNote')) L.push('メモとテストの記録 ' + nn + '語分'); if(on('rsExp')) L.push('説明の記録 ' + ne + '語分');
+  const any = (on('rsStat') && (ns || (T.all && progress.totalSessions > 0))) || (on('rsNote') && nn) || (on('rsExp') && ne);
+  return { T, L, any:!!any, stat:on('rsStat'), note:on('rsNote'), exp:on('rsExp') };
+}
+function resetPreview(){
+  document.getElementById('rsRange').style.display = document.getElementById('rsScope').value === 'range' ? '' : 'none';
+  const P = resetPlan();
+  document.getElementById('rsPrev').innerHTML = !P.L.length ? '②で、消すものをえらんでください。' : !P.any ? '<b>' + P.T.label + '</b>には、消す記録がありません。' :
+    '<b>' + P.T.label + '</b>の、' + P.L.join('・') + 'を消します。' + (P.stat ? (P.T.all ? '学習した日と回数も消えます。' : 'ほかの単語の記録と、学習した日・回数は残ります。') : '');
+  document.getElementById('rsGo').disabled = !P.any;
+}
+function doReset(){
+  const P = resetPlan(); if(!P.any) return;
+  const kinds = P.L.join('・');
+  // 先に控えを取る。取れなかったときは、戻せないことを伝える
+  let saved = false;
+  try{ localStorage.removeItem(K_BAK); localStorage.setItem(K_BAK, JSON.stringify({ t:Date.now(), label:P.T.label + '：' + kinds, p:progress, h:histStats, n:noteStats, e:expStats })); saved = true; }catch(e){}
+  if(!confirm(P.T.label + 'の、' + kinds + 'を消します。' + (saved ? 'あとから「元に戻す」で戻せます。' : '\n\n※保存場所がいっぱいのため、今回は元に戻せません。') + '\nよろしいですか？')){ store.del(K_BAK); renderUndo(); return; }
+  if(P.stat){
+    if(P.T.all){ store.del(STORAGE_KEY); progress = loadProgress(); histStats = {}; }
+    else {
+      P.T.nos.forEach(no => { delete progress.stats[no]; delete histStats[no]; Object.values(progress.dailyStats || {}).forEach(d => { if(d.words) delete d.words[no]; if(d.choiceLast) delete d.choiceLast[no]; }); });
+      if(P.T.set) progress.choiceRounds = (progress.choiceRounds || []).filter(r => r.name !== 'セット' + P.T.set);
+    }
+    saveProgress(); store.set(K_HIST, histStats);
+  }
+  if(P.note){ P.T.nos.forEach(no => delete noteStats[no]); store.set(K_NOTE, noteStats); }
+  if(P.exp){ P.T.nos.forEach(no => delete expStats[no]); store.set(K_EXP, expStats); }
+  reloadTo();
+}
+function undoReset(){
+  const b = store.get(K_BAK, null); if(!b) return;
+  if(!confirm('リセットする前（' + fmtTime(b.t) + '）の記録に戻します。リセットのあとに学習した分は消えます。よろしいですか？')) return;
+  progress = b.p; histStats = b.h; noteStats = b.n; expStats = b.e;
+  saveProgress(); store.set(K_HIST, histStats); store.set(K_NOTE, noteStats); store.set(K_EXP, expStats); store.del(K_BAK);
+  reloadTo();
+}
+// 途中の続きを消し、成績の画面から開き直す
+function reloadTo(){ practiceMode = true; clearProg(); try{ sessionStorage.setItem('openHistory', '1'); }catch(e){} location.reload(); }
+function renderUndo(){
+  const b = store.get(K_BAK, null), el = document.getElementById('undoBox');
+  el.style.display = b ? '' : 'none';
+  if(b) document.getElementById('undoInfo').textContent = fmtTime(b.t) + ' にリセットしました（' + b.label + '）。まちがえて消したときは、元に戻せます。';
+}
 
 renderCard();
 
@@ -2707,8 +2804,157 @@ function makePrint(){
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
   const a = document.getElementById('printArea'); a.classList.toggle('show', b.dataset.tab === 'print' && a.innerHTML !== '');
 }));
+/* ===== 重なる画面：開いている間は後ろの画面を止める。▲▼ボタンでも読み進められる ===== */
+let lockY = null;
+const realScrollTo = window.scrollTo.bind(window);
+window.scrollTo = function(a, b){ if(lockY !== null){ lockY = typeof a === 'object' ? (a.top || 0) : (b || 0); return; } realScrollTo(a, b); };
+function syncOverlay(){
+  const open = document.querySelector('.ov.show');
+  if(open && lockY === null){
+    lockY = window.scrollY;
+    document.body.style.cssText += ';position:fixed;left:0;right:0;width:100%;top:' + (-lockY) + 'px;';
+  } else if(!open && lockY !== null){
+    ['position','left','right','width','top'].forEach(k => document.body.style.removeProperty(k));
+    const y = lockY; lockY = null; realScrollTo(0, y);
+  }
+  document.querySelectorAll('.ov.show .ov-panel').forEach(updateMore);
+}
+function updateMore(p){
+  const m = p.querySelector('.ov-more'); if(!m) return;
+  m.classList.toggle('show', p.scrollHeight > p.clientHeight + 8);
+  m.children[0].disabled = p.scrollTop < 5;
+  m.children[1].disabled = p.scrollTop + p.clientHeight > p.scrollHeight - 5;
+}
+document.querySelectorAll('.ov').forEach(o => {
+  const p = o.querySelector('.ov-panel'), m = document.createElement('div');
+  m.className = 'ov-more'; m.innerHTML = '<button type="button">▲ 上へ</button><button type="button">▼ 下へ</button>';
+  p.appendChild(m);
+  [-1, 1].forEach((k, i) => m.children[i].addEventListener('click', () => { p.scrollTop += k * p.clientHeight * 0.7; updateMore(p); }));
+  p.addEventListener('scroll', () => updateMore(p), { passive:true });
+  new MutationObserver(() => { if(o.classList.contains('show')) p.scrollTop = 0; syncOverlay(); }).observe(o, { attributes:true, attributeFilter:['class'] });
+  new MutationObserver(() => updateMore(p)).observe(p, { childList:true, subtree:true });
+});
+window.addEventListener('resize', () => syncOverlay());
+
+/* ===== ↩ 1つ前の操作を取り消す ===== */
+let opStack = [], opBusy = false;
+const OP_LABEL = [
+  ['#btnYes', () => 'わかった（' + opWord('card') + '）'], ['#btnNo', () => 'わからない（' + opWord('card') + '）'],
+  ['#cardPrevBtn', '前の単語へ'], ['#cardSkipBtn', '飛ばす'], ['#cardRetryWrongBtn', '✕だけもう一度'], ['#btnShuffle', 'シャッフル'], ['#btnRestart', '1枚目から'],
+  ['#reviewToggleBtn', '苦手単語だけ復習の切り替え'], ['.set-btn', 'セットの切り替え'], ['#rangeApplyBtn', '番号の範囲の変更'], ['#skipDup', '重なる語を飛ばす設定'],
+  ['#modeCardBtn', 'カード学習への切り替え'], ['#modeSpellBtn', '文字並べへの切り替え'], ['#modeChoiceBtn', '4択への切り替え'],
+  ['.sub-mode-btn', '文字並べの種類の変更'], ['.dir-btn', '出題の向きの変更'], ['.choice-len-btn', '問題数の変更'],
+  ['#spellCheckBtn', () => '判定（' + opWord('spell') + '）'], ['#spellShowBtn', () => '答えを見る（' + opWord('spell') + '）'], ['#spellClearBtn', 'クリア'],
+  ['#spellPrevBtn', '前の単語へ'], ['#spellSkipBtn', '飛ばす'], ['#spellShuffleBtn', 'シャッフル'],
+  ['.choice-opt', () => '4択の答え（' + opWord('choice') + '）'], ['#choiceDunnoBtn', () => 'わからない（' + opWord('choice') + '）'],
+  ['#choicePrevBtn', '前の問題へ'], ['#choiceSkipBtn', '飛ばす'], ['#choiceRestartBtn', '新しく出題'], ['#choiceAgainBtn', '新しく出題'], ['#choiceRetryWrongBtn', '間違えた語だけもう一度'],
+  ['#resumeBox .go', '続きから再開']
+];
+function opWord(m){
+  const no = m === 'card' ? order[idx] : m === 'spell' ? spellOrder[spellIdx] : choiceOrder[choiceIdx];
+  // 「日本語 → 英語」や文字並べでは、答えの英語をまだ見せない
+  if(!BY_NO[no]) return ''; return m === 'spell' || OPT.dir === 'je' ? 'No.' + no : BY_NO[no].w;
+}
+// いまの状態を丸ごと控える（記録は、関係する単語とその日の分だけ）
+function opState(){
+  const nos = [order[idx], order[idx-1], spellOrder[spellIdx], spellOrder[spellIdx-1], choiceOrder[choiceIdx], choiceOrder[choiceIdx-1]].filter((x, i, a) => x && a.indexOf(x) === i);
+  const day = localDay(), D = (progress.dailyStats || {})[day], J = x => x === undefined ? undefined : JSON.stringify(x);
+  const letters = spellLetters.map(x => ({ ...x }));
+  return {
+    set:currentSet, part:currentPart, from:rangeFrom, to:rangeTo, data:DATA, skip:skipDupNow(), mode:currentModeName(), review:reviewMode, practice:practiceMode, dir:OPT.dir,
+    order, idx, flipped, cr:{ ord:cardRound.ord, res:{ ...cardRound.res }, snaps:{ ...cardRound.snaps } },
+    so:spellOrder, si:spellIdx, sub:spellSubMode, sc:spellChecked, sr:{ ord:spellRound.ord, snaps:{ ...spellRound.snaps } }, letters, ans:spellAnswer.map(a => a ? letters.find(x => x.id === a.id) || null : null), val:spellTypeInput.value,
+    ca:choiceActive, co:choiceOrder, ci:choiceIdx, cans:choiceAnswered, cs:choiceScore, cok:choiceRight, cw:choiceWrongNos.slice(), csn:{ ...choiceSnaps }, csk:new Set(choiceSkipped), cname:choiceRoundName, clen:choiceLen,
+    prog:store.get(K_PROG, null), rbox:document.getElementById('resumeBox').style.display,
+    rec:{ day, had:!!D, hasD:!!progress.dailyStats, d:D && J({ right:D.right, wrong:D.wrong, modes:D.modes, hasCl:!!D.choiceLast }), ms:J(progress.modeStats), tot:progress.totalSessions, last:progress.lastDate, rounds:(progress.choiceRounds || []).slice(), hasR:!!progress.choiceRounds,
+      w:nos.map(no => ({ no, s:J(progress.stats[no]), h:J(histStats[no]), word:!!(D && D.words && D.words[no]), cl:D && D.choiceLast ? D.choiceLast[no] : undefined })) }
+  };
+}
+function setSkipDup(){}
+function skipDupNow(){ return typeof skipDup === 'undefined' ? null : skipDup; }
+function opChanged(a){
+  return a.order !== order || a.idx !== idx || a.so !== spellOrder || a.si !== spellIdx || a.co !== choiceOrder || a.ci !== choiceIdx || a.cans !== choiceAnswered || a.sc !== spellChecked ||
+    a.mode !== currentModeName() || a.set !== currentSet || a.data !== DATA || a.review !== reviewMode || a.dir !== OPT.dir || a.sub !== spellSubMode || a.clen !== choiceLen || a.skip !== skipDupNow() ||
+    a.rec.tot !== progress.totalSessions || a.val !== spellTypeInput.value || a.ans.map(x => x ? x.id : '-').join() !== spellAnswer.map(x => x ? x.id : '-').join();
+}
+function opBegin(label){
+  if(opBusy) return;            // 1つの操作の中で続けて動くものは、まとめて1つと数える
+  opBusy = true;
+  const s = opState(); s.label = label;
+  setTimeout(() => { opBusy = false; if(opChanged(s)){ opStack.push(s); if(opStack.length > 100) opStack.shift(); } renderUndoBtn(); }, 0);
+}
+document.getElementById('tabStudy').addEventListener('click', e => {
+  for(const [q, l] of OP_LABEL){ const b = e.target.closest(q); if(b){ if(!b.disabled) opBegin(typeof l === 'function' ? l() : l); return; } }
+}, true);
+function renderUndoBtn(){
+  const n = opStack.length;
+  document.querySelectorAll('.undo-btn').forEach(b => { b.disabled = !n; b.textContent = n ? '↩ 取り消す：' + opStack[n-1].label : '↩ 1つ前の操作を取り消す'; });
+}
+function undoOp(){
+  const s = opStack.pop(); if(!s) return;
+  stopChoiceTimers();
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  // 記録をもどす
+  const r = s.rec, P = x => x === undefined ? undefined : JSON.parse(x);
+  if(!r.had){ if(progress.dailyStats){ delete progress.dailyStats[r.day]; if(!r.hasD) delete progress.dailyStats; } }
+  else {
+    const D = progress.dailyStats[r.day] || (progress.dailyStats[r.day] = { words:{} }), o = P(r.d);
+    D.right = o.right; D.wrong = o.wrong; D.modes = o.modes;
+    r.w.forEach(w => {
+      if(D.words){ if(w.word) D.words[w.no] = true; else delete D.words[w.no]; }
+      if(D.choiceLast){ if(w.cl === undefined) delete D.choiceLast[w.no]; else D.choiceLast[w.no] = w.cl; }
+    });
+    if(!o.hasCl) delete D.choiceLast;
+  }
+  r.w.forEach(w => {
+    if(w.s === undefined) delete progress.stats[w.no]; else progress.stats[w.no] = P(w.s);
+    if(w.h === undefined) delete histStats[w.no]; else histStats[w.no] = P(w.h);
+  });
+  if(r.ms !== undefined) progress.modeStats = P(r.ms);
+  progress.totalSessions = r.tot; progress.lastDate = r.last;
+  const putRounds = () => { if(r.hasR) progress.choiceRounds = r.rounds.slice(); else delete progress.choiceRounds; };
+  putRounds();
+  // 画面の状態をもどす
+  currentSet = s.set; currentPart = s.part; rangeFrom = s.from; rangeTo = s.to; DATA = s.data; practiceMode = s.practice;
+  try{ localStorage.setItem(RANGE_KEY, JSON.stringify({ from:rangeFrom, to:rangeTo })); }catch(e){}
+  if(s.skip !== null && s.skip !== skipDupNow()) setSkipDup(s.skip);
+  setDir(s.dir); setReviewUI(s.review);
+  order = s.order; idx = s.idx; cardRound = s.cr;
+  spellOrder = s.so; spellIdx = s.si; spellRound = s.sr; spellSubMode = s.sub;
+  choiceActive = s.ca; choiceOrder = s.co; choiceIdx = s.ci; choiceScore = s.cs; choiceRight = s.cok; choiceWrongNos = s.cw; choiceSnaps = s.csn; choiceSkipped = s.csk; choiceRoundName = s.cname;
+  if(choiceLen !== s.clen){ choiceLen = s.clen; updateLenButtons(); saveChoiceSettings(); }
+  [[modeCardBtn, 'card'], [modeSpellBtn, 'spell'], [modeChoiceBtn, 'choice']].forEach(([b, m]) => b.classList.toggle('active', s.mode === m));
+  [[subBasicBtn, 'basic'], [subChallengeBtn, 'challenge'], [subTypeBtn, 'type']].forEach(([b, m]) => b.classList.toggle('active', s.sub === m));
+  cardView.style.display = s.mode === 'card' ? '' : 'none'; spellView.style.display = s.mode === 'spell' ? '' : 'none'; choiceView.style.display = s.mode === 'choice' ? '' : 'none';
+  spellSubToggle.style.display = s.mode === 'spell' ? 'flex' : 'none'; document.getElementById('dirRow').style.display = s.mode === 'spell' ? 'none' : '';
+  renderCard();
+  if(s.flipped && s.mode === 'card' && idx < order.length){   // 意味を見たところにもどし、すぐ答え直せるようにする
+    flipped = true; cardEl.classList.add('flipped'); controls.style.visibility = 'visible';
+    document.getElementById('okRule').innerHTML = OPT.dir !== 'je' ? okRuleText(dataByNo(order[idx]).m) : '';
+  }
+  if(s.sc && s.si < s.so.length) spellIdx++;                  // もう答えた単語なら、次の単語から
+  renderSpell();
+  if(!s.sc && s.si < s.so.length){
+    if(spellSubMode === 'type') spellTypeInput.value = s.val;
+    else { spellLetters = s.letters; spellAnswer = s.ans; renderSpellSlots(spellAnswer.length); renderSpellTray(); }
+  }
+  if(s.ca){
+    const done = s.ci >= s.co.length;
+    if(s.cans && !done) choiceIdx++;
+    renderChoice();
+    if(done){ putRounds(); }
+    updateProgressBar();
+  }
+  saveProgress(); store.set(K_HIST, histStats);
+  if(s.prog) store.set(K_PROG, s.prog); else clearProg();
+  document.getElementById('resumeBox').style.display = s.rbox;
+  renderSetSelector(); renderUndoBtn();
+}
+
 renderSetSelector();
 renderResume();
+renderUndo();
+try{ if(sessionStorage.getItem('openHistory')){ sessionStorage.removeItem('openHistory'); document.querySelector('.tab-btn[data-tab="history"]').click(); window.scrollTo(0, 0); } }catch(e){}
 renderCard();
 </script>
 </body>
