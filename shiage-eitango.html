@@ -304,8 +304,8 @@
   .ov.show{display:flex;}
   .ov-panel{background:#fff;width:100%;max-width:520px;max-height:88vh;max-height:84dvh;border-radius:16px 16px 0 0;padding:0 18px calc(76px + env(safe-area-inset-bottom));overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;}
   .ov-head{position:sticky;top:0;background:#fff;z-index:3;padding:14px 0 8px;}
-  .ov-more{position:sticky;bottom:10px;display:none;gap:8px;justify-content:flex-end;z-index:3;height:0;pointer-events:none;} .ov-more.show{display:flex;}
-  .ov-more button{pointer-events:auto;transform:translateY(-44px);height:44px;border:none;border-radius:999px;background:var(--green-dark);color:#fff;font-weight:bold;font-size:0.85rem;padding:0 16px;box-shadow:0 2px 8px rgba(0,0,0,0.3);} .ov-more button:disabled{opacity:0.35;}
+  .ov-panel{padding-bottom:0;} .ov-panel:after{content:'';display:block;height:calc(8px + env(safe-area-inset-bottom));} .ov-more{position:sticky;bottom:0;display:none;gap:10px;z-index:3;background:#fff;border-top:1px solid #d5ddd8;margin:14px -18px 0;padding:9px 18px calc(9px + env(safe-area-inset-bottom));} .ov-more.show{display:flex;}
+  .ov-more button{flex:1;height:44px;border:none;border-radius:999px;background:var(--green-dark);color:#fff;font-weight:bold;font-size:0.85rem;padding:0 16px;} .ov-more button:disabled{opacity:0.35;}
   .ov-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
   .ov-head h2{font-size:1rem;margin:0;color:var(--green-dark);}
   .ov-close{background:#eee;border:none;border-radius:8px;padding:6px 12px;font-size:0.85rem;}
@@ -334,7 +334,7 @@
   #repQR{text-align:center;margin-top:10px;} #repQR svg{width:240px;height:240px;}
   .report-open-btn{margin-top:12px;width:100%;padding:10px;border:none;border-radius:8px;background:#ffb703;color:#5c3d00;font-size:0.9rem;font-weight:bold;}
   .help-body{font-size:0.88rem;line-height:1.75;}
-  .help-body li{margin-bottom:4px;}
+  .help-body li{margin-bottom:8px;} .help-body ul{padding-left:1.3em;} .hb{margin:8px 0;} .hb button{display:block;width:100%;min-height:46px;margin-bottom:8px;border:2px solid var(--green);border-radius:12px;background:var(--green);color:#fff;font-weight:bold;font-size:0.92rem;} .hb button.s{background:#fff;color:var(--green);}
   .rs-in{width:100%;font-size:1rem;padding:10px;border:1px solid var(--green);border-radius:8px;background:#fff;color:#222;}
   .rs-ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:0.95rem;} .rs-ck input{width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;} .rs-ck small{display:block;color:#777;font-size:0.78rem;line-height:1.5;}
   .pr-go.rs-go{background:#c92a2a;margin-top:12px;} .pr-go.rs-go:disabled{opacity:0.35;}
@@ -365,13 +365,13 @@
   .gc h3{font-size:0.85rem;color:var(--green-dark);margin:14px 0 6px;}
   .gc-k{display:flex;gap:6px;} .gc-k div{flex:1;background:var(--green-light);border-radius:8px;text-align:center;font-size:0.72rem;padding:7px 2px;} .gc-k b{display:block;font-size:1.15rem;color:var(--green-dark);}
   .gc-d{display:flex;gap:4px;} .gc-d div{flex:1;text-align:center;font-size:0.68rem;color:#666;} .gc-d i{display:block;font-style:normal;font-weight:bold;font-size:0.85rem;border-radius:6px;padding:7px 0;background:#f1f3f5;color:var(--green);} .gc-d i.on{background:#cdeedb;}
-  .gc-s{display:flex;align-items:center;gap:6px;font-size:0.76rem;margin:5px 0;} .gc-s span:first-child{width:52px;} .gc-s u{flex:1;height:9px;background:#e3e8e5;border-radius:5px;overflow:hidden;text-decoration:none;} .gc-s u s{display:block;height:100%;background:var(--ok);} .gc-s span:last-child{width:112px;text-align:right;color:#555;}
+  .gc-s{display:flex;align-items:center;gap:6px;font-size:0.76rem;margin:5px 0;} .gc-s span:first-child{width:62px;white-space:nowrap;} .gc-s u{flex:1;height:9px;background:#e3e8e5;border-radius:5px;overflow:hidden;text-decoration:none;} .gc-s u s{display:block;height:100%;background:var(--ok);} .gc-s span:last-child{width:112px;text-align:right;color:#555;}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>しあげ英単語<span class="ver-badge">build v2</span></h1>
+  <h1>しあげ英単語<span class="ver-badge">build v4</span></h1>
   <div class="build">英検準2級プラスに向けて・689語（全18セット）</div>
 </header>
 <div class="inapp-warn" id="inappWarn">⚠️ いま LINE などのアプリの中で開いています。ここでは記録が残らないことがあります。<br><b>Safari（iPhone）か Chrome（Android）で開き直してください。</b>LINE なら「︙」や共有のボタンから「ブラウザで開く」を選びます。</div>
@@ -415,7 +415,7 @@
   </div>
 
   <div id="voiceWarning" style="display:none;background:#fff3cd;border:1px solid #f0c36d;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.8rem;color:#7a5b00;line-height:1.5;">
-    ⚠️ 英語の音声が見つかりません。発音がカタカナ読みになる場合は、iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で<strong>English</strong>の声をダウンロードしてください。
+    ⚠️ あなたのスマホに、英語の声が見つかりません。🔊を押しても、<strong>スマホの音声が</strong>英単語をカタカナのように読むことがあります。直し方は「❓使い方」のいちばん下「うまく動かないとき」にあります。
   </div>
 
   <div class="opt-row" id="dirRow">
@@ -546,6 +546,7 @@
 <!-- 学習履歴タブ -->
 <div id="tabHistory" class="screen">
   <div class="stat-card" id="undoBox" style="display:none;"><div id="undoInfo" style="font-size:0.85rem;line-height:1.7;"></div><button class="pr-go" style="margin:8px 0 0;" onclick="undoReset()">↩ 元に戻す</button></div>
+  <button class="report-open-btn" id="repTop" style="display:block;width:100%;margin:0 0 12px;min-height:52px;font-size:1rem;" onclick="openReport()">📋 先生に報告する（LINE・QR）</button>
   <div id="gradeCard"></div>
   <div class="stat-card" id="weeklyReportCard" style="background:linear-gradient(135deg,#1b6e3c,#0f4d29);color:#fff;padding:18px;">
     <div style="font-size:0.95rem;font-weight:bold;margin-bottom:10px;">📊 今週の学習報告</div>
@@ -713,7 +714,7 @@
         <li><b>学校の小テストが返ってきたら</b>、間違えた単語を検索して「❌テストで間違えた」を押し、✏️ふり返りメモ（なぜ間違えたか）を書きましょう</li>
       </ul>
       <h3>📋 先生に報告</h3>
-      「📋成績」タブのいちばん上が<b>「成績カード」</b>です。塾で先生に見せてください。送るときは、その下の「先生に報告」から。LINEで先生に送る／👪おうちの人に送る（先生に転送してもらう）／📱QRコードを塾で先生に読み取ってもらう、のどれかで送ってください。送る前に全文を見られます。
+      「📋成績」タブを開くと、<b>いちばん上に「📋 先生に報告する」</b>のボタンがあります。その下が「成績カード」です。塾で先生に見せてもOK。送るときは、このボタンから。LINEで先生に送る／👪おうちの人に送る（先生に転送してもらう）／📱QRコードを塾で先生に読み取ってもらう、のどれかで送ってください。送る前に全文を見られます。
       <h3>💬 自分の言葉で説明</h3>
       カードの下の「💬 この単語を自分の言葉で説明する」から。声に出して説明 → 録音を聞き返す → 意味とくらべる → 言えたものに✔。
       <h3>💡 今日のアドバイス</h3>
@@ -725,8 +726,8 @@
       <h3>うまく動かないとき</h3>
       <ul>
         <li>LINEで開いたときは「…」→「Safariで開く」（Androidは「デフォルトのブラウザで開く」）。<b>LINEの中とSafariでは記録が別々</b>になります。いつも同じほうで開きましょう</li>
-        <li>発音がカタカナ読みになるとき：iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で English の声をダウンロード</li>
-        <li>タイトルの横の黄色い印が版（いまは「build v2」）です。古い画面のままのときは、アドレスの最後に ?v=2 をつけて開き直してください</li>
+        <li>🔊を押したとき、<b>スマホの音声が</b>英単語をカタカナのように読む（例：sort を「ソート」）ときは、<b>あなたのスマホに英語の声が入っていません</b>。アプリの故障ではありません。次のようにして、英語の声を入れてください。<br><b>iPhone・iPad</b>：「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「英語」→ 好きな声をダウンロード<br><b>Android</b>：「設定」の検索で「読み上げ」と入れる →「テキスト読み上げ」→ 音声データのインストール →「英語（アメリカ）」<br><span style="color:#666">（スマホの機種によって、言葉が少しちがうことがあります）</span></li>
+        <li>アプリの画面が古いままのとき（先生に言われた版とちがうとき）は、下の「🔄 新しい画面で開き直す」を押してください。いちばん新しい画面で開き直します。<b>学習の記録は消えません。</b><br>今のあなたの画面は<b>「build v4」</b>です（タイトルの近くの表示と同じ）。<div class="hb"><button type="button" onclick="openNewest()">🔄 新しい画面で開き直す</button><button type="button" class="s" onclick="copyNewest(this)">📋 開き直す用のアドレスをコピー</button></div></li>
         <li>記録を消したいときは「📋成績」タブのいちばん下「🗑 記録をリセットする」。セットごと・番号・全部から範囲を、○✕・メモ・説明から種類をえらべます。まちがえて消しても「元に戻す」で戻せます</li>
         <li>カードの下の「↺ 1枚目から」は、カードをはじめから出し直すだけです。記録は消えません</li>
       </ul>
@@ -751,7 +752,7 @@ const NO_MIN = ALL_WORDS[0].no, NO_MAX = ALL_WORDS[ALL_WORDS.length - 1].no;
 function localDay(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ===== 追加分（LEAP v1.1 のしくみ）：意味の整形・記録・途中再開・検索＋学習のあと・報告・使い方 ===== */
-const BUILD = 'build v2';
+const BUILD = 'build v4';
 const K_HIST = 'shiage_eitango_hist';   // {no:[[時刻, 1/0, 方法, 4択で選んだ番号], ...]} 最大40件
 const K_NOTE = 'shiage_eitango_note';   // {no:{memo:'', sc:[[時刻,1/0],...]}}
 const K_PROG = 'shiage_eitango_prog';   // 途中再開
@@ -1096,7 +1097,7 @@ function renderGrade(){
     (() => { const w = g.sets.filter(x => x.r + x.w >= 10 && x.r / (x.r + x.w) < 0.8).sort((a, b) => a.r/(a.r+a.w) - b.r/(b.r+b.w)).slice(0, 3); return w.length ? '<div style="font-size:0.82rem;margin-top:6px;">🔁 もう一度見たいセット：<b>' + w.map(x => 'セット' + x.k).join('、') + '</b></div>' : ''; })() +
     '<h3>📝 最近の4択テスト</h3>' + (rounds.length ? rounds.map(r => '<div style="font-size:0.82rem;">' + fmtTime(r.t) + '　' + esc(r.name) + '　<b>' + r.right + '／' + r.total + '問</b></div>').join('') : '<div class="small">まだ最後まで解いた回がありません</div>') +
     '<div style="font-size:0.82rem;margin-top:10px;">💬 自分の言葉で説明した単語　<b>' + Object.keys(expStats).length + '語</b></div>' +
-    '<p class="small" style="margin:10px 0 0;">この画面を先生に見せるか、スクリーンショットを送ってもOKです。</p></div>';
+    '<p class="small" style="margin:10px 0 0;">先生に送るときは、いちばん上の「📋 先生に報告する」を押してください。</p></div>';
 }
 function needName(){
   if(store.get(K_NAME, '')) return true;
@@ -1173,6 +1174,13 @@ function showQR(){
   }catch(e){
     box.innerHTML = '<div class="dt-note">QRコードを作れませんでした。LINEで送ってください。</div>';
   }
+}
+function newestUrl(){ const u = new URL(location.href); u.hash = ''; u.searchParams.set('v', Date.now()); return u.href; }
+function openNewest(){ location.replace(newestUrl()); }
+function copyNewest(b){
+  const u = newestUrl(), ok = () => { b.textContent = '✅ コピーしました。アドレスの欄に貼ってください'; };
+  const old = () => { const t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ prompt('このアドレスをコピーしてください', u); } t.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(old); else old();
 }
 function openHelp(){ document.getElementById('helpOverlay').classList.add('show'); }
 function closeHelp(){ document.getElementById('helpOverlay').classList.remove('show'); }
