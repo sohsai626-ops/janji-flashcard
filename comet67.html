@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>英コミュ L6・L7 テスト対策</title>
+<style>
+:root{--g:#1d6b50;--gd:#134a38;--gl:#e4f1eb;--h:#f0a800;--hl:#fff4d6;--ink:#22302a;--mut:#5d6b64;--bg:#f6f7f3;--line:#d8dfd9;--ok:#1f7a3f;--ng:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-size:16px;line-height:1.65;padding-bottom:env(safe-area-inset-bottom)}
+.en{font-family:"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--h);outline-offset:1px}
+header{background:var(--gd);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0;flex:1;line-height:1.35}
+.ver{background:var(--h);color:#2b2100;font-weight:bold;font-size:13px;border-radius:8px;padding:2px 8px}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{flex:1;border:0;background:none;padding:7px 0 6px;font-size:11.5px;color:var(--mut);border-bottom:3px solid transparent;min-height:48px;line-height:1.35;white-space:nowrap}
+nav button b{display:block;font-size:17px;font-weight:normal}
+nav button.on{color:var(--gd);font-weight:bold;border-color:var(--g)}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{font-size:17px;margin:0 0 6px;line-height:1.4}
+.card h3{font-size:15px;margin:14px 0 4px;color:var(--gd)}
+p{margin:6px 0}.mut{color:var(--mut);font-size:13.5px}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:bold;padding:12px;min-height:48px;margin:8px 0 0}
+.btn.sub{background:var(--gl);color:var(--gd)}.btn.hon{background:var(--h);color:#2b2100}.btn.line{background:#06a64b}.btn.red{background:#fff;color:var(--ng);border:2px solid var(--ng)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center}.row>.btn{flex:1}
+.due{background:var(--hl);border-color:#f0cf7a}
+.unit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px;min-height:62px}
+.unit .no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.unit .nm{flex:1;min-width:0;font-weight:bold;line-height:1.35}.unit .nm small{display:block;font-weight:normal;color:var(--mut);font-size:12.5px}
+.unit .ct{flex:none;text-align:right;font-size:14px;font-weight:bold;color:var(--gd);white-space:nowrap}
+.pb{height:5px;background:#e6ebe7;border-radius:3px;margin-top:4px;width:64px}.pb i{display:block;height:5px;border-radius:3px;background:var(--h)}
+.sec{font-size:14px;font-weight:bold;color:var(--gd);margin:16px 2px 6px}
+.ov{position:fixed;inset:0;background:rgba(15,35,27,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.sheet .hd{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);gap:8px}.sheet .hd b{flex:1;font-size:17px;line-height:1.35}
+.sheet .bd{overflow-y:scroll;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px 30px}
+.x{border:0;background:var(--gl);color:var(--gd);border-radius:10px;padding:8px 12px;font-weight:bold;min-height:44px;white-space:nowrap}
+.opt{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0 12px}
+.opt button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;min-height:44px;font-size:14.5px}
+.opt button.on{border-color:var(--g);background:var(--gl);color:var(--gd);font-weight:bold}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}.qh .bar{flex:1;height:8px;background:#e6ebe7;border-radius:4px}.qh .bar i{display:block;height:8px;border-radius:4px;background:var(--g)}
+.tag{display:inline-block;background:var(--gl);color:var(--gd);font-size:12px;border-radius:7px;padding:1px 8px;font-weight:bold;margin:0 4px 4px 0}.tag.h{background:var(--hl);color:#6b4b00}
+.jp{font-size:17px;font-weight:bold;line-height:1.6;margin:4px 0 8px}
+.q{font-size:18.5px;line-height:1.7;margin:4px 0 10px;overflow-wrap:anywhere}
+.bl{display:inline-block;min-width:64px;border-bottom:3px solid var(--h);color:transparent;line-height:1.1}
+u.m{text-decoration:none;border-bottom:3px solid var(--h);font-weight:bold}
+.ch{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;margin:0 0 8px;min-height:50px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.ch.ok{border-color:var(--ok);background:#e6f5ea}.ch.ng{border-color:var(--ng);background:#fdecea}
+.pair{display:flex;gap:10px}.pair .ch{text-align:center;font-size:22px;font-weight:bold;min-height:66px}
+.slots{display:flex;flex-wrap:wrap;gap:8px 7px;align-items:flex-end;margin:8px 0 12px}
+.slot{min-width:58px;text-align:center}.slot small{display:block;font-size:11px;line-height:1.3;color:var(--mut);min-height:14px}
+.slot button{min-width:58px;min-height:44px;border:2px dashed #b9c5bd;border-radius:10px;background:#fbfcfa;padding:6px 9px;font-size:17px}
+.slot button.f{border-style:solid;background:#fff}
+.rS button.f,.rs button.f,.rB button.f{border-color:#2b6cb0;background:#e9f2fb}.rV button.f,.rv button.f,.rH button.f{border-color:#c05621;background:#fdf0e6}.rS small,.rs small{color:#2b6cb0;font-weight:bold}.rV small,.rv small,.rH small{color:#a84312;font-weight:bold}
+.fx{font-size:18px;padding:8px 0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;margin-bottom:8px}
+.pool button{border:2px solid var(--g);background:#fff;border-radius:10px;padding:8px 12px;font-size:17px;min-height:46px;font-weight:bold}.pool button.u{visibility:hidden}
+input.tx,textarea.tx{width:100%;font-size:19px;padding:11px;border:2px solid #9db3a7;border-radius:12px;background:#fff;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
+textarea.tx{min-height:84px;resize:vertical}
+.fb{border-radius:12px;padding:12px;margin:10px 0 0}.fb.ok{background:#e6f5ea;border:2px solid var(--ok)}.fb.ng{background:#fdecea;border:2px solid var(--ng)}.fb.neu{background:var(--gl);border:2px solid var(--g)}
+.fb .t{font-weight:bold;font-size:18px}.ans{font-size:19px;font-weight:bold;margin:4px 0;overflow-wrap:anywhere}
+.lt span{font-family:"Courier New",monospace;font-size:20px;font-weight:bold;padding:0 1px}.lt .r{color:#fff;background:var(--ng);border-radius:3px}.lt .gg{color:var(--ok);border-bottom:3px solid var(--ok)}
+.cs{color:#2b6cb0}.cv{color:#a84312}
+table.v{border-collapse:collapse;width:100%;font-size:15px}table.v th,table.v td{border:1px solid var(--line);padding:6px 4px;text-align:center}table.v th{background:var(--gl);color:var(--gd);font-size:12px}
+table.v td.now{background:var(--hl);font-weight:bold;color:#6b4b00;font-size:18px}
+.wrap{overflow-x:auto}
+.li{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;line-height:1.5;min-height:48px}.li small{color:var(--mut);display:block}
+.kpi{display:flex;gap:8px;margin:10px 0}.kpi div{flex:1;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px}.kpi b{display:block;font-size:22px;line-height:1.3}
+.rc{background:var(--gd);color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}.rc h2{margin:0;font-size:18px}
+.days{display:flex;gap:4px}.days div{flex:1;text-align:center;font-size:11px}.days i{display:block;font-style:normal;font-weight:bold;font-size:13px;height:26px;line-height:26px;border-radius:5px;background:#eef1ee}.days i.d{background:var(--h)}
+pre{white-space:pre-wrap;font-size:12.5px;background:#f4f6f3;border-radius:10px;padding:10px;font-family:inherit;line-height:1.6;overflow-wrap:anywhere}
+label.ck{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}label.ck input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--g)}
+.warn{color:#a32218;font-weight:bold;font-size:13.5px}
+#print{display:none}
+@media print{body{background:#fff;font-size:11pt}header,nav,main,.ov{display:none!important}#print{display:block}
+ #print h1{font-size:14pt;margin:0 0 2mm}#print .pi{break-inside:avoid;margin:0 0 4.5mm;line-height:1.5}#print .ln{border-bottom:1px solid #555;height:8mm}#print .pg{break-before:page}#print table{border-collapse:collapse;width:100%}#print td,#print th{border:1px solid #555;padding:1.5mm;text-align:center;height:8mm}
+ @page{size:A4;margin:14mm}}
+</style></head><body>
+<header><h1>英コミュ L6・L7<br>テスト対策</h1><span class="ver">v1.0</span><button class="x" id="bHelp">❓使い方</button></header>
+<nav id="nav"></nav><main id="main"></main><div id="ovs"></div><div id="print"></div>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+qrcode.stringToBytes=function(s){var u=unescape(encodeURIComponent(s)),a=[];for(var i=0;i<u.length;i++)a.push(u.charCodeAt(i));return a};</script>
+<script>// ===== 問題データ =====
+const ITEMS=[];
+const PARTS={A:'L6 ②（教科書p.72）',B:'L7 ①（教科書p.80）',C:'L7 ②（教科書p.82）',P:'前回の範囲（L5・L6①）',G:'文法',W:'単語'};
+const UNITS=[
+ {id:'go',no:1,name:'語順トレーニング',sub:'並べかえ。「だれが→どうする」から',pg:'本文',test:1},
+ {id:'th',no:2,name:'「〜ということ」の that',sub:'I think that …／He told me that …',pg:'ワークp.30'},
+ {id:'pp',no:3,name:'have ＋ 過去分詞',sub:'have と has、for と since',pg:'ワークp.36'},
+ {id:'v4',no:4,name:'変化表 show〜write',sub:'20語 × 過去形・過去分詞・ing形',pg:'教科書のうしろ'},
+ {id:'ju',no:5,name:'熟語',sub:'本文の下にのっている表現',pg:'本文の下'},
+ {id:'yo',no:6,name:'本文の読み取り',sub:'指すもの・○×・題名',pg:'p.72・80・82'},
+ {id:'ta',no:7,name:'単語・アクセント',sub:'学校の単語と新しい単語',pg:'p.72・79・80・82'},
+ {id:'v1',no:8,name:'変化表 be〜fall',sub:'前に出た20語の確認',pg:'教科書のうしろ'},
+ {id:'v2',no:9,name:'変化表 feel〜let',sub:'前に出た20語の確認',pg:'教科書のうしろ'},
+ {id:'v3',no:10,name:'変化表 lie〜shoot',sub:'前に出た20語の確認',pg:'教科書のうしろ'}
+];
+const ROLE={S:'だれが・何が',V:'どうする・どうだ',T:'that',s:'だれが・何が',v:'どうする・どうだ',R:'つづき',Q:'たずねる語',H:'have / don’t',D:'だれに',X:'there',B:'主語＋am'};
+function O(id,u,part,jp,pre,tiles,suf,x,opt){const t=tiles.split('|').map(s=>{const i=s.indexOf(':');return{r:s.slice(0,i),w:s.slice(i+1)}});
+ ITEMS.push(Object.assign({id,u,part,k:'o',jp,pre:pre||'',t,suf:suf||'.',x},opt||{}))}
+function W(id,u,part,jp,q,a,o,x,opt){ITEMS.push(Object.assign({id,u,part,k:'w',jp,q,a,o:o.split('|'),x},opt||{}))}
+function C(id,u,part,jp,q,a,o,x,opt){ITEMS.push(Object.assign({id,u,part,k:'c',jp,q,a,o:o.split('|'),x},opt||{}))}
+
+// ---- 1 語順トレーニング ----
+O('goA1','go','A','これらの明かりのおかげで、人々はその店が清潔で安全だと感じる。','Thanks to these lights,','S:people|V:feel|T:that|s:the stores|v:are|R:clean and safe','.','people（人々は）→ feel（感じる）。そのあと that で「何と感じるか」を続けます。that のあとも「何が→どうだ」の順です。');
+O('goA2','go','A','また、彼らは夜でも店を簡単に見つけることができる。','Also,','S:they|V:can find|R:the stores|R:easily',', even at night.','「店を」は動詞 can find のあと。「簡単に（easily）」はさらにそのあとです。');
+O('goA3','go','A','このようにして、お客さんは上から下まで全部の商品をよく見ることができる。','This way,','S:customers|V:can see|R:all the goods|R:well',', from top to bottom.','customers（お客さんは）→ can see（見ることができる）→ all the goods（全部の商品を）。');
+O('goA4','go','A','その絵では、棚はちがう大きさである。','In this picture,','S:the shelves|V:are|R:different|R:sizes','.','the shelves（棚は）→ are（〜である）→ different sizes（ちがう大きさ）。');
+O('goA5','go','A','これらの工夫が、コンビニの売り上げを支えている。','','S:these ideas|V:support|R:convenience store|R:sales','.','日本語では「支えている」が最後ですが、英語では主語のすぐあとに support が来ます。');
+O('goA6','go','A','自分で調べてみてはどうですか。','','Q:why|H:don’t|S:you|V:find out|R:for yourself','?','Why don’t you 〜? で「〜してはどうですか」。you のあとに動詞 find out（調べる）。');
+O('goB1','go','B','今日、私は初めてはちみつを収穫した。','Today,','S:I|V:harvested|R:honey|R:for the first time','.','I → harvested（収穫した）→ honey（何を）→ for the first time（初めて）。');
+O('goB2','go','B','私たちは、ミツバチの巣からそれを集めるために、特別な器具を使った。','','S:we|V:used|R:a special tool|R:to collect|R:it',' from the honeycomb.','we → used（使った）→ a special tool（何を）。to collect it は「それを集めるために」。');
+O('goB3','go','B','私はその美しさに魅了された。','','S:I|V:was fascinated|R:by|R:its beauty','.','I → was fascinated（魅了された）→ by its beauty（その美しさに）。');
+O('goB4','go','B','私たちは、何年もの間、和菓子屋さんに自分たちのはちみつを売っている。','','S:we|V:have sold|R:our honey|R:to a Japanese sweets shop|R:for years','.','we → have sold（ずっと売っている）→ our honey（何を）→ to 〜（だれに）→ for years（どのくらい）。');
+O('goB5','go','B','そのお店は、どら焼きを作るためにそれを使う。','','S:the shop|V:uses|R:it|R:to make|R:dorayaki','.','the shop → uses（使う）→ it（それを）→ to make dorayaki（どら焼きを作るために）。');
+O('goB6','go','B','私たちは次の文化祭で「はちみつどら焼き」を売る計画をしている。','','S:we|V:plan|R:to sell|R:the “honey dorayaki”',' at our next school festival.','plan to 〜 で「〜する計画だ」。we → plan → to sell → 何を。');
+O('goB7','go','B','みんながそれを気に入ってくれるといいなと思う。','','S:I|V:hope|s:everyone|v:likes|R:it','.','I hope（私は願う）のあとに、もう1組の「だれが→どうする」（everyone likes）が続きます。that は省略されています。');
+O('goC1','go','C','最初、私は園芸が私たちの仕事だとは思わなかった。','At first,','S:I|V:didn’t think|T:that|s:gardening|v:was|R:our job','.','英語では先に「思わなかった（didn’t think）」と言います。that のあとは gardening → was → our job。');
+O('goC2','go','C','でも今では、私はその大切さを学んだ。','But now,','S:I|H:have|V:learned|R:its importance','.','have ＋ learned（過去分詞）で「学んだ（今はもう知っている）」。');
+O('goC3','go','C','ミツバチは生きるために花を必要とする。','','S:honeybees|V:need|R:flowers|R:to live','.','honeybees → need（必要とする）→ flowers（何を）→ to live（生きるために）。');
+O('goC4','go','C','私は、ハチたちのためによい環境を作りたい。','','S:I|V:want|R:to make|R:a good environment|R:for our bees','.','I → want → to make（作りたい）→ 何を → だれのために。');
+O('goC5','go','C','残念なことに、ミツバチのための医者はいない。','Unfortunately,','X:there|V:are|R:no doctors|R:for honeybees','.','「〜がいる・いない」は There are 〜 から。no doctors で「医者が1人もいない」。');
+O('goC6','go','C','だから私たちは、自分たち自身でそれらの世話をしなければならない。','So,','S:we|V:have to|V:care for|R:them|R:by ourselves','.','we → have to care for（世話をしなければならない）→ them（何を）→ by ourselves（自分たちで）。');
+O('goC7','go','C','私には、ミツバチについて学ぶことがたくさんある。','','S:I|V:have|R:a lot|R:to learn',' about honeybees.','「学ぶことがたくさんある」は have a lot to learn。I のすぐあとに have。');
+O('goP1','go','P','私たちは犬を清潔に保たなければならない。','','S:we|V:must keep|R:our dogs|R:clean','.','keep ＋ 何を ＋ どんな状態に。「犬を清潔に保つ」は keep dogs clean の順です。');
+O('goP2','go','P','彼らの仕事は、子どもたちに感情面の支援を与えることだ。','','S:their job|V:is|R:giving|R:emotional support|R:to children','.','「AはBすることだ」は A is 〜ing。giving → 何を → だれに。');
+O('goP3','go','P','こんなに遅くに電話してすみません。','','B:I’m|V:sorry|R:for|R:calling|R:you|R:so late','.','sorry for 〜ing で「〜してすみません」。call のあとに「だれに（you）」が来ます。');
+O('goP4','go','P','食べすぎはよくない。','','S:eating|S:too much|V:is|R:not|R:good','.','「食べすぎること（Eating too much）」がひとまとまりの主語。そのあとに is。');
+O('goP5','go','P','食べる前に手を洗いなさい。','','V:wash|R:your hands|R:before|R:eating','.','「〜しなさい」は主語なしで動詞から。before eating で「食べる前に」。');
+O('goP6','go','P','その結果、彼らはもっと買いたい気がする。','As a result,','S:they|V:feel|R:like|R:buying|R:more','.','feel like 〜ing で「〜したい気がする」。');
+
+// ---- 2 that ----
+const F={full:1};
+const full=(key,alt,extra)=>Object.assign({full:1,key,alt:alt||[]},extra||{});
+O('th1','th','G','私たちはその試合に勝つと、私は信じています。','','S:I|V:believe|T:that|s:we|v:will win|R:the game','.','先に I believe（私は信じている）。「何を信じているか」を that のあとに続けます。',full('believe'));
+O('th2','th','G','ケンはいつも私に、早く起きるべきだと言う。','','S:Ken|V:always tells|D:me|T:that|s:I|v:should get up|R:early','.','tell のあとには「だれに（me）」が必ず入ります。そのあとに that。',full('tell'));
+O('th3','th','G','カオリは、リョウが親切だと感じた。','','S:Kaori|V:felt|T:that|s:Ryo|v:was|R:kind','.','feel の過去形は felt。過去の話なので、that のあとも was になります。',full('feel'));
+O('th4','th','G','私たちは、田中さんが入院していることを知っている。','','S:we|V:know|T:that|s:Mr. Tanaka|v:is|R:in the hospital','.','we know（知っている）→ that → Mr. Tanaka is 〜。',full('know'));
+O('th5','th','G','私は、あなたの夢がかなうことを願っている。','','S:I|V:hope|T:that|s:your dream|v:will come|R:true','.','I hope → that → your dream will come true（夢がかなう）。',full('hope'));
+O('th6','th','G','ジョンは私に、おばあさんが大好きだと言った。','','S:John|V:told|D:me|T:that|s:he|v:loved|R:his grandmother','.','told ＋ me ＋ that の順。told が過去形なので loved も過去形です。',full('told'));
+O('th7','th','G','あなたがコンサートのチケットを手に入れたと聞いたよ。','','S:I|V:heard|T:that|s:you|v:got|R:a concert ticket','.','I heard（聞いた）→ that → you got（あなたが手に入れた）。',full('heard'));
+O('th8','th','G','あなたがコンサートで楽しむことを願っている。','','S:I|V:hope|s:you’ll|v:enjoy|R:yourself|R:at the concert','.','ここでは that が省略されています。enjoy yourself で「楽しむ」。',full('hope / you’ll',['I hope that you will enjoy yourself at the concert']));
+O('th9','th','G','リクは、沖縄を訪れるつもりだと言っている。','','S:Riku|V:says|T:that|s:he|v:will visit|R:Okinawa','.','主語が Riku（1人）なので says。「だれに」がないときは say を使います。',full('say'));
+O('th10','th','G','私は、ダンがすぐに戻ってくることを望んでいる。','','S:I|V:hope|T:that|s:Dan|v:will come back|R:soon','.','I hope → that → Dan will come back soon。',full('hope'));
+O('th11','th','G','ジュンは私に、その話は真実だと言う。','','S:Jun|V:tells|D:me|T:that|s:the story|v:is|R:true','.','「私に」があるので tells me。that のあとは the story is true。',full('tell'));
+O('th12','th','G','父は私に、もっと睡眠をとるほうがよいと言う。','','S:my father|V:tells|D:me|T:that|s:I|v:should get|R:more sleep','.','tells me that → I should get more sleep（もっと睡眠をとるほうがよい）。',full('tell / should'));
+O('th13','th','G','私は、エミが図書館にいることを知っている。','','S:I|V:know|T:that|s:Emi|v:is|R:in the library','.','ワークの「田中さんが入院していることを知っている」と同じ形です。',full('know',[],{nw:1}));
+O('th14','th','G','母は私に、もっと練習するべきだと言った。','','S:my mother|V:told|D:me|T:that|s:I|v:should practice|R:more','.','tell の過去形は told。told me that の順。',full('told / practice',[],{nw:1}));
+O('th15','th','G','人々は、京都は美しい都市だと言う。','','S:people|V:say|T:that|s:Kyoto|v:is|R:a beautiful city','.','「だれに」がないので say。people は2人以上なので s はつきません。',full('say',[],{nw:1}));
+O('th16','th','G','私は、この本はおもしろいと思う。','','S:I|V:think|T:that|s:this book|v:is|R:interesting','.','先に I think。日本語の順に並べないのがコツです。',full('think',[],{nw:1}));
+O('th17','th','G','トムは私に、日本食が好きだと言った。','','S:Tom|V:told|D:me|T:that|s:he|v:liked|R:Japanese food','.','told me that he liked 〜。told が過去なので liked。',full('told / like',[],{nw:1}));
+C('th20','th','G','that を入れる正しい場所はどこ？「私は、彼が正しいと思う。」','','I think that he is right.','I that think he is right.|I think he that is right.|That I think he is right.','that は「思う（think）」のあと、次の「だれが（he）」の前に入れます。');
+C('th21','th','G','（　）に合うのは？','Ken ___ me that he is busy.','told','said|spoke|talked','うしろに me（だれに）があるので tell → told。say は said me とは言いません。');
+C('th22','th','G','（　）に合うのは？','Riku ___ that he will visit Okinawa.','says','tells|say|telling','うしろに「だれに」がないので say。主語が1人なので says。');
+C('th23','th','G','この that の意味は？','I hope that Dan will come back soon.','「〜ということ」とつなぐ言葉','「あれは」と指さす言葉|「あの」と説明する言葉|「だれが」とたずねる言葉','うしろに「だれが→どうする」が続く that は「〜ということ」。省略することもできます。');
+C('th24','th','G','that を省略できる文はどれ？','','I think that John likes Japanese food.','That tall building is our school.|That girl over there is my sister.|What is that on the old table?','「〜ということ」の that は省略できます。「あれ」「あの」の that は省略できません。');
+C('th25','th','G','正しい文はどれ？「父は私に、早く寝るべきだと言う。」','','My father tells me that I should go to bed early.','My father says me that I should go to bed early.|My father tells that me I should go to bed early.|My father me tells that I should go to bed early.','tells → me → that の順です。');
+
+// ---- 3 have＋過去分詞 ----
+O('pp1','pp','G','私たちは、何年もの間インドに行きたいと思っている。','','S:we|H:have|V:wanted|R:to go|R:to India|R:for years','.','we なので have。want の過去分詞は wanted。',full('want'));
+O('pp2','pp','G','私はもう部屋をそうじしてしまった。','','S:I|H:have|R:already|V:cleaned|R:my room','.','already（もう）は have と過去分詞の間に入ります。',full('already / clean',['I have cleaned my room already']));
+O('pp3','pp','G','あなたは今までに海外旅行をしたことがありますか。','','H:have|S:you|R:ever|V:taken|R:a trip|R:abroad','?','質問文は have を前に出します。ever は「今までに」。take の過去分詞は taken。',full('ever / take'));
+O('pp4','pp','G','ジムはその映画を3回見たことがある。','','S:Jim|H:has|V:seen|R:the movie|R:three times','.','Jim は1人なので has。see の過去分詞は seen（saw は過去形）。',full('see'));
+O('pp5','pp','G','私たちは、ちょうど昼食を食べたところだ。','','S:we|H:have|R:just|V:eaten|R:lunch','.','just（ちょうど）は have と過去分詞の間。eat の過去分詞は eaten。',full('just / eat'));
+O('pp6','pp','G','私はかさをなくしてしまった。','','S:I|H:have|V:lost|R:my umbrella','.','lose の過去分詞は lost。「なくして、今もない」という意味です。',full('lose'));
+O('pp7','pp','G','私は以前、ラグビーをしたことがある。','','S:I|H:have|V:played|R:rugby|R:before','.','before（以前に）は文の最後。',full('play'));
+O('pp8','pp','G','キムはもう寝てしまいましたか。','','H:has|S:Kim|V:gone|R:to bed|R:yet','?','Kim は1人なので Has。質問文の「もう」は yet で、文の最後に置きます。',full('go / yet'));
+O('pp9','pp','G','あの女の子は、1時間ずっとここにいる。','','S:that girl|H:has|V:been|R:here|R:for an hour','.','that girl は1人なので has。be の過去分詞は been。',full('be'));
+O('pp10','pp','G','あなたはどのくらい長くそのバンドが好きですか。','','Q:how long|H:have|S:you|V:liked|R:the band','?','How long（どのくらい長く）のあとは、have you ＋ 過去分詞の順。',full('how long / like'));
+O('pp11','pp','G','私は何回も彼らのコンサートに行ったことがある。','','S:I|H:have|V:been|R:to their concerts|R:many times','.','「行ったことがある」は have been to 〜。',full('been / many times'));
+O('pp12','pp','G','その映画はもう始まってしまった。','','S:the movie|H:has|R:already|V:started','.','the movie は1つなので has。ここは have とまちがえやすい所です。',full('already / start',['The movie has started already']));
+O('pp13','pp','G','ミキは10年間コックとして働いている。','','S:Miki|H:has|V:worked|R:as a cook|R:for ten years','.','Miki は1人なので has。as 〜 は「〜として」。',full('work / as'));
+O('pp14','pp','G','兄は京都を2回訪れたことがある。','','S:my brother|H:has|V:visited|R:Kyoto|R:twice','.','my brother は1人なので has。twice は「2回」。',full('visit / twice'));
+O('pp15','pp','G','ミナトは昨日からずっと具合が悪い。','','S:Minato|H:has|V:been|R:sick|R:since yesterday','.','is sick の is が been に。「昨日から」は since yesterday。',full('be / sick'));
+O('pp16','pp','G','そのバスはもう出てしまった。','','S:the bus|H:has|R:already|V:left','.','leave の過去分詞は left。',full('already / leave',['The bus has left already']));
+O('pp17','pp','G','ユミは、ちょうど家に帰ってきたところだ。','','S:Yumi|H:has|R:just|V:come|R:home','.','come の過去分詞は come（came は過去形）。',full('just / come'));
+O('pp18','pp','G','私はこの家に10年間住んでいます。','','S:I|H:have|V:lived|R:in this house|R:for ten years','.','「10年間」は for ten years。',full('live'));
+O('pp19','pp','G','姉は5年間ピアノを習っている。','','S:my sister|H:has|V:learned|R:the piano|R:for five years','.','my sister は1人なので has。',full('learn',['My sister has learnt the piano for five years'],{nw:1}));
+O('pp20','pp','G','あなたは今までに納豆を食べたことがありますか。','','H:have|S:you|R:ever|V:eaten|R:natto','?','Have you ever ＋ 過去分詞 〜? で「今までに〜したことがありますか」。',full('ever / eat',[],{nw:1}));
+[['The movie','has','the movie は1つ'],['Miki','has','Miki は1人'],['My brothers','have','brothers は2人以上'],['We','have','we は2人以上'],['Tom and Ken','have','Tom と Ken で2人'],['The bus','has','the bus は1台'],['That girl','has','that girl は1人'],['They','have','they は2人以上'],['I','have','I のときは have'],['My father','has','my father は1人'],['Honeybees','have','honeybees は2ひき以上'],['Our school','has','our school は1つ']].forEach((r,i)=>{
+ const rest=['already started.','worked as a cook for ten years.','visited Kyoto twice.','just eaten lunch.','been friends for years.','already left.','been here for an hour.','sold honey for years.','lost my umbrella.','lived in Gifu since 1990.','lived here for a long time.','won the game many times.'][i];
+ C('pph'+(i+1),'pp','G','have と has、どっち？',r[0]+' ___ '+rest,r[1],r[1]=='has'?'have':'has',r[2]+'なので '+r[1]+'。1人・1つ（I と you 以外）なら has です。',{pair:1,hv:1})});
+[['for','ten years','「10年間」＝長さ'],['since','yesterday','「昨日から」＝始まった時'],['for','an hour','「1時間」＝長さ'],['since','2020','「2020年から」＝始まった時'],['since','last week','「先週から」＝始まった時'],['for','a long time','「長い間」＝長さ'],['since','this morning','「今朝から」＝始まった時'],['for','three days','「3日間」＝長さ']].forEach((r,i)=>
+ C('ppf'+(i+1),'pp','G','for と since、どっち？','I have been busy ___ '+r[1]+'.',r[0],r[0]=='for'?'since':'for',r[2]+'なので '+r[0]+'。for＝どのくらいの長さ、since＝いつから。',{pair:1,fs:1}));
+[['swim','swum','Ken has ___ in this river many times.','ケンは、この川で何回も泳いだことがある。','swam|swim|swimming'],
+ ['write','written','She has already ___ the letter.','彼女はもうその手紙を書いてしまった。','wrote|write|writing'],
+ ['take','taken','Have you ever ___ this bus?','あなたは今までにこのバスに乗ったことがありますか。','took|take|taking'],
+ ['speak','spoken','I have ___ with her before.','私は以前、彼女と話したことがある。','spoke|speak|speaking'],
+ ['sing','sung','We have ___ this song many times.','私たちは何回もこの歌を歌ったことがある。','sang|sing|singing'],
+ ['teach','taught','Ms. Mori has ___ English for years.','森先生は何年も英語を教えている。','teached|teach|teaching'],
+ ['wear','worn','He has ___ this uniform for two years.','彼は2年間この制服を着ている。','wore|wear|wearing'],
+ ['win','won','Our team has ___ the tournament twice.','私たちのチームは、その大会で2回優勝したことがある。','win|winned|winning'],
+ ['tell','told','My uncle has ___ me the story before.','おじは以前、私にその話をしてくれたことがある。','telled|tell|telling'],
+ ['sell','sold','They have ___ their honey for years.','彼らは何年も自分たちのはちみつを売っている。','seld|sell|selling'],
+ ['show','shown','He has never ___ me the picture.','彼は一度も私にその写真を見せたことがない。','show|showing|shew'],
+ ['stand','stood','The tree has ___ here for 100 years.','その木は100年間ここに立っている。','stand|standed|standing']
+].forEach((r,i)=>W('ppw'+(i+1),'pp','G',r[3]+'〔'+r[0]+'〕',r[2],r[1],r[4],'have / has のあとは過去分詞。'+r[0]+' の過去分詞は '+r[1]+'。',{ppw:1,alt:r[0]=='show'?['showed']:[]}));
+C('ppm1','pp','G','意味に合うのは？','The bus has already left.','バスはもう出てしまった。','バスはこれから出るところだ。|バスは昔、よく出ていた。|バスは何回も出たことがある。','already（もう）があるので「もう〜してしまった」。今、バスはいません。');
+C('ppm2','pp','G','意味に合うのは？','I have visited Okinawa once.','私は1度、沖縄を訪れたことがある。','私は1度、沖縄を訪れてみたい。|私は今、沖縄を訪れている。|私はもうすぐ沖縄を訪れる。','once（1度）があるので「〜したことがある」。');
+C('ppm3','pp','G','意味に合うのは？','Paul has worked here for a year.','ポールは1年間ここで働いている。','ポールは1年前にここをやめた。|ポールは1年後にここで働く。|ポールは1度だけここで働いた。','for a year（1年間）があるので「ずっと〜している」。今も働いています。');
+C('ppm4','pp','G','意味に合うのは？','Nick has gone to London.','ニックはロンドンへ行ってしまった。','ニックはロンドンへ行ったことがある。|ニックはロンドンに行きたい。|ニックはロンドンから帰ってきた。','has gone to は「行ってしまった」。「行ったことがある」は has been to です。');
+
+// ---- 変化表 ----
+const VT={
+v1:'be,〜である,was / were,been,being|beat,打つ・打ち勝つ,beat,beaten,beating|become,〜になる,became,become,becoming|begin,始める,began,begun,beginning|blow,吹く,blew,blown,blowing|break,こわす,broke,broken,breaking|bring,持ってくる,brought,brought,bringing|build,建てる,built,built,building|buy,買う,bought,bought,buying|catch,捕まえる,caught,caught,catching|choose,選ぶ,chose,chosen,choosing|come,来る,came,come,coming|cost,（費用）がかかる,cost,cost,costing|cut,切る,cut,cut,cutting|do,する,did,done,doing|draw,描く,drew,drawn,drawing|drink,飲む,drank,drunk,drinking|drive,運転する,drove,driven,driving|eat,食べる,ate,eaten,eating|fall,落ちる,fell,fallen,falling',
+v2:'feel,感じる,felt,felt,feeling|find,見つける,found,found,finding|fly,飛ぶ,flew,flown,flying|forget,忘れる,forgot,forgotten,forgetting|get,手に入れる,got,got,getting|give,与える,gave,given,giving|go,行く,went,gone,going|grow,成長する,grew,grown,growing|have,持っている,had,had,having|hear,聞こえる,heard,heard,hearing|hide,隠す,hid,hidden,hiding|hit,打つ,hit,hit,hitting|hold,持つ,held,held,holding|hurt,傷つける,hurt,hurt,hurting|keep,保つ,kept,kept,keeping|know,知っている,knew,known,knowing|lead,導く,led,led,leading|leave,去る,left,left,leaving|lend,貸す,lent,lent,lending|let,〜させる,let,let,letting',
+v3:'lie,横になる,lay,lain,lying|lose,失う,lost,lost,losing|make,作る,made,made,making|mean,意味する,meant,meant,meaning|meet,会う,met,met,meeting|pay,払う,paid,paid,paying|put,置く,put,put,putting|read,読む,read,read,reading|ride,乗る,rode,ridden,riding|ring,鳴る・鳴らす,rang,rung,ringing|rise,上がる,rose,risen,rising|run,走る,ran,run,running|say,言う,said,said,saying|see,見る,saw,seen,seeing|sell,売る,sold,sold,selling|send,送る,sent,sent,sending|set,置く,set,set,setting|shake,振る・揺れる,shook,shaken,shaking|shine,輝く,shone,shone,shining|shoot,撃つ,shot,shot,shooting',
+v4:'show,見せる,showed,shown,showing|shut,閉じる,shut,shut,shutting|sing,歌う,sang,sung,singing|sit,座る,sat,sat,sitting|sleep,眠る,slept,slept,sleeping|speak,話す,spoke,spoken,speaking|spend,費やす,spent,spent,spending|stand,立つ,stood,stood,standing|steal,盗む,stole,stolen,stealing|swim,泳ぐ,swam,swum,swimming|take,取る,took,taken,taking|teach,教える,taught,taught,teaching|tell,話す,told,told,telling|think,思う・考える,thought,thought,thinking|throw,投げる,threw,thrown,throwing|understand,理解する,understood,understood,understanding|wake,目を覚ます,woke,woken,waking|wear,着ている,wore,worn,wearing|win,勝つ,won,won,winning|write,書く,wrote,written,writing'};
+const VERBS={};
+const VALT={forget:{1:['forgot']},get:{1:['gotten']},be:{0:['was were','was','were','were was','was, were']},show:{1:['showed']},beat:{1:['beat']},hide:{1:['hid']},wake:{0:['waked'],1:['waked']},shine:{0:['shined'],1:['shined']}};
+const FN=['過去形','過去分詞','ing形'];
+function ingMiss(b,ing){const a=new Set([b+'ing',b+'e'+'ing',b+b.slice(-1)+'ing',b.replace(/e$/,'')+b.replace(/e$/,'').slice(-1)+'ing',b.replace(/ie$/,'i')+'ing',b+'ng',b.slice(0,-1)+'ing',b+'in']);a.delete(ing);return [...a]}
+Object.keys(VT).forEach(u=>{VERBS[u]=VT[u].split('|').map(r=>{const c=r.split(',');return{b:c[0],m:c[1],f:[c[2],c[3],c[4]]}});
+ VERBS[u].forEach(v=>{v.f.forEach((a,i)=>{
+  const al=(VALT[v.b]&&VALT[v.b][i])||[];const ok=w=>w!==a&&al.indexOf(w)<0;
+  let d;
+  if(i==2)d=ingMiss(v.b,a);
+  else{const o=v.f[1-i];const ed=v.b+(/e$/.test(v.b)?'d':'ed');const en=v.b+(/e$/.test(v.b)?'n':'en');
+   d=[o,ed,v.b,en];if(/t$/.test(a))d.push(a.replace(/t$/,'d'));if(/o/.test(a))d.push(a.replace(/o/,'a'));if(/a/.test(a))d.push(a.replace(/a/,'u'));if(i==1)d.push(v.f[0]+'n');else d.push(v.f[1]+'ed')}
+  d=[...new Set(d)].filter(ok).slice(0,3);
+  const pat=v.f[0]==v.f[1]?(v.f[0]==v.b?'3つとも同じ形':'過去形と過去分詞が同じ形'):(v.f[1]==v.b?'過去分詞が、もとの形にもどる':'3つとも形がちがう');
+  ITEMS.push({id:u+'_'+v.b+'_'+i,u,part:'W',k:'w',verb:v,fi:i,jp:v.b+'（'+v.m+'）の'+FN[i],q:'',a,o:d,alt:al,x:v.b+' − '+v.f[0]+' − '+v.f[1]+' − '+v.f[2]+(i<2?'。'+pat+'です。':''),say:[v.b,v.f[0].replace('/',''),v.f[1]].join(', ')});
+ })})});
+
+// ---- 5 熟語 ----
+W('juA1','ju','A','これらの明かりのおかげで、人々は安全だと感じる。','___ these lights, people feel safe.','thanks to','because to|thank for|thanks for','thanks to 〜 で「〜のおかげで」。文の最初なので Thanks と大文字にします。');
+W('juA2','ju','A','このようにして、お客さんは商品をよく見ることができる。','___, customers can see the goods well.','this way','that time|the way to|this time','(In) this way で「このようにして」。',{alt:['in this way']});
+W('juA3','ju','A','上から下まで','You can see all the goods, ___ top to bottom.','from','at|by|with','from 〜 to … で「〜から…まで」。');
+W('juA4','ju','A','自分で調べてみてはどうですか。','___ you find out for yourself?','why don’t','what don’t|how do|why aren’t','Why don’t you 〜? で「〜してはどうですか」とすすめる言い方。');
+W('juA5','ju','A','自分で調べてみてはどうですか。','Why don’t you ___ for yourself?','find out','look for|take out|come out','find out で「調べる・見つけ出す」。');
+W('juA6','ju','A','自分で調べてみてはどうですか。','Why don’t you find out ___?','for yourself','by yourselves|for you|of yourself','for yourself で「自分で」。I なら for myself。');
+W('juA7','ju','G','リクのおかげで、そのサッカーチームは試合に勝った。','___ Riku, the soccer team won the game.','thanks to','thanks for|because|according','thanks to ＋ 人 で「〜のおかげで」。');
+W('juA8','ju','G','私は自分でその情報を調べることができた。','I was able to find out the information ___.','for myself','for yourself|for me|of myself','主語が I なので myself。find out（調べる）と for myself（自分で）のセットです。');
+W('juA9','ju','G','このわくわくする映画を見てみたらどうですか。','___ you watch this exciting movie?','why don’t','why do|what don’t|how don’t','Why don’t you 〜? は「なぜ〜しないの」ではなく、ふつう「〜したらどう？」の意味。');
+W('juB1','ju','B','今日、私は初めてはちみつを収穫した。','Today, I harvested honey ___.','for the first time','at the first time|for first time|in the first','for the first time で「初めて」。the を忘れずに。4語です。');
+W('juB2','ju','B','私たちは何年もの間、はちみつを売っている。','We have sold our honey ___.','for years','for year|since years|in years','for years で「何年もの間」。years の s を忘れずに。');
+W('juB3','ju','B','私はその美しさに魅了された。','I was fascinated ___ its beauty.','by','in|for|at','be fascinated by 〜 で「〜に魅了される」。');
+W('juB4','ju','B','私たちは文化祭でどら焼きを売る計画をしている。','We ___ sell dorayaki at the school festival.','plan to','plan of|plan for|want','plan to ＋ 動詞 で「〜する計画だ」。');
+W('juB5','ju','G','私たちは何年もの間、友だちです。','We have been friends ___.','for years','since years|for a year|at years','「何年もの間」は for years。');
+W('juB6','ju','G','スズは昨夜、初めてコンサートに行った。','Suzu went to a concert ___ last night.','for the first time','at the first time|at first|first of all','「初めて」は for the first time。at first（最初は）とまちがえやすいので注意。');
+W('juC1','ju','C','最初は、園芸が私たちの仕事だとは思わなかった。','___, I didn’t think that gardening was our job.','at first','for the first time|in first|the first','at first で「最初は」。あとで変わったことを言うときに使います。');
+W('juC2','ju','C','私たちは、それらの世話をしなければならない。','We have to ___ them.','care for','care of|take care|care with','care for 〜 で「〜の世話をする」。take care of 〜 と同じような意味です。',{alt:['take care of']});
+W('juC3','ju','C','私たちは、自分たち自身で世話をしなければならない。','We have to care for them ___.','by ourselves','by ourself|by us|for yourselves','by ourselves で「自分たち自身で」。self が selves に変わります。',{alt:['for ourselves']});
+W('juC4','ju','C','だから、私たちは世話をしなければならない。','So, we ___ care for them.','have to','had to|has to|have','have to ＋ 動詞 で「〜しなければならない」。');
+W('juC5','ju','G','両親が忙しいとき、私は弟の面倒を見ます。','I ___ my little brother when my parents are busy.','care for','care to|care by|careful for','care for 〜 で「〜の世話をする・面倒を見る」。',{alt:['take care of','look after']});
+W('juC6','ju','G','私と兄は、自分たちで夕食を作りました。','My brother and I cooked dinner ___.','by ourselves','by myself|by ourself|by themselves','My brother and I ＝ 私たち なので ourselves。',{alt:['for ourselves']});
+W('juC7','ju','G','最初、私はコーヒーが好きではありませんでしたが、今では大好きです。','___ I didn’t like coffee, but now I love it.','at first','for the first time|first time|at the first','at first 〜, but now … の組み合わせでよく出ます。');
+W('juS1','ju','G','私たちの学校は、サッカー部で有名です。','Our school is ___ its soccer team.','famous for','famous of|famous as|famous by','be famous for 〜 で「〜で有名だ」。');
+W('juS2','ju','G','それは学校の近くにある。','It’s ___ our school.','close to','close from|near to at|next','close to 〜 で「〜の近くに」。next to 〜 なら「〜の隣に」。',{alt:['near']});
+W('juS3','ju','G','それを見に行ってみてはどうですか。','Why don’t you go and ___ it out?','check','find|look|see','check it out で「それを見てみる」。');
+W('juP1','ju','P','ファシリティドッグは、医療チームの一員として働く。','They work in hospitals ___ members of medical teams.','as','for|by|to','as 〜 で「〜として」。');
+W('juP2','ju','P','犬たちは、一緒にいることによって子どもたちを元気づける。','The dogs comfort children by ___ with them.〔stay〕','staying','stay|stayed|to stay','by 〜ing で「〜することによって」。');
+W('juP3','ju','P','私たちは犬の世話をする。','We ___ the dogs.','take care of','take care|take care to|make care of','take care of 〜 で「〜の世話をする」。3語です。',{alt:['care for']});
+W('juP4','ju','P','彼らはお互いを理解するべきだ。','They should understand ___.','each other','each others|other each|every other','each other で「お互い」。');
+W('juP5','ju','P','飲み物は店の奥にある。','Drinks are ___ of the store.','at the back','in back|at a back|to the back','at the back of 〜 で「〜の奥に」。');
+W('juP6','ju','P','お客さんは、もっと買いたい気がする。','Customers ___ buying more.','feel like','fell like|feel to|look like','feel like 〜ing で「〜したい気がする」。feel は e が2つ。');
+W('juP7','ju','P','リアはひらがなを書く練習をした。','Ria practiced ___ hiragana.〔write〕','writing','write|to write|wrote','practice のあとは 〜ing。enjoy、finish も同じです。');
+W('juP8','ju','P','ケンは宿題をするために、母と話すのをやめた。','Ken stopped ___ with his mother to do his homework.〔talk〕','talking','to talk|talk|talked','stop 〜ing で「〜するのをやめる」。');
+
+// ---- 6 本文 ----
+C('yoA1','yo','A','下線の「these lights」が指すものは？','Thanks to ［these lights］, people feel that the stores are clean and safe.','the bright lights','the high shelves|the goods in the store|the lights at home','すぐ前の文の「2つ目のかぎ＝明るい照明」を指します。');
+W('yoA2','yo','A','「This way（このようにして）」の内容になるように、本文から2語をぬき出そう。','This way ＝ When the shelves are ___','different sizes','bright lights|clean stores|top shelves','すぐ前の文の the shelves are different sizes を指します。');
+C('yoA3','yo','A','コンビニの「2つ目のかぎ」は？','','the bright lights','the shelves of different sizes|the display of goods|the drinks at the back','1つ目＝商品の並べ方、2つ目＝明るい照明、3つ目＝棚。');
+C('yoA4','yo','A','コンビニの「3つ目のかぎ」は？','','the shelves','the bright lights|the display of goods|the customers','3つ目のかぎは、大きさがちがう棚（shelves）です。');
+W('yoA5','yo','A','人々は、明るいお店をどう感じる？ 本文から3語をぬき出そう。','People feel that the stores are ___.','clean and safe','bright and big|easy and cheap|new and nice','people feel that the stores are clean and safe とあります。');
+C('yoA6','yo','A','つなぐ言葉として合うのは？（前の文：人々は店が清潔で安全だと感じる）','___, they can find the stores easily, even at night.','Also','However|But|Because','よい点をもう1つ足しているので Also（また）。');
+C('yoA7','yo','A','本文に合っていれば○、ちがっていれば×','Thanks to the bright lights, it is easy to find the stores at night.','○','×','「夜でも簡単に見つけられる」とあるので○。',{pair:1,tf:1});
+C('yoA8','yo','A','本文に合っていれば○、ちがっていれば×','The shelves in the picture are all the same size.','×','○','different sizes（ちがう大きさ）なので×。the same size は「同じ大きさ」。',{pair:1,tf:1});
+C('yoA9','yo','A','本文に合っていれば○、ちがっていれば×','Customers can only see the goods on the top shelf.','×','○','from top to bottom（上から下まで）見えるので×。only（だけ）に注意。',{pair:1,tf:1});
+C('yoA10','yo','A','p.72の英文の題名に、最もふさわしいのは？','','The Lights and Shelves of Convenience Stores','How to Buy Drinks at Night|My Favorite Convenience Store|The History of Convenience Stores','2つ目のかぎ（明かり）と3つ目のかぎ（棚）の話なので、両方が入ったものを選びます。');
+C('yoB1','yo','B','下線の「it」が指すものは？','We used a special tool to collect ［it］ from the honeycomb.','honey','the tool|the honeycomb|the shop','「ミツバチの巣から集める」ものなので、はちみつです。');
+W('yoB2','yo','B','「its beauty」の内容になるように、本文から2語をぬき出そう。','its beauty ＝ the beauty of the ___','fresh honey','special tool|sweets shop|school festival','すぐ前の文の主語 The fresh honey を指します。');
+C('yoB3','yo','B','下線の「it」が指すものは？','The shop uses ［it］ to make dorayaki.','the club’s honey','the special tool|the school festival|the honeycomb','お店がどら焼きを作るのに使うのは、買ったはちみつです。');
+C('yoB4','yo','B','下線の「it」が指すものは？','We plan to sell the “honey dorayaki.” I hope everyone likes ［it］.','the “honey dorayaki”','the school festival|the special tool|the sweets shop','文化祭で売るどら焼きを、みんなが気に入ってほしいという意味です。');
+C('yoB5','yo','B','本文に合っていれば○、ちがっていれば×','Nanami harvested honey for the first time on June 27.','○','×','for the first time（初めて）とあるので○。',{pair:1,tf:1});
+C('yoB6','yo','B','本文に合っていれば○、ちがっていれば×','The club started to sell honey to the sweets shop this week.','×','○','have sold … for years（何年も売っている）なので×。',{pair:1,tf:1});
+C('yoB7','yo','B','本文に合っていれば○、ちがっていれば×','A Japanese sweets shop makes dorayaki with the club’s honey.','○','×','The shop uses it to make dorayaki. とあるので○。',{pair:1,tf:1});
+C('yoB8','yo','B','本文に合っていれば○、ちがっていれば×','The students want to sell “honey dorayaki” on sports day.','×','○','sports day（体育祭）ではなく school festival（文化祭）なので×。',{pair:1,tf:1});
+C('yoB9','yo','B','はちみつの様子を表す言葉は？','The fresh honey was ___.','shiny and golden','clean and safe|sweet and white|old and dark','shiny（輝く）and golden（金色の）。');
+C('yoB10','yo','B','p.80の日記の題名に、最もふさわしいのは？','','My First Honey Harvest','How to Make Dorayaki|A Trip to a Sweets Shop|Our Sports Day','初めてはちみつを収穫した日の日記です。');
+C('yoC1','yo','C','「its importance」は、何の大切さ？','But now, I have learned ［its importance］.','gardening（園芸）','honey（はちみつ）|school（学校）|a doctor（医者）','前の文の gardening を指します。花を育てることの大切さです。');
+C('yoC2','yo','C','下線の「They」が指すものは？','Honeybees need flowers to live. ［They］ eat pollen and nectar.','honeybees','flowers|students|doctors','花粉と蜜を食べるのはミツバチです。');
+C('yoC3','yo','C','下線の「them」が指すものは？','So, we have to care for ［them］ by ourselves.','honeybees','doctors|flowers|club members','医者がいないので、自分たちでミツバチの世話をする、という流れです。');
+W('yoC4','yo','C','なぜ園芸が大切？ 本文から2語をぬき出そう。','Because honeybees ___ to live.','need flowers','eat honey|want doctors|plant trees','Honeybees need flowers to live. から。');
+C('yoC5','yo','C','つなぐ言葉として合うのは？（前の文：ハチたちは元気がなさそうだった）','___, there are no doctors for honeybees.','Unfortunately','At first|Also|This way','悪い知らせを言うので Unfortunately（残念なことに）。');
+C('yoC6','yo','C','本文に合っていれば○、ちがっていれば×','From the beginning, Nanami thought that gardening was the club’s job.','×','○','At first, I didn’t think … なので×。from the beginning は「最初から」。',{pair:1,tf:1});
+C('yoC7','yo','C','本文に合っていれば○、ちがっていれば×','Honeybees eat pollen and nectar.','○','×','本文のとおりなので○。',{pair:1,tf:1});
+C('yoC8','yo','C','本文に合っていれば○、ちがっていれば×','When Nanami checked the beehives, the bees were fine.','×','○','The bees didn’t look well.（元気そうに見えなかった）なので×。',{pair:1,tf:1});
+C('yoC9','yo','C','本文に合っていれば○、ちがっていれば×','The club members must take care of their honeybees without doctors.','○','×','医者がいないので by ourselves（自分たちで）世話をします。○。',{pair:1,tf:1});
+C('yoC10','yo','C','ナナミがミツバチのためにしたいことは？','','to make a good environment','to become a doctor|to buy more honey|to sell the beehives','I want to make a good environment for our bees. とあります。');
+
+// ---- 7 単語 ----
+const WD=[['文化祭','school festival','B'],['体育祭','sports day','B'],['修学旅行','school trip','B'],['生徒会','student council','B'],['制服','uniform','B'],['野球部','baseball team','B'],['美術部','art club','B'],['吹奏楽部','school band','B'],
+['明るい','bright','A'],['中に','inside','A'],['棚（1つ）','shelf','A'],['棚（2つ以上）','shelves','A'],['最下部・いちばん下','bottom','A'],['売上高','sales','A'],
+['〜を収穫する','harvest','B'],['はちみつ','honey','B'],['器具・道具','tool','B'],['ミツバチの巣','honeycomb','B'],['輝く・つやのある','shiny','B'],['金色の','golden','B'],['魅了された','fascinated','B'],['美しさ','beauty','B'],
+['園芸','gardening','C'],['重要性・大切さ','importance','C'],['ミツバチ','honeybee','C'],['花粉','pollen','C'],['蜜','nectar','C'],['ハチ','bee','C'],['残念なことに','unfortunately','C'],['環境','environment','C'],['議論する','discuss','B']];
+WD.forEach((w,i)=>{const g=i<8?WD.slice(0,8):WD.slice(8);const o=[];for(let n=1;o.length<3;n++){const c=g[(g.indexOf(w)+n*(i%2?3:5))%g.length][1];if(c!==w[1]&&o.indexOf(c)<0&&!(/shel/.test(c)&&/shel/.test(w[1]))&&!(/bee$/.test(c)&&/bee$/.test(w[1])))o.push(c);if(n>60)break}
+ if(w[1]=='shelf')o[0]='shelfs';if(w[1]=='shelves')o[0]='shelfs';
+ W('ta'+(i+1),'ta',w[2],w[0],'',w[1],o.join('|'),w[1]+' ＝ '+w[0]+(w[1]=='shelves'?'。shelf の f が ves に変わります。':''),{wd:1,sch:i<8?1:0})});
+[['ho-ney','hon-ey',0],['','har-vest',0],['','beau-ty',0],['','im-por-tance',1],['','gar-den-ing',0],['','un-for-tu-nate-ly',1],['','en-vi-ron-ment',1],['','in-side',1],['','bot-tom',0],['','fas-ci-nat-ed',0],['','fes-ti-val',0],['','coun-cil',0],['','u-ni-form',0],['','dis-cuss',1],['','gold-en',0],['','nec-tar',0]].forEach((r,i)=>{const s=r[1].split('-');const K='アイウエオ';
+ C('ac'+(i+1),'ta','W','いちばん強く発音するのは？',s.map((p,j)=>K[j]+' '+p).join('　'),K[r[2]]+' '+s[r[2]],s.map((p,j)=>K[j]+' '+p).filter((p,j)=>j!=r[2]).join('|'),'「'+s.map((p,j)=>j==r[2]?'【'+p+'】':p).join('')+'」と読みます。🔊で聞いて、まねしてみよう。',{ac:1,fixed:1,say:s.join('')})});
+
+// ---- 自分のことを書く ----
+const ESSAY=[
+ {id:'e1',t:'1年以上続けていること',q:'What have you done for more than a year?（1年以上続けていることは何ですか。完全な文で答えよう）',tm:'I have ＋ 過去分詞 ＋ 〜 ＋ for ＋ 長さ .',ex:['I have played soccer for three years.','I have studied Korean for two years.','I have been a big fan of this band for a year.'],ck:['I have で始めた','動詞を過去分詞にした','for ＋ 長さ（three years など）を入れた','最初は大文字、最後にピリオド']},
+ {id:'e2',t:'おすすめのお店の紹介',q:'自分の好きな店、よく行く店を3文で紹介しよう。',tm:'① 〜 is my favorite store. ② You can buy 〜 there. ③ It’s 〜 .',ex:['The Sun Bakery is my favorite store.','You can buy fresh bread there.','It’s close to the station.'],ck:['店の名前が主語になっている','You can buy のあとに「何を」を書いた','It’s のあとに場所を書いた','3文とも大文字で始めてピリオドで終わった']},
+ {id:'e3',t:'学校の紹介',q:'自分の学校を2文で紹介しよう。',tm:'① Our school is famous for its 〜 . ② 理由やくわしいことを1文。',ex:['Our school is famous for its vegetables.','We have sold them at the school festival for years.'],ck:['famous for its のあとに名詞を書いた','2文目に「だれが→どうする」がある','つづりを確かめた','大文字とピリオドを確かめた']},
+ {id:'e4',t:'本や映画の感想',q:'好きな本・映画・マンガについて、I think を使って感想を書こう。',tm:'I think (that) ＋ 作品名 ＋ is ＋ 感想 .',ex:['I think that this movie is exciting.','I think that the story is heartwarming.'],ck:['I think から始めた','that のあとが「何が→どうだ」の順になっている','感想の言葉（exciting、touching など）を入れた','大文字とピリオドを確かめた']}
+];
+// ---- 自分の言葉で説明 ----
+const TALK=[
+ {id:'t1',t:'語順',q:'「犬を清潔に保つ」が dogs clean keep ではなく keep dogs clean になるのはなぜ？',h:'日本語と英語で、動詞の場所はどうちがう？',ck:['日本語は動詞が最後に来る','英語は「だれが」のすぐあとに動詞が来る','動詞のあとに「何を」が来る'],m:'日本語では「犬を・清潔に・保つ」と動詞が最後に来ます。英語では、主語のすぐあとに動詞を置くので、keep が先。そのあとに「何を（dogs）」「どんな状態に（clean）」が続きます。'},
+ {id:'t2',t:'have と has',q:'The movie have started. はどこがまちがい？ 理由も説明しよう。',h:'the movie は1つ？ それとも2つ以上？',ck:['主語を見て決める','the movie は1つなので has','I と you と、2人・2つ以上は have'],m:'have か has かは、主語を見て決めます。the movie は1つなので has。I と you、それに2人・2つ以上のときは have を使います。正しくは The movie has started. です。'},
+ {id:'t3',t:'for と since',q:'for ten years と since yesterday。for と since はどう使い分ける？',h:'「長さ」と「始まった時」という言葉を使ってみよう。',ck:['for は長さ（どのくらい）','since は始まった時（いつから）','例を1つずつ言えた'],m:'for のあとには「10年間」「1時間」のような長さ、since のあとには「昨日から」「2020年から」のような始まった時が来ます。'},
+ {id:'t4',t:'say と tell',q:'Ken said me that … と言えないのはなぜ？',h:'「だれに」があるのはどっち？',ck:['tell のあとには「だれに」が来る','say のあとには、すぐ that が来る','正しくは Ken told me that …'],m:'「だれに」を言うときは tell を使い、tell me that の順にします。say は「だれに」を入れず、say that と続けます。だから Ken told me that … が正しい形です。'},
+ {id:'t5',t:'at first と for the first time',q:'「最初は」と「初めて」。英語ではどう言い分ける？',h:'「最初は〜だったけど、今は…」と言えるのはどっち？',ck:['at first は「最初は」（あとで変わる）','for the first time は「初めて」（1回目）','例を1つずつ言えた'],m:'at first は「最初は〜だったけど」と、あとで変わったことを言うとき。for the first time は「生まれて初めて」のように、1回目だと言うときに使います。'}
+];
+</script>
+<script>'use strict';
+const VER='v1.0',APPN='英コミュ L6・L7 テスト対策',PX='cm67_';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(PX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PX+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(PX+k)}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const BY={};ITEMS.forEach(i=>BY[i.id]=i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+const now=()=>Date.now();
+const dayNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const md=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()};
+const mdN=n=>{const d=new Date(n*864e5);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()};
+const fmt=t=>{const d=new Date(t);return md(t)+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let REC=store.get('rec',{}),NOTE=store.get('note',{});
+const IV=[1,3,7,14];
+// ---- 記録と解き直し ----
+function record(id,ok,mode,miss,hint){const r=REC[id]||{h:[],n:0,r:0};const t=dayNo(now());
+ if(ok&&!hint){if(r.lv==null){r.lv=2;r.due=t+IV[2]}else if(r.due!=null&&r.due<=t){r.lv++;r.due=r.lv<4?t+IV[r.lv]:null}}
+ else{r.lv=0;r.due=t+1}
+ r.n++;if(ok)r.r++;r.h.push([now(),ok?1:0,mode,miss||'',hint?1:0]);if(r.h.length>30)r.h=r.h.slice(-30);REC[id]=r;store.set('rec',REC);
+ const D=store.get('day',{}),k='d'+t;const d=D[k]||{n:0,r:0,pn:0,pr:0,wn:0,wr:0};d.n++;if(ok)d.r++;const m=mode=='p'?'p':'w';d[m+'n']++;if(ok)d[m+'r']++;D[k]=d;store.set('day',D)}
+const lastOk=id=>{const r=REC[id];return !!(r&&r.h.length&&r.h[r.h.length-1][1])};
+const isWeak=id=>{const r=REC[id];return !!(r&&r.h.length&&!r.h[r.h.length-1][1])||!!(r&&r.n-r.r>=2&&r.n-r.r>r.r)};
+function dueList(){const t=dayNo(now());return ITEMS.filter(i=>{const r=REC[i.id];return r&&r.due!=null&&r.due<=t}).sort((a,b)=>REC[a.id].lv-REC[b.id].lv||REC[a.id].due-REC[b.id].due).map(i=>i.id)}
+// ---- 文字 ----
+function norm(s){s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”"]/g,'').replace(/[.,?!。、？！]/g,' ').replace(/\//g,' ').replace(/　/g,' ');
+ const m={"don't":'do not',"didn't":'did not',"i've":'i have',"we've":'we have',"you've":'you have',"they've":'they have',"i'm":'i am',"you'll":'you will',"he'll":'he will',"we'll":'we will',"hasn't":'has not',"haven't":'have not'};
+ return s.split(/\s+/).filter(Boolean).map(w=>m[w]||w).join(' ')}
+function sent(it){const mid=it.t.map(x=>x.w).join(' ');return cap((it.pre?it.pre+' ':'')+mid+it.suf)}
+function ansOf(it){if(it.k=='o')return sent(it);if(it.k=='w'&&it.q&&it.q.indexOf('___')==0)return cap(it.a);return it.a}
+function okText(it,s){const n=norm(s);if(!n)return false;if(it.k=='o'){const A=[sent(it)].concat(it.alt||[]);const B=A.concat(A.map(a=>it.t.some(x=>x.r=='T')?a.replace(/ that /i,' '):a));return B.some(a=>norm(a)==n)}
+ return [it.a].concat(it.alt||[]).some(a=>norm(a)==n)}
+function qHtml(it){if(!it.q)return '';let h=esc(it.q).replace(/［(.*?)］/g,'<u class="m">$1</u>');
+ return h.replace('___','<span class="bl">____</span>')}
+function label(it){return it.verb?it.verb.b+' の'+FN[it.fi]:it.jp}
+const unitOf=id=>UNITS.filter(u=>u.id==id)[0];
+function colorSent(it){return (it.pre?esc(cap(it.pre))+' ':'')+it.t.map((x,i)=>{let w=esc(i==0&&!it.pre?cap(x.w):x.w);return /[SsB]/.test(x.r)?'<span class="cs">'+w+'</span>':/[VvH]/.test(x.r)?'<span class="cv">'+w+'</span>':w}).join(' ')+esc(it.suf)}
+function speak(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function sayOf(it){if(it.say)return it.say;if(it.k=='o')return sent(it);if(it.wd)return it.a;if(it.tf||/[ぁ-ん]/.test(it.a))return it.q.replace(/[［］]/g,'').replace(/〔.*?〕/g,'');if(it.q&&it.q.indexOf('___')>=0)return it.q.replace('___',it.a).replace(/〔.*?〕/g,'').replace(/＝/g,',');return it.a}
+// ---- 画面 ----
+let TAB='home';
+const TABS=[['home','🏠','ホーム'],['sum','📘','まとめ'],['weak','⭐','苦手'],['find','🔍','検索'],['card','📋','成績']];
+function nav(){$('nav').innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(TAB==t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>').join('')}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(S&&!S.end)saveS();S=null;go(b.dataset.t)};
+function go(t){TAB=t;nav();({home:vHome,sum:vSum,weak:vWeak,find:vFind,card:vCard})[t]();scrollTo(0,0)}
+function stat(u){const L=ITEMS.filter(i=>i.u==u);return{n:L.length,ok:L.filter(i=>lastOk(i.id)).length}}
+function uRow(u){const s=stat(u.id);return '<button class="unit" data-u="'+u.id+'"><span class="no">'+u.no+'</span><span class="nm">'+u.name+'<small>'+u.sub+'</small></span><span class="ct">⭕'+s.ok+'／'+s.n+'<span class="pb" style="display:block"><i style="width:'+Math.round(s.ok/s.n*100)+'%"></i></span></span></button>'}
+function vHome(){const du=dueList(),pr=store.get('sess',null),mk=store.get('mock',[]);let h='';
+ if(pr&&pr.keys&&pr.i<pr.keys.length)h+='<div class="card"><h2>📌 前回の続きがあります</h2><p class="mut">'+esc(pr.title)+'（'+(pr.i+1)+'問目／'+pr.keys.length+'問）</p><div class="row"><button class="btn" id="bRes">▶ 続きから再開</button><button class="btn sub" id="bDrop">続きは消す</button></div></div>';
+ h+='<div class="card due"><h2>🔁 きょうの解き直し：'+du.length+'問</h2>'+(du.length?'<p>前に解いた問題が、忘れたころにもう一度出ます。1回で20問まで。</p><button class="btn hon" id="bDue">解き直しをする</button>':'<p>'+(Object.keys(REC).length?'きょうの分はありません。'+nextDue():'問題を解くと、まちがえた問題は次の日に、正解した問題は1週間後に、ここへもう一度出てきます。')+'</p>')+'</div>';
+ h+='<div class="sec">練習する（上から順がおすすめ）</div>'+UNITS.slice(0,7).map(uRow).join('');
+ h+='<div class="card"><h2>🎓 本番そっくりテスト（100点）</h2><p class="mut">前のテストと同じ形・同じ配点。毎回、問題が変わります。'+(mk.length?'<br>最新 '+mk[mk.length-1].s+'点／最高 '+Math.max.apply(null,mk.map(m=>m.s))+'点（'+mk.length+'回）':'')+'</p><button class="btn" id="bMock">テストを受ける</button></div>';
+ h+='<div class="row"><button class="btn sub" id="bEss">✏️ 自分のことを<br>英語で書く</button><button class="btn sub" id="bTalk">💬 自分の言葉で<br>説明する</button></div>';
+ h+='<div class="sec">前に出た変化表の確認</div>'+UNITS.slice(7).map(uRow).join('');
+ h+='<div class="row"><button class="btn sub" id="bAll">🔀 ぜんぶから出す</button><button class="btn sub" id="bPr">🖨 プリント</button></div><div class="row"><button class="btn sub" id="bRep">📋 成績・先生に送る</button></div>';
+ $('main').innerHTML=h;
+ document.querySelectorAll('.unit').forEach(b=>b.onclick=()=>unitSheet(b.dataset.u));
+ on('bRes',()=>{S=pr;S.end=0;show()});on('bDrop',()=>{store.del('sess');vHome()});
+ on('bDue',()=>start(du.slice(0,20),{title:'きょうの解き直し',mode:'w',keep:1}));on('bMock',mockStart);on('bEss',vEssay);on('bTalk',vTalk);on('bAll',()=>unitSheet('all'));on('bPr',printSheet);on('bRep',()=>go('card'))}
+function nextDue(){const L=ITEMS.map(i=>REC[i.id]).filter(r=>r&&r.due!=null).map(r=>r.due);return L.length?'次は '+mdN(Math.min.apply(null,L))+' に出ます。':''}
+function on(id,f){const e=$(id);if(e)e.onclick=f}
+// ---- 重なる画面 ----
+let ovY=0;
+function sheet(title,body){closeSheet();ovY=window.scrollY;document.body.style.cssText='position:fixed;left:0;right:0;top:-'+ovY+'px';
+ $('ovs').innerHTML='<div class="ov" id="ov"><div class="sheet" role="dialog"><div class="hd"><b>'+title+'</b><button class="x" id="shX">✕ 閉じる</button></div><div class="bd" id="shB">'+body+'</div></div></div>';
+ on('shX',closeSheet);$('ov').onclick=e=>{if(e.target.id=='ov')closeSheet()}}
+function closeSheet(){if(!$('ov'))return;$('ovs').innerHTML='';document.body.style.cssText='';scrollTo(0,ovY)}
+function optRow(name,cur,L){return '<div class="opt" data-o="'+name+'">'+L.map(x=>'<button data-v="'+x[0]+'" class="'+(x[0]==cur?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'}
+function unitSheet(uid){const u=uid=='all'?{name:'ぜんぶの単元から',id:'all'}:unitOf(uid);const cf=Object.assign({m:'w',o:'s',f:'all',n:'10',p:'all'},store.get('cf_'+uid,{}));
+ const pool=uid=='all'?ITEMS:ITEMS.filter(i=>i.u==uid);const ps=['A','B','C','P'].filter(p=>pool.some(i=>i.part==p));const order=uid=='go';
+ const draw=()=>{const L=pick();return '<h3>答え方</h3>'+optRow('m',cf.m,order?[['w','ヒントなしで並べる'],['p','「だれが・どうする」の印つき']]:[['w','✍ 書いて答える（本番と同じ）'],['p','👆 選んで答える']])+
+  (ps.length>1?'<h3>範囲</h3>'+optRow('p',cf.p,[['all','ぜんぶ']].concat(ps.map(p=>[p,PARTS[p]]))):'')+
+  '<h3>どの問題</h3>'+optRow('f',cf.f,[['all','ぜんぶ'],['yet','まだ⭕でない'],['weak','⭐苦手だけ']])+'<h3>順番</h3>'+optRow('o',cf.o,[['s','シャッフル'],['t','順番どおり']])+'<h3>問題数</h3>'+optRow('n',cf.n,[['10','10問'],['20','20問'],['999','ぜんぶ']])+
+  '<button class="btn" id="bGo" '+(L.length?'':'disabled')+'>▶ スタート（'+Math.min(L.length,+cf.n)+'問）</button>'+(L.length?'':'<p class="mut">この条件に合う問題はありません。</p>')};
+ const pick=()=>pool.filter(i=>(cf.p=='all'||i.part==cf.p)&&(cf.f=='all'||(cf.f=='yet'?!lastOk(i.id):isWeak(i.id))));
+ const bind=()=>{document.querySelectorAll('#shB .opt').forEach(o=>o.onclick=e=>{const b=e.target.closest('button');if(!b)return;cf[o.dataset.o]=b.dataset.v;store.set('cf_'+uid,cf);$('shB').innerHTML=draw();bind()});
+  on('bGo',()=>{let L=pick();if(cf.o=='s')L=shuf(L);L=L.slice(0,+cf.n);closeSheet();start(L.map(i=>i.id),{title:u.name,mode:cf.m})})};
+ if(cf.p!='all'&&ps.indexOf(cf.p)<0)cf.p='all';
+ sheet((u.no?u.no+'. ':'')+u.name,draw());bind()}
+// ---- 出題 ----
+let S=null,cur=null;
+function start(keys,o){if(!keys.length)return;S=Object.assign({keys,i:0,res:{},title:'',mode:'w',kind:'drill',end:0},o);saveS();show()}
+function saveS(){if(S&&S.i<S.keys.length)store.set('sess',S);}
+function quit(){saveS();S=null;go('home')}
+function show(){if(S.i>=S.keys.length)return finish();const id=S.keys[S.i];TAB='home';nav();
+ if(id.charAt(0)=='@')return showEssayQ(id.slice(1));
+ const it=BY[id];if(!it){S.i++;return show()}cur={it,done:0,hint:0};const u=unitOf(it.u);const mk=S.kind=='mock';
+ let h='<div class="qh"><button class="x" id="bQ">中断</button><div class="bar"><i style="width:'+Math.round(S.i/S.keys.length*100)+'%"></i></div><span>'+(S.i+1)+'／'+S.keys.length+'</span></div><div class="card">';
+ h+=mk?'<span class="tag h">'+S.sec[S.i]+'</span><span class="tag">'+S.pts[S.i]+'点</span>':'<span class="tag">'+u.no+'. '+u.name+'</span><span class="tag">'+PARTS[it.part]+'</span>'+(it.nw?'<span class="tag h">単語をかえた文</span>':'');
+ const wr=S.mode=='w';
+ if(it.k=='o'){cur.ty=(it.full&&wr&&!mk)?'s':'o'}else if(it.k=='w')cur.ty=wr&&!(mk&&it.sch)?'w':'c';else cur.ty='c';
+ if(it.verb){const v=it.verb;h+='<div class="jp">'+FN[it.fi]+'を'+(cur.ty=='w'?'書こう':'選ぼう')+'</div><table class="v en"><tr><th>原形</th><th>日本語</th><th>過去形</th><th>過去分詞</th><th>〜ing形</th></tr><tr><td><b>'+v.b+'</b></td><td>'+v.m+'</td>'+[0,1,2].map(i=>i==it.fi?'<td class="now">？</td>':'<td>■■</td>').join('')+'</tr></table><div style="height:12px"></div>'}
+ else{h+='<div class="jp">'+(it.wd?'英語で'+(cur.ty=='w'?'書こう':'どれ？')+'：':'')+esc(it.jp)+'</div>';
+  if(cur.ty=='s')h+='<p class="mut">英語の文を全部書こう。使う語：<b class="en">'+esc(it.key)+'</b></p>';
+  else if(cur.ty=='o')h+='<p class="mut">語を順番にタップして、文を作ろう。</p>';
+  if(it.k!='o')h+='<div class="q en">'+qHtml(it)+'</div>'}
+ h+='<div id="ar"></div><div id="fb"></div></div>';$('main').innerHTML=h;on('bQ',quit);
+ ({c:arC,w:arW,s:arS,o:arO})[cur.ty]();scrollTo(0,0)}
+function optsOf(it){let o=it.k=='w'&&it.q&&it.q.indexOf('___')==0?[it.a].concat(it.o).map(cap):[it.a].concat(it.o);if(it.tf)return['○','×'];if(it.hv)return['have','has'];if(it.fs)return['for','since'];if(it.fixed)return o.sort();return shuf(o)}
+function arC(){const it=cur.it,o=optsOf(it);$('ar').innerHTML='<div class="'+(it.pair?'pair':'')+' en">'+o.map((x,i)=>'<button class="ch" data-i="'+i+'">'+esc(x)+'</button>').join('')+'</div>';
+ document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(cur.done)return;const v=o[+b.dataset.i];const ok=v==ansOf(it);if(S.kind!='mock'){document.querySelectorAll('.ch').forEach(c=>{if(o[+c.dataset.i]==ansOf(it))c.classList.add('ok')});if(!ok)b.classList.add('ng')}judge(ok,v)})}
+function nW(it){const n=it.a.split(' ').length;return it.verb?'':'（'+n+'語）'}
+function arW(){const it=cur.it;$('ar').innerHTML='<input class="tx" id="tx" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="ここに英語で'+nW(it)+'" aria-label="答え"><div class="row"><button class="btn" id="bOk">答え合わせ</button></div>'+(S.kind=='mock'?'':'<div class="row"><button class="btn sub" id="bHi">💡 最初の文字</button><button class="btn sub" id="bNo">わからない</button></div>');bindTx()}
+function arS(){$('ar').innerHTML='<textarea class="tx" id="tx" autocapitalize="sentences" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="ここに文を全部" aria-label="答え"></textarea><div class="row"><button class="btn" id="bOk">答え合わせ</button></div><div class="row"><button class="btn sub" id="bHi">💡 語順のヒント</button><button class="btn sub" id="bNo">わからない</button></div><div id="hi"></div>';bindTx()}
+function bindTx(){const it=cur.it,t=$('tx');on('bOk',()=>{if(cur.done)return;const v=t.value.trim();if(!v&&S.kind!='mock'){t.focus();return}judge(okText(it,v),v)});
+ t.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing&&it.k!='o'){e.preventDefault();$('bOk').click()}};on('bNo',()=>{if(!cur.done)judge(false,'')});
+ on('bHi',()=>{if(cur.done)return;cur.hint=1;if(it.k=='o')$('hi').innerHTML='<div class="slots">'+it.t.map(x=>'<div class="slot r'+x.r+'"><small>'+ROLE[x.r]+'</small><button class="f" disabled>'+x.w.split(' ').map(w=>w.charAt(0)+'…').join(' ')+'</button></div>').join('')+'</div>';else t.placeholder=ansOf(it).split(' ').map(w=>w.charAt(0)+'＿＿').join(' ')+nW(it);t.focus()})}
+function arO(){const it=cur.it;cur.put=[];cur.pool=shuf(it.t.map((x,i)=>i));if(cur.pool.every((x,i)=>x==i))cur.pool.reverse();
+ const lab=S.mode=='p';
+ const draw=()=>{$('ar').innerHTML='<div class="slots en">'+(it.pre?'<span class="fx">'+esc(it.pre)+'</span>':'')+it.t.map((x,i)=>{const f=cur.put[i]!=null;return '<div class="slot '+(lab?'r'+x.r:'')+'"><small>'+(lab?ROLE[x.r]:(i+1))+'</small><button class="'+(f?'f':'')+'" data-s="'+i+'">'+(f?esc(it.t[cur.put[i]].w):'　')+'</button></div>'}).join('')+'<span class="fx">'+esc(it.suf)+'</span></div><div class="pool en">'+cur.pool.map(p=>'<button data-p="'+p+'" class="'+(cur.put.indexOf(p)>=0?'u':'')+'">'+esc(it.t[p].w)+'</button>').join('')+'</div><div class="row"><button class="btn sub" id="bBk">⌫ 1つ戻す</button><button class="btn" id="bOk" '+(cur.put.length==it.t.length?'':'disabled')+'>答え合わせ</button></div>'+(S.kind=='mock'?'':'<div class="row"><button class="btn sub" id="bNo">わからない</button></div>');
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(cur.done)return;cur.put.push(+b.dataset.p);draw()});
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(cur.done)return;const i=+b.dataset.s;if(cur.put[i]!=null){cur.put.splice(i,1);draw()}});
+  on('bBk',()=>{if(!cur.done){cur.put.pop();draw()}});on('bNo',()=>{if(!cur.done){cur.skip=1;judge(false,'')}});
+  on('bOk',()=>{if(cur.done)return;const me=cap((it.pre?it.pre+' ':'')+cur.put.map(p=>it.t[p].w).join(' ')+it.suf);judge(okText(it,me),me)})};draw()}
+function diag(it){if(cur.skip||!cur.put||!cur.put.length)return '';const r=cur.put.map(p=>it.t[p].r),w=it.t.map(x=>x.r);let i=0;while(i<w.length&&it.t[cur.put[i]].w==it.t[i].w)i++;
+ if(i==0&&/[SB]/.test(w[0]))return '最初に「だれが・何が」を置こう。';
+ if(/[VvH]/.test(w[i])&&i>0&&/[Ss]/.test(w[i-1]))return '「だれが」のすぐあとに、動詞（'+it.t[i].w+'）を置こう。日本語の順につられないのがコツ。';
+ if(w[i]=='T')return 'ここで that をはさんで、次の文につなげよう。';
+ return (i+1)+'番目からちがっています。「だれが→どうする→何を」の順で見直そう。'}
+// つづりのちがい（1文字ずつ）
+function diff(a,b){const n=a.length,m=b.length,d=[];for(let i=0;i<=n;i++){d[i]=[i];for(let j=1;j<=m;j++)d[i][j]=i==0?j:Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1))}
+ let i=n,j=m,o=[];while(i>0||j>0){if(i>0&&j>0&&a[i-1]==b[j-1]&&d[i][j]==d[i-1][j-1]){o.unshift(['',a[i-1]]);i--;j--}else if(i>0&&j>0&&d[i][j]==d[i-1][j-1]+1){o.unshift(['r',a[i-1]]);i--;j--}else if(i>0&&d[i][j]==d[i-1][j]+1){o.unshift(['r',a[i-1]]);i--}else{o.unshift(['gg',b[j-1]]);j--}}return{d:d[n][m],o}}
+function judge(ok,v){const it=cur.it;cur.done=1;const mode=cur.ty=='c'||(cur.ty=='o'&&S.mode=='p')?'p':cur.ty=='o'?'o':'w';record(it.id,ok,mode,ok?'':v,cur.hint);S.res[S.i]=[ok?1:0,v];
+ if(S.kind=='mock'){S.i++;saveS();return show()}
+ const t=$('tx');if(t){t.disabled=true;t.blur()}document.querySelectorAll('#ar .row,#ar .pool').forEach(r=>r.style.display='none');
+ let h='<div class="fb '+(ok?'ok':'ng')+'"><div class="t">'+(ok?'⭕ 正解！':'✕ おしい！ ここで覚えよう')+'</div>';
+ if(!ok&&cur.ty=='o'){const d=diag(it);if(d)h+='<p>'+esc(d)+'</p>'}
+ if(!ok&&(cur.ty=='w'||cur.ty=='s')&&v){let a=ansOf(it);if(!/[.?!]$/.test(v))a=a.replace(/[.?!]$/,'');const df=diff(v.replace(/[‘’]/g,'’').replace(/'/g,'’'),a);if(df.d<=Math.max(3,a.length*.35))h+='<p class="mut">赤＝ちがう・いらない　緑＝足りない</p><div class="lt">'+df.o.map(x=>'<span class="'+x[0]+'">'+(x[1]==' '?'&nbsp;':esc(x[1]))+'</span>'+(x[1]==' '?'<wbr>':'')).join('')+'</div>'}
+ h+='<div class="ans en">'+(it.k=='o'?colorSent(it):esc(ansOf(it)))+'</div>';
+ if(it.k=='o')h+='<p class="mut"><span class="cs">青＝だれが・何が</span>　<span class="cv">オレンジ＝どうする</span></p>';
+ if(ok&&(cur.ty=='w'||cur.ty=='s')&&it.q!==''&&/^[a-z]/.test(v)&&(it.k=='o'||it.q&&it.q.indexOf('___')==0))h+='<p class="warn">文の最初は大文字で書こう。</p>';
+ h+='<p>'+esc(it.x)+'</p>';
+ if(ok&&cur.hint)h+='<p class="mut">ヒントを見たので、あしたもう一度出ます。</p>';
+ if(!ok&&(cur.ty=='w'||cur.ty=='s'))h+='<p class="mut">正しい答えを、1回まねして打とう（とばしてもOK）</p><input class="tx" id="cp" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="まねして打つ">';
+ h+='<div class="row"><button class="btn sub" id="bSay">🔊 聞く</button><button class="btn" id="bNx">次へ ▶</button></div></div>';
+ $('fb').innerHTML=h;on('bSay',()=>speak(sayOf(it)));
+ const nx={i:S.i};S.i++;if(S.i<S.keys.length)saveS();else store.del('sess');
+ on('bNx',()=>show());const cp=$('cp');if(cp)cp.oninput=()=>{if(okText(it,cp.value)){cp.style.borderColor='#1f7a3f';cp.style.background='#e6f5ea'}else{cp.style.borderColor='';cp.style.background=''}};
+ const y=$('fb').getBoundingClientRect();if(y.bottom>innerHeight)scrollBy({top:Math.min(y.bottom-innerHeight+12,y.top-60),behavior:'smooth'})}
+function finish(){store.del('sess');S.end=1;if(S.kind=='mock')return mockEnd();const n=S.keys.length,ng=S.keys.filter((k,i)=>!(S.res[i]&&S.res[i][0])),ok=n-ng.length;const mo=S.mode,ti=S.title;
+ $('main').innerHTML='<div class="card"><h2>おつかれさま！　'+ok+'／'+n+'問 正解</h2><p>'+(ng.length?'まちがえた'+ng.length+'問は、あした「🔁 きょうの解き直し」に出ます。今、もう一度やっておくと覚えやすくなります。':'全部正解！ 1週間後に、忘れていないか確かめる問題が出ます。')+'</p>'+(ng.length?'<button class="btn hon" id="bAg">まちがえた'+ng.length+'問だけ、もう一度</button>':'')+'<button class="btn" id="bHm">ホームへ</button><button class="btn sub" id="bCd">📋 成績・先生に送る</button></div>'+(ng.length?'<div class="card"><h2>まちがえた問題</h2>'+ng.map(k=>'<button class="li" data-k="'+k+'"><small>'+esc(label(BY[k]))+'</small><span class="en"><b>'+esc(ansOf(BY[k]))+'</b></span></button>').join('')+'</div>':'');
+ on('bAg',()=>start(shuf(ng),{title:ti.replace(/（もう一度）$/,'')+'（もう一度）',mode:mo}));on('bHm',()=>go('home'));on('bCd',()=>go('card'));bindLi();S=null;scrollTo(0,0)}
+// ---- 本番そっくり ----
+function mockStart(){const sec=[],pts=[],keys=[];const add=(L,s,p)=>L.forEach(i=>{keys.push(typeof i=='string'?i:i.id);sec.push(s);pts.push(p)});
+ const f=fn=>shuf(ITEMS.filter(fn));const mix=(part)=>f(i=>i.u=='go'&&i.part==part).slice(0,2).concat(f(i=>i.u=='ju'&&i.part==part).slice(0,3),f(i=>i.u=='yo'&&i.part==part&&!i.tf).slice(0,1),f(i=>i.u=='yo'&&i.part==part&&i.tf).slice(0,2));
+ add(f(i=>i.sch),'大問1 単語',1);add(f(i=>i.ac).slice(0,2),'大問2 アクセント',1);add(mix('A'),'大問3 コンビニ p.72',2);add(mix('B'),'大問4 養蜂部 p.80',2);add(mix('C'),'大問5 養蜂部 p.82',2);
+ const g=shuf(ITEMS.filter(i=>i.full));const w=f(i=>i.ppw);add(w.slice(0,2),'大問6 文に入れる',2);add([g.filter(i=>i.u=='th')[0]].concat(g.filter(i=>i.u=='pp').slice(0,2)),'大問7 並べかえ',2);add([f(i=>i.hv)[0],f(i=>i.fs)[0]],'大問8 選ぶ',1);
+ const vb=f(i=>i.u=='v4'&&i.fi<2).slice(0,16).concat(f(i=>i.u=='v4'&&i.fi==2).slice(0,4));const vo=VERBS.v4.map(v=>v.b);vb.sort((a,b)=>vo.indexOf(a.verb.b)-vo.indexOf(b.verb.b)||a.fi-b.fi);add(vb,'大問9 変化表',1);
+ add(w.slice(2,8),'大問10 過去分詞',1);add(['@e1','@'+shuf(['e2','e3','e4'])[0]],'大問10 自分のこと',2);
+ start(keys,{title:'本番そっくりテスト',mode:'w',kind:'mock',sec,pts})}
+function showEssayQ(eid){const e=ESSAY.filter(x=>x.id==eid)[0];
+ $('main').innerHTML='<div class="qh"><button class="x" id="bQ">中断</button><div class="bar"><i style="width:'+Math.round(S.i/S.keys.length*100)+'%"></i></div><span>'+(S.i+1)+'／'+S.keys.length+'</span></div><div class="card"><span class="tag h">'+S.sec[S.i]+'</span><span class="tag">2点</span><div class="jp">'+esc(e.q)+'</div><textarea class="tx" id="tx" autocorrect="off" spellcheck="false" aria-label="英作文"></textarea><button class="btn" id="bOk">書けた → 自分で確かめる</button><div id="fb"></div></div>';
+ on('bQ',quit);on('bOk',()=>{const v=$('tx').value.trim();$('bOk').style.display='none';$('fb').innerHTML='<div class="fb neu"><p><b>お手本</b><br><span class="en">'+e.ex.map(esc).join('<br>')+'</span></p>'+e.ck.map((c,i)=>'<label class="ck"><input type="checkbox" data-c="'+i+'"><span>'+esc(c)+'</span></label>').join('')+'<p class="mut">4つとも✔なら2点、2つか3つなら1点です。</p><button class="btn" id="bNx">次へ ▶</button></div>';
+  on('bNx',()=>{const c=v?document.querySelectorAll('[data-c]:checked').length:0;S.res[S.i]=[c==4?1:c>=2?.5:0,v];S.i++;saveS();show()})});scrollTo(0,0)}
+function mockEnd(){const sc=S.keys.reduce((s,k,i)=>s+(S.res[i]?S.res[i][0]*S.pts[i]:0),0);const M=store.get('mock',[]);M.push({t:now(),s:sc});store.set('mock',M.slice(-30));
+ const G={},O=[];S.keys.forEach((k,i)=>{const n=S.sec[i];if(!G[n]){G[n]=[0,0];O.push(n)}G[n][1]+=S.pts[i];G[n][0]+=S.res[i]?S.res[i][0]*S.pts[i]:0});
+ const ng=S.keys.map((k,i)=>[k,i]).filter(x=>x[0].charAt(0)!='@'&&!(S.res[x[1]]&&S.res[x[1]][0]));
+ $('main').innerHTML='<div class="card"><h2>本番そっくりテスト　'+sc+'点</h2><p>'+(sc>=93?'前のテストの目標「93点」をこえました！':'まちがえた問題は、あした「🔁 きょうの解き直し」に出ます。')+'</p>'+O.map(n=>'<div class="row" style="border-top:1px solid #d8dfd9;padding:6px 0"><span style="flex:1">'+n+'</span><b>'+G[n][0]+'／'+G[n][1]+'</b></div>').join('')+(ng.length?'<button class="btn hon" id="bAg">まちがえた'+ng.length+'問を練習する</button>':'')+'<button class="btn" id="bHm">ホームへ</button><button class="btn sub" id="bCd">📋 成績・先生に送る</button></div>'+(ng.length?'<div class="card"><h2>答え合わせ</h2>'+ng.map(x=>{const it=BY[x[0]],v=S.res[x[1]]?S.res[x[1]][1]:'';return '<button class="li" data-k="'+it.id+'"><small>'+esc(label(it))+(it.q?'<br>'+esc(it.q):'')+'</small><span class="en">あなた：'+(v?esc(v):'（空白）')+'<br><b>正解：'+esc(ansOf(it))+'</b></span></button>'}).join('')+'</div>':'');
+ on('bAg',()=>start(ng.map(x=>x[0]),{title:'テストの直し',mode:'w'}));on('bHm',()=>go('home'));on('bCd',()=>go('card'));bindLi();S=null;scrollTo(0,0)}
+// ---- 自分のこと・説明 ----
+function vEssay(){const E=store.get('ess',{});$('main').innerHTML='<div class="card"><h2>✏️ 自分のことを英語で書く</h2><p>前のテストでは、自分のことを書く問題が4点分ありました。お手本と同じ文は点にならなかったので、<b>自分だけの答え</b>を作っておこう。</p></div>'+ESSAY.map(e=>{const d=E[e.id]||{t:'',c:[]};return '<div class="card"><h2>'+e.t+'</h2><p>'+esc(e.q)+'</p><p class="mut">型：<span class="en">'+esc(e.tm)+'</span></p><textarea class="tx" data-e="'+e.id+'" autocorrect="off" spellcheck="false" aria-label="'+e.t+'">'+esc(d.t)+'</textarea><details><summary style="padding:10px 0;font-weight:bold">お手本を見る</summary><p class="en">'+e.ex.map(esc).join('<br>')+'</p></details>'+e.ck.map((c,i)=>'<label class="ck"><input type="checkbox" data-e="'+e.id+'" data-c="'+i+'" '+(d.c.indexOf(i)>=0?'checked':'')+'><span>'+esc(c)+'</span></label>').join('')+'</div>'}).join('')+'<p class="mut">書いた文はこのスマホに残ります。正しいかどうかは、古賀先生に見てもらおう。</p><button class="btn" id="bHm">ホームへ</button>';
+ const sv=id=>{const X=store.get('ess',{});X[id]={t:document.querySelector('textarea[data-e="'+id+'"]').value,c:[].slice.call(document.querySelectorAll('input[data-e="'+id+'"]')).filter(c=>c.checked).map(c=>+c.dataset.c)};store.set('ess',X)};
+ document.querySelectorAll('[data-e]').forEach(x=>x.oninput=()=>sv(x.dataset.e));on('bHm',()=>go('home'));scrollTo(0,0)}
+let MR=null;
+function vTalk(){const T=store.get('talk',{});$('main').innerHTML='<div class="card"><h2>💬 自分の言葉で説明する</h2><p>声に出して説明できたら、本当に分かっている証拠です。説明 → お手本とくらべる → ✔をつける、の順でやろう。</p></div>'+TALK.map(t=>{const c=T[t.id]||[];return '<div class="card"><h2>'+t.t+(c.length==t.ck.length?' ⭕':'')+'</h2><p>'+esc(t.q)+'</p><p class="mut">💡 '+esc(t.h)+'</p><div class="row"><button class="btn sub" data-r="'+t.id+'">🎤 録音する</button><button class="btn" data-m="'+t.id+'">お手本とくらべる</button></div><div id="au_'+t.id+'"></div><div id="mo_'+t.id+'" style="display:none"><div class="fb neu"><b>お手本</b><p>'+esc(t.m)+'</p></div><p class="mut">自分の説明に入っていた？</p>'+t.ck.map((k,i)=>'<label class="ck"><input type="checkbox" data-t="'+t.id+'" data-c="'+i+'" '+(c.indexOf(i)>=0?'checked':'')+'><span>'+esc(k)+'</span></label>').join('')+'</div></div>'}).join('')+'<button class="btn" id="bHm">ホームへ</button>';
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('mo_'+b.dataset.m).style.display='block'});
+ document.querySelectorAll('[data-t]').forEach(x=>x.onchange=()=>{const X=store.get('talk',{});X[x.dataset.t]=[].slice.call(document.querySelectorAll('[data-t="'+x.dataset.t+'"]')).filter(c=>c.checked).map(c=>+c.dataset.c);store.set('talk',X)});
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const box=$('au_'+b.dataset.r);if(MR&&MR.state=='recording'){MR.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){box.innerHTML='<p class="warn">この画面では録音できません。声に出すだけでOKです。</p>';return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const ch=[];MR=new MediaRecorder(st);MR.ondataavailable=e=>ch.push(e.data);MR.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.textContent='🎤 もう一度録音';const a=document.createElement('audio');a.controls=true;a.style.width='100%';a.src=URL.createObjectURL(new Blob(ch,{type:MR.mimeType}));box.innerHTML='<p class="mut">録音は保存されません。聞き返してみよう。</p>';box.appendChild(a)};MR.start();b.textContent='⏹ 止める'}).catch(()=>{box.innerHTML='<p class="warn">マイクが使えませんでした。声に出すだけでOKです。</p>'})});
+ on('bHm',()=>go('home'));scrollTo(0,0)}
+// ---- まとめ ----
+function vSum(){const vt=u=>'<div class="wrap"><table class="v en"><tr><th>原形</th><th>日本語</th><th>過去形</th><th>過去分詞</th><th>ing形</th></tr>'+VERBS[u].map(v=>'<tr><td><b>'+v.b+'</b></td><td style="font-size:13px">'+v.m+'</td><td>'+v.f[0]+'</td><td>'+v.f[1]+'</td><td>'+v.f[2]+'</td></tr>').join('')+'</table></div>';
+ $('main').innerHTML='<div class="card"><h2>① 語順は「だれが → どうする」から</h2><p>日本語は動詞が最後、英語は動詞が<b>主語のすぐあと</b>。</p><p class="en" style="font-size:18px"><span class="cs"><b>We</b></span> <span class="cv"><b>must keep</b></span> our dogs clean.</p><p class="mut"><span class="cs">だれが</span> → <span class="cv">どうする</span> → 何を → どんなふうに</p><p>並べかえの3つの手順：</p><p>1. 日本語の文から「だれが・何が」をさがす<br>2. 動詞をさがして、そのすぐあとに置く<br>3. 残りを「何を → だれに・どこで・いつ」の順に置く</p></div>'+
+ '<div class="card"><h2>② 「〜ということ」の that</h2><p class="en"><span class="cs">I</span> <span class="cv">think</span> <b>that</b> <span class="cs">John</span> <span class="cv">likes</span> Japanese food.</p><p>that のあとに、もう1組の「だれが→どうする」が来ます。that は省略できます。</p><div class="wrap"><table class="v"><tr><th>say</th><th>tell</th></tr><tr><td class="en">People say that …</td><td class="en">Jim told <b>me</b> that …</td></tr><tr><td>「だれに」なし</td><td>「だれに」が必ず入る</td></tr></table></div></div>'+
+ '<div class="card"><h2>③ have ＋ 過去分詞</h2><div class="wrap"><table class="v"><tr><th>意味</th><th>目印の言葉</th></tr><tr><td>（今まで）ずっと〜している</td><td class="en">for, since, How long</td></tr><tr><td>（今までに）〜したことがある</td><td class="en">ever, once, twice, many times, before</td></tr><tr><td>もう〜してしまった<br>ちょうど〜したところだ</td><td class="en">already, yet, just</td></tr></table></div><h3>have と has は、主語で決まる</h3><p><b class="en">has</b>：1人・1つのとき（<span class="en">Miki, the movie, my brother</span>）<br><b class="en">have</b>：<span class="en">I, you</span> と、2人・2つ以上のとき</p><h3>for と since</h3><p><b class="en">for</b> ＋ 長さ（<span class="en">for ten years</span>）<br><b class="en">since</b> ＋ 始まった時（<span class="en">since yesterday</span>）</p></div>'+
+ '<div class="card"><h2>④ 熟語</h2>'+[['thanks to 〜','〜のおかげで'],['(in) this way','このようにして'],['from 〜 to …','〜から…まで'],['Why don’t you 〜?','〜してはどうですか'],['find out','調べる'],['for yourself','自分で'],['for the first time','初めて'],['for years','何年もの間'],['at first','最初は'],['care for 〜','〜の世話をする'],['by ourselves','自分たち自身で'],['be famous for 〜','〜で有名だ'],['feel like 〜ing','〜したい気がする'],['as a result','その結果'],['take care of 〜','〜の世話をする']].map(x=>'<div class="row" style="border-top:1px solid #d8dfd9;padding:6px 0"><b class="en" style="flex:1">'+x[0]+'</b><span style="flex:1">'+x[1]+'</span></div>').join('')+'</div>'+
+ '<div class="card"><h2>⑤ 変化表 show〜write</h2>'+vt('v4')+'</div><div class="card"><details><summary><b>変化表 be〜fall</b></summary>'+vt('v1')+'</details></div><div class="card"><details><summary><b>変化表 feel〜let</b></summary>'+vt('v2')+'</details></div><div class="card"><details><summary><b>変化表 lie〜shoot</b></summary>'+vt('v3')+'</details></div>'}
+// ---- 苦手・検索・学習のあと ----
+function weakList(){return ITEMS.filter(i=>isWeak(i.id)).sort((a,b)=>{const x=REC[a.id],y=REC[b.id];return (y.n-y.r)-(x.n-x.r)||x.r-y.r})}
+function li(i){const r=REC[i.id];return '<button class="li" data-k="'+i.id+'"><small>'+unitOf(i.u).no+'. '+unitOf(i.u).name+(r?'　✕'+(r.n-r.r)+' ⭕'+r.r:'')+(NOTE[i.id]&&NOTE[i.id].memo?' 📝':'')+'</small>'+esc(label(i))+(i.q?'<br><span class="en mut">'+esc(i.q)+'</span>':'')+'</button>'}
+function bindLi(){document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>detail(b.dataset.k))}
+function vWeak(){const L=weakList();$('main').innerHTML='<div class="card"><h2>⭐ 苦手な問題：'+L.length+'問</h2>'+(L.length?'<p class="mut">次に正解すると、ここから消えていきます。</p><button class="btn hon" id="bW">苦手を練習する（20問まで）</button>':'<p>'+(Object.keys(REC).length?'今、苦手な問題はありません。':'問題を解くと、まちがえた問題がここに並びます。')+'</p>')+L.map(li).join('')+'</div>';on('bW',()=>start(L.slice(0,20).map(i=>i.id),{title:'苦手の練習',mode:'w'}));bindLi()}
+let FQ='',FF='all';
+function vFind(){$('main').innerHTML='<div class="card"><h2>🔍 検索</h2><input class="tx" id="fq" type="search" placeholder="日本語・英語・メモでさがす" value="'+esc(FQ)+'" aria-label="検索">'+optRow('ff',FF,[['all','ぜんぶ'],['weak','⭐苦手'],['done','学習した'],['memo','📝メモ'],['ng','学校テストで✕']])+'<div id="fr"></div></div>';
+ const run=()=>{const q=FQ.toLowerCase().trim();const L=ITEMS.filter(i=>{const nt=NOTE[i.id]||{};if(FF=='weak'&&!isWeak(i.id))return false;if(FF=='done'&&!REC[i.id])return false;if(FF=='memo'&&!nt.memo)return false;if(FF=='ng'&&!(nt.sc&&nt.sc.length&&!nt.sc[nt.sc.length-1][1]))return false;if(!q)return FF!='all';return (i.jp+' '+(i.q||'')+' '+ansOf(i)+' '+i.x+' '+(nt.memo||'')+' '+unitOf(i.u).name).toLowerCase().indexOf(q)>=0});
+  $('fr').innerHTML=(q||FF!='all')?'<p class="mut">'+L.length+'問'+(L.length>60?'（はじめの60問）':'')+'</p>'+L.slice(0,60).map(li).join(''):'<p class="mut">言葉を入れると、問題と、自分の学習の記録が見られます。テストが返ってきたときのふり返りにも使えます。</p>';bindLi()};
+ $('fq').oninput=()=>{FQ=$('fq').value;run()};document.querySelector('[data-o="ff"]').onclick=e=>{const b=e.target.closest('button');if(b){FF=b.dataset.v;vFind()}};run()}
+function detail(id){const it=BY[id],r=REC[id],nt=NOTE[id]||{memo:'',sc:[]};const W=weakList(),rk=W.indexOf(it);
+ sheet('学習のあと','<p class="mut">'+unitOf(it.u).no+'. '+unitOf(it.u).name+'</p><div class="jp">'+esc(label(it))+'</div>'+(it.q?'<div class="en">'+qHtml(it)+'</div>':'')+'<div class="ans en">'+esc(ansOf(it))+'</div><p>'+esc(it.x)+'</p>'+
+ (r?'<h3>記録</h3><p>'+r.n+'回中'+r.r+'回正解（'+Math.floor(r.r/r.n*100)+'%）'+(rk>=0?'　苦手の'+(rk+1)+'番目':'')+'<br>次の解き直し：'+(r.due==null?'おわり（もう覚えています）':mdN(r.due))+'</p>'+r.h.slice().reverse().slice(0,12).map(h=>'<p class="mut">'+fmt(h[0])+'　'+(h[1]?'⭕':'✕')+'　'+({w:'書いて',p:'選んで',o:'並べて'})[h[2]]+(h[4]?'（ヒント）':'')+(h[3]?'　答え：<span class="en">'+esc(h[3])+'</span>':'')+'</p>').join(''):'<p class="mut">まだ解いていません。</p>')+
+ '<h3>🏫 学校のテストでは？</h3><div class="row"><button class="btn sub" id="s1">⭕ 正解した</button><button class="btn sub" id="s0">✕ まちがえた</button></div><div id="sl"></div><h3>✏️ ふり返りメモ</h3><textarea class="tx" id="mm" style="font-size:16px" placeholder="なぜまちがえた？">'+esc(nt.memo||'')+'</textarea><button class="btn" id="bP1">▶ この問題を練習する</button>');
+ const sl=()=>{$('sl').innerHTML=(nt.sc||[]).map(s=>'<p class="mut">'+fmt(s[0])+' '+(s[1]?'⭕':'✕')+'</p>').join('')+((nt.sc||[]).length?'<button class="x" id="su">最後の1つを取り消す</button>':'');on('su',()=>{nt.sc.pop();sv();sl()})};const sv=()=>{NOTE[id]=nt;store.set('note',NOTE)};nt.sc=nt.sc||[];sl();
+ on('s1',()=>{nt.sc.push([now(),1]);sv();sl()});on('s0',()=>{nt.sc.push([now(),0]);sv();sl()});$('mm').oninput=()=>{nt.memo=$('mm').value;sv()};on('bP1',()=>{closeSheet();start([id],{title:'1問だけ練習',mode:'w'})})}
+// ---- 成績・報告 ----
+function days7(){const D=store.get('day',{}),t=dayNo(now()),o=[];for(let k=6;k>=0;k--){const d=D['d'+(t-k)]||{n:0,r:0,pn:0,pr:0,wn:0,wr:0};o.push(Object.assign({no:t-k},d))}return o}
+const pc=(a,b)=>b?Math.floor(a/b*100)+'%':'−';
+function report(sh){const d=days7(),s=k=>d.reduce((a,x)=>a+x[k],0),td=d[6],mk=store.get('mock',[]),W=weakList(),L=[];
+ L.push('【'+APPN+'】学習の記録');L.push('名前：'+(store.get('name','')||'（未入力）')+'　'+fmt(now()));
+ L.push('きょう：'+td.n+'問（正解'+td.r+'）');L.push('7日間：'+s('n')+'問・学習した日 '+d.filter(x=>x.n).length+'日');L.push('・書いて・並べて答えた：'+s('wr')+'／'+s('wn')+'（'+pc(s('wr'),s('wn'))+'）');L.push('・選んで答えた：'+s('pr')+'／'+s('pn')+'（'+pc(s('pr'),s('pn'))+'）');
+ L.push('解き直しの残り：'+dueList().length+'問');if(mk.length)L.push('本番そっくり：'+mk.slice(sh?-2:-5).map(m=>md(m.t)+' '+m.s+'点').join('、'));
+ if(sh){L.push('苦手'+W.length+'問：'+(W.slice(0,3).map(i=>ansOf(i)).join('／')||'なし'));return L.join('\n')}
+ L.push('');L.push('■ 単元ごと（最後に正解した数）');UNITS.forEach(u=>{const x=stat(u.id);if(ITEMS.some(i=>i.u==u.id&&REC[i.id]))L.push(u.no+'. '+u.name+' ⭕'+x.ok+'／'+x.n)});
+ L.push('');L.push('■ もう一度見たい問題（'+W.length+'問）');W.slice(0,12).forEach(i=>{const r=REC[i.id];let m='';r.h.forEach(h=>{if(h[3])m=h[3]});L.push('・'+unitOf(i.u).no+' '+label(i)+' → '+ansOf(i)+(m?'（自分の答え：'+m+'）':''))});if(W.length>12)L.push('　ほか'+(W.length-12)+'問');if(!W.length)L.push('・なし');
+ const ng=ITEMS.filter(i=>{const n=NOTE[i.id];return n&&n.sc&&n.sc.length&&!n.sc[n.sc.length-1][1]});if(ng.length){L.push('');L.push('■ 学校のテストでまちがえた問題');ng.slice(0,10).forEach(i=>L.push('・'+label(i)+' → '+ansOf(i)+(NOTE[i.id].memo?'［'+NOTE[i.id].memo.slice(0,30)+'］':'')))}
+ const E=store.get('ess',{});const ek=ESSAY.filter(e=>E[e.id]&&E[e.id].t);if(ek.length){L.push('');L.push('■ 自分のことを書いた文（見てください）');ek.forEach(e=>L.push('・'+e.t+'：'+E[e.id].t))}
+ return L.join('\n')}
+function needName(){if(store.get('name',''))return true;const n=prompt('名前を入れてね（ニックネームでもOK）');if(n&&n.trim()){store.set('name',n.trim());return true}return false}
+function lineSend(x){location.href='https://line.me/R/msg/text/?'+encodeURIComponent(x)}
+function vCard(){const d=days7(),s=k=>d.reduce((a,x)=>a+x[k],0),mk=store.get('mock',[]),un=store.get('undo',null);let n=0,r=0;ITEMS.forEach(i=>{const x=REC[i.id];if(x){n+=x.n;r+=x.r}});
+ $('main').innerHTML=(un?'<div class="card due"><p>記録を消しました（'+fmt(un.t)+'）。</p><button class="btn sub" id="bUn">↩ 元に戻す</button></div>':'')+'<div class="rc"><h2>📋 成績カード</h2><div style="font-size:12.5px">'+APPN+'　'+esc(store.get('name','')||'（名前未入力）')+'　'+fmt(now())+'</div><div class="kpi"><div>きょう<b>'+d[6].n+'</b>問</div><div>ぜんぶで<b>'+n+'</b>問</div><div>正答率<b>'+pc(r,n)+'</b></div></div><div class="kpi"><div>書いて・並べて<b>'+pc(s('wr'),s('wn'))+'</b>7日間</div><div>選んで<b>'+pc(s('pr'),s('pn'))+'</b>7日間</div><div>本番そっくり<b>'+(mk.length?mk[mk.length-1].s+'点':'−')+'</b>'+mk.length+'回</div></div></div>'+
+ '<div class="card"><h2>📅 この7日間</h2><div class="days">'+d.map(x=>'<div><i class="'+(x.n?'d':'')+'">'+(x.n||'')+'</i>'+mdN(x.no)+'</div>').join('')+'</div></div>'+
+ '<div class="card"><h2>📊 単元ごと</h2>'+UNITS.map(u=>{const x=stat(u.id);return '<div style="margin:8px 0"><div class="row" style="font-size:14px"><span style="flex:1">'+u.no+'. '+u.name+'</span><b>⭕'+x.ok+'／'+x.n+'</b></div><div class="pb" style="width:100%"><i style="width:'+Math.round(x.ok/x.n*100)+'%"></i></div></div>'}).join('')+'</div>'+
+ '<div class="card"><h2>📨 古賀先生に送る</h2><input class="tx" id="nm" placeholder="名前（ニックネームでもOK）" value="'+esc(store.get('name',''))+'" aria-label="名前"><p class="warn">※LINEの中ではなく、Safari（AndroidはChrome）でこのアプリを開いてから押してね。</p><button class="btn line" id="bL">📨 先生にLINEで送る</button><div class="row"><button class="btn sub" id="bF">👪 おうちの人に送る</button><button class="btn sub" id="bQr">📱 QRで見せる</button></div><button class="btn sub" id="bC">📋 文をコピー</button><p class="mut">送る文（これがそのまま送られます）</p><pre id="rp"></pre></div>'+
+ '<div class="card"><h2>📢 この機能について（生徒のみなさん・おうちの方へ）</h2><p style="font-size:14px">・成績カードと「先生にLINEで送る」は、学習の様子を古賀先生が知り、一人ひとりの苦手に合わせて指導するためのものです。<br>・学習の記録は、このスマホの中だけに保存されます。自動でどこかへ送られることはありません。先生に届くのは、自分でボタンを押して送ったときだけです。<br>・送られる内容：名前（ニックネーム可）、解いた問題数、正答率、本番そっくりテストの点数、苦手な問題と自分の答え、学校テストの記録とメモ、「自分のことを書く」で書いた文、学習した日。送る前に、上の欄で全文を確認できます。<br>・送られた記録は、創才学院での指導のためだけに使います。</p></div>'+
+ '<div class="card"><h2>🗑 記録をリセットする</h2><p class="mut">範囲をえらんで消せます。1回分は元に戻せます。</p><button class="btn red" id="bRs">範囲をえらぶ</button></div>';
+ const up=()=>$('rp').textContent=report();up();$('nm').oninput=()=>{store.set('name',$('nm').value.trim());up()};
+ on('bL',()=>{if(needName())lineSend(report())});on('bF',()=>{if(needName())lineSend('【古賀先生に転送してください】\n'+report())});on('bC',()=>{if(!needName())return;up();copy(report())});
+ on('bQr',()=>{if(!needName())return;const q=qrcode(0,'M');q.addData(report(1),'Byte');q.make();sheet('先生のスマホで読み取ってもらおう','<div style="text-align:center">'+q.createSvgTag({cellSize:5,margin:12,scalable:true}).replace('<svg','<svg id="qr" style="width:100%;max-width:420px;height:auto"')+'</div><pre>'+esc(report(1))+'</pre>')});
+ on('bUn',()=>{const u=store.get('undo',null);if(u){REC=u.rec;NOTE=u.note;store.set('rec',REC);store.set('note',NOTE);store.del('undo');vCard()}});on('bRs',resetSheet)}
+function copy(x){const f=()=>{const t=document.createElement('textarea');t.value=x;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();alert('コピーしました。LINEに貼りつけて送ってね。')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(()=>alert('コピーしました。LINEに貼りつけて送ってね。')).catch(f);else f()}
+function resetSheet(){let sel='all',ty='rec';const L=()=>ITEMS.filter(i=>(sel=='all'||i.u==sel)&&(ty=='rec'?REC[i.id]:NOTE[i.id]));
+ const draw=()=>'<h3>範囲</h3>'+optRow('a',sel,[['all','ぜんぶ']].concat(UNITS.map(u=>[u.id,u.no+'. '+u.name])))+'<h3>消すもの</h3>'+optRow('b',ty,[['rec','⭕✕の記録'],['note','メモと学校テストの記録']])+'<button class="btn red" id="bDel" '+(L().length?'':'disabled')+'>'+L().length+'問分を消す</button>';
+ const bind=()=>{document.querySelectorAll('#shB .opt').forEach(o=>o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(o.dataset.o=='a')sel=b.dataset.v;else ty=b.dataset.v;$('shB').innerHTML=draw();bind()});
+  on('bDel',()=>{const X=L();const keep=store.set('undo',{t:now(),rec:REC,note:NOTE});if(!confirm(X.length+'問分を消します。'+(keep?'あとで1回だけ元に戻せます。':'今回は元に戻せません。')))return store.del('undo');REC=JSON.parse(JSON.stringify(REC));NOTE=JSON.parse(JSON.stringify(NOTE));X.forEach(i=>{if(ty=='rec')delete REC[i.id];else delete NOTE[i.id]});store.set('rec',REC);store.set('note',NOTE);store.del('sess');closeSheet();vCard();scrollTo(0,0)})};
+ sheet('記録をリセットする',draw());bind()}
+// ---- 印刷 ----
+function printSheet(){let u='th',n='10';const draw=()=>'<p>問題と、答えのページが出ます。iPhoneは、印刷の画面で「共有」から保存もできます。</p><h3>単元</h3>'+optRow('a',u,UNITS.map(x=>[x.id,x.no+'. '+x.name]).concat([['weak','⭐ 苦手な問題']]))+'<h3>問題数</h3>'+optRow('b',n,[['10','10問'],['20','20問']])+'<button class="btn" id="bPG">🖨 プリントを作る</button>';
+ const bind=()=>{document.querySelectorAll('#shB .opt').forEach(o=>o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(o.dataset.o=='a')u=b.dataset.v;else n=b.dataset.v;$('shB').innerHTML=draw();bind()});on('bPG',()=>{const L=shuf(u=='weak'?weakList():ITEMS.filter(i=>i.u==u)).slice(0,+n);if(!L.length){alert('苦手な問題はまだありません。');return}buildPrint(L,u=='weak'?'苦手な問題':unitOf(u).name);closeSheet();setTimeout(()=>window.print(),80)})};sheet('🖨 プリント',draw());bind()}
+function buildPrint(L,ti){const q=(it,i)=>{let b='';if(it.verb)b='<b class="en">'+it.verb.b+'</b>（'+it.verb.m+'）の'+FN[it.fi]+'　＿＿＿＿＿＿＿＿＿＿';else if(it.k=='o')b=esc(it.jp)+(it.full?'<br>［使う語：<span class="en">'+esc(it.key)+'</span>］':'<br><span class="en">'+esc(it.pre)+' （ '+shuf(it.t.map(x=>x.w)).join(' ／ ')+' ）'+esc(it.suf)+'</span>')+'<div class="ln"></div>';else if(it.wd)b='英語で書こう：'+esc(it.jp)+'　＿＿＿＿＿＿＿＿＿＿';else{b=esc(it.jp)+(it.q?'<br><span class="en">'+esc(it.q).replace('___','（　　　　　　　　　　）').replace(/［(.*?)］/g,'<u>$1</u>')+'</span>':'');if(it.k=='c'&&!it.tf)b+='<br><span class="en">'+(it.hv||it.fs?'':shuf([it.a].concat(it.o)).map((x,j)=>'アイウエ'[j]+' '+esc(x)).join('　'))+(it.hv?'have ／ has':it.fs?'for ／ since':'')+'</span>';if(it.k=='c')b+='<br>答え（　　　　　　　　）'}return '<div class="pi">（'+(i+1)+'）'+b+'</div>'};
+ $('print').innerHTML='<h1>'+esc(ti)+'</h1><p>名前（　　　　　　　　　）　　月　　日　　　　／'+L.length+'</p>'+L.map(q).join('')+'<div class="pg"><h1>答え　'+esc(ti)+'</h1>'+L.map((it,i)=>'<div class="pi">（'+(i+1)+'）<b class="en">'+esc(ansOf(it))+'</b><br>'+esc(it.x)+'</div>').join('')+'</div>'}
+// ---- 使い方 ----
+$('bHelp').onclick=()=>sheet('❓ 使い方','<h3>このアプリは？</h3><p>英コミュ Lesson 6の後半と Lesson 7 の、学年末テスト対策です。前のテストを分析して、点になりやすい順に並べました。</p><h3>毎日のおすすめ（10〜15分）</h3><p>① ホームの「🔁 きょうの解き直し」を先にやる<br>② 練習を1つ、10問だけやる<br>③ 変化表を5語ずつ進める</p><h3>🔁 解き直しのしくみ</h3><p>まちがえた問題は次の日に、正解した問題は1週間後に、もう一度出ます。そのあとは、正解するたびに間があいていきます。「前に解けたのに、テストで忘れていた」をなくすためのしくみです。ヒントを見て正解した問題は、次の日にもう一度出ます。</p><h3>答え方</h3><p>「✍ 書いて答える」が本番と同じ形です。むずかしいときは「👆 選んで答える」から始めよう。並べかえは、「だれが・どうする」の印つきでも練習できます。</p><h3>🎓 本番そっくりテスト</h3><p>前のテストと同じ形で100点満点。とちゅうでやめても、ホームの「続きから再開」で戻れます。</p><h3>✏️ 自分のこと・💬 説明</h3><p>「自分のこと」は、テスト前に自分の答えを作っておく場所。「説明」は、声に出して分かっているか確かめる場所です。録音は保存されません。</p><h3>🔍 検索</h3><p>日本語・英語・メモで問題をさがせます。学校のテストが返ってきたら、⭕✕とメモを残しておこう。</p><h3>🖨 プリント</h3><p>アプリのあとは、紙に手で書いて仕上げよう。本番は手で書くテストです。</p><h3>うまく動かないとき</h3><p>LINEの中で開いていると、音が出なかったり送れなかったりします。Safari（AndroidはChrome）で開いてください。LINEの中とSafariでは、記録が別々になります。</p>');
+go('home');
+</script>
+</body></html>
